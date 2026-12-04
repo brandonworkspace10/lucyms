@@ -59,12 +59,12 @@ export function HeroWaves({ className }: { className?: string }) {
             strokeWidth={wave.strokeWidth}
             style={timing}
           >
-            {/* Base 0.2 + crest 0.25 composite to 0.4, the opacity the hero text contrast was measured at. */}
-            <path d={d} opacity={0.2} />
+            {/* Base 0.08 + crest 0.35 composite to 0.4, the opacity the hero text contrast was measured at. */}
+            <path d={d} opacity={0.08} />
             <path
               className="animate-wave-crest motion-reduce:hidden"
               d={d}
-              opacity={0.25}
+              opacity={0.35}
               pathLength={100}
               strokeDasharray={`${CREST_DASH} 100`}
               strokeDashoffset={CREST_DASH}
