@@ -2,42 +2,99 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Primitives: perceptual OKLCH ramps (hue held constant, chroma peaking mid-ramp).
+ * Components never use these directly — they use the semantic tokens below.
+ */
+@theme {
+  --color-sand-50: oklch(0.975 0.012 78);
+  --color-sand-100: oklch(0.945 0.016 78);
+  --color-sand-200: oklch(0.905 0.02 78);
+  --color-sand-300: oklch(0.85 0.022 78);
+  --color-sand-400: oklch(0.77 0.022 78);
+  --color-sand-500: oklch(0.68 0.022 78);
+  --color-sand-600: oklch(0.59 0.022 78);
+  --color-sand-700: oklch(0.5 0.022 78);
+  --color-sand-800: oklch(0.42 0.02 78);
+  --color-sand-900: oklch(0.34 0.018 78);
+  --color-sand-950: oklch(0.26 0.016 78);
+
+  --color-teal-50: oklch(0.975 0.003 208);
+  --color-teal-100: oklch(0.945 0.013 208);
+  --color-teal-200: oklch(0.905 0.038 208);
+  --color-teal-300: oklch(0.85 0.09 208);
+  --color-teal-400: oklch(0.77 0.106 208);
+  --color-teal-500: oklch(0.68 0.105 208);
+  --color-teal-600: oklch(0.59 0.096 208);
+  --color-teal-700: oklch(0.5 0.082 208);
+  --color-teal-800: oklch(0.42 0.069 208);
+  --color-teal-900: oklch(0.34 0.055 208);
+  --color-teal-950: oklch(0.26 0.04 208);
+
+  --color-coral-300: oklch(0.85 0.042 36);
+  --color-coral-400: oklch(0.77 0.093 36);
+  --color-coral-500: oklch(0.68 0.165 36);
+  --color-coral-600: oklch(0.59 0.161 36);
+  --color-coral-700: oklch(0.5 0.129 36);
+
+  --color-gold-200: oklch(0.905 0.039 82);
+  --color-gold-300: oklch(0.85 0.094 82);
+  --color-gold-400: oklch(0.77 0.13 82);
+
+  --color-danger-700: oklch(0.5 0.185 20);
+}
 
 @theme inline {
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-shrikhand);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-link: var(--link);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-deep: var(--deep);
+  --color-deep-raised: var(--deep-raised);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted-foreground: var(--deep-muted-foreground);
+  --color-deep-accent: var(--deep-accent);
+  --color-deep-border: var(--deep-border);
+  --color-scrim: var(--scrim);
+  --color-wave: var(--wave);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -45,84 +102,176 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-wave-crest: wave-crest 9s linear infinite;
+  --animate-wave-drift: wave-drift 9s linear infinite;
+
+  --shadow-card: 0 12px 32px -20px var(--shadow-color);
+  --shadow-card-hover: 0 20px 40px -18px var(--shadow-color-strong);
 }
 
+/*
+ * Semantic tokens. Measured WCAG 2 pairs (normal text needs 4.5:1, controls 3:1):
+ *   foreground on background ............ 14.3:1
+ *   muted-foreground on muted ............ 5.1:1
+ *   primary-foreground on primary ........ 5.0:1  (on primary-hover 7.2:1)
+ *   link on background ................... 5.9:1
+ *   brand on background .................. 5.4:1
+ *   input on background (control edge) ... 3.8:1
+ *   ring on background ................... 3.7:1
+ *   deep-foreground on deep ............. 10.7:1
+ *   deep-muted-foreground on deep ........ 8.7:1
+ *   deep-accent on deep .................. 7.2:1
+ *   highlight-foreground on highlight .... 9.7:1
+ *   deep-foreground on wave at 40% over scrim ... 5.9:1 (crest's max opacity)
+ */
 :root {
-  --radius: 0.625rem;
+  color-scheme: light;
+  --radius: 0.875rem;
+
+  --background: var(--color-sand-50);
+  --foreground: var(--color-teal-950);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: var(--color-teal-950);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --popover-foreground: var(--color-teal-950);
+  --primary: var(--color-coral-500);
+  --primary-hover: var(--color-coral-400);
+  --primary-foreground: var(--color-teal-950);
+  --secondary: var(--color-teal-100);
+  --secondary-foreground: var(--color-teal-950);
+  --muted: var(--color-sand-100);
+  --muted-foreground: var(--color-sand-700);
+  --accent: var(--color-sand-200);
+  --accent-foreground: var(--color-teal-950);
+  --destructive: var(--color-danger-700);
+  --border: var(--color-sand-200);
+  --input: var(--color-sand-600);
+  --ring: var(--color-teal-600);
+
+  --brand: var(--color-teal-700);
+  --link: var(--color-coral-700);
+  --highlight: var(--color-gold-300);
+  --highlight-foreground: var(--color-teal-950);
+  --deep: var(--color-teal-900);
+  --deep-raised: var(--color-teal-800);
+  --deep-foreground: var(--color-sand-50);
+  --deep-muted-foreground: var(--color-teal-200);
+  --deep-accent: var(--color-gold-300);
+  --deep-border: var(--color-teal-700);
+  --scrim: var(--color-teal-950);
+  --wave: var(--color-teal-400);
+  --shadow-color: var(--color-sand-600);
+  --shadow-color-strong: var(--color-sand-700);
+
+  --chart-1: var(--color-teal-600);
+  --chart-2: var(--color-coral-500);
+  --chart-3: var(--color-gold-400);
+  --chart-4: var(--color-teal-400);
+  --chart-5: var(--color-coral-300);
+  --sidebar: var(--color-sand-100);
+  --sidebar-foreground: var(--color-teal-950);
+  --sidebar-primary: var(--color-coral-500);
+  --sidebar-primary-foreground: var(--color-teal-950);
+  --sidebar-accent: var(--color-sand-200);
+  --sidebar-accent-foreground: var(--color-teal-950);
+  --sidebar-border: var(--color-sand-200);
+  --sidebar-ring: var(--color-teal-600);
+
+  --tie-dye-1: var(--color-coral-400);
+  --tie-dye-2: var(--color-gold-300);
+  --tie-dye-3: var(--color-teal-400);
+  --tie-dye-4: var(--color-coral-500);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, -3%, 0) rotate(18deg) scale(1.08);
+  }
+}
+
+/* Paths must use pathLength="100", set --dash to their dash length, and keep the dash shorter than its gap, so one crest travels off-screen to off-screen. */
+@keyframes wave-crest {
+  0% {
+    stroke-dashoffset: var(--dash);
+  }
+  100% {
+    stroke-dashoffset: -100px;
+  }
+}
+
+/* Must shift a whole number of wavelengths (150 units each) and share the crest's duration and delay, so both loops reset together while the crest is off-screen. */
+@keyframes wave-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(900px);
+  }
+}
+
+/* Decorative only — never place text directly on it without a solid surface. */
+@utility tie-dye {
+  background-image:
+    radial-gradient(circle at 20% 25%, var(--tie-dye-2) 0 12%, transparent 38%),
+    radial-gradient(circle at 80% 70%, var(--tie-dye-3) 0 10%, transparent 40%),
+    conic-gradient(
+      from 210deg at 50% 50% in oklch,
+      var(--tie-dye-1),
+      var(--tie-dye-2),
+      var(--tie-dye-3),
+      var(--tie-dye-4),
+      var(--tie-dye-1)
+    );
+}
+
+@utility tie-dye-line {
+  background-image: linear-gradient(
+    90deg in oklch,
+    var(--tie-dye-3),
+    var(--tie-dye-2),
+    var(--tie-dye-1),
+    var(--tie-dye-4)
+  );
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

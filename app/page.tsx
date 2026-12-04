@@ -1,5 +1,296 @@
-import { ComponentExample } from "@/components/ui/example/component-example";
+import {
+  ArrowRightIcon,
+  CalendarDaysIcon,
+  HeadphonesIcon,
+  PlayIcon,
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
+import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
+import { EventCard } from "@/components/event-card";
+import { HeroWaves } from "@/components/hero-waves";
+import { ProductCard } from "@/components/product-card";
+import { Reveal } from "@/components/reveal";
+import { SectionHeader } from "@/components/section-header";
+import { SocialLinks } from "@/components/social-links";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { film } from "@/content/film";
+import { heroMedia } from "@/content/gallery";
+import { products } from "@/content/products";
+import { getNextShow } from "@/content/shows";
+import { site, socials, youtube } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { getLatestVideo } from "@/lib/youtube";
 
-export default function Page() {
-  return <ComponentExample />;
+export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name} — Island Reggae, Folk & Ska` },
+  alternates: { canonical: "/" },
+};
+
+export default async function HomePage() {
+  const video = await getLatestVideo();
+  const nextShow = getNextShow();
+  const featured = products.filter((product) => product.featured).slice(0, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    genre: ["Reggae", "Folk", "Ska"],
+    image: `${site.url}/opengraph-image`,
+    sameAs: socials.map((social) => social.href),
+  };
+
+  return (
+    <>
+      <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        type="application/ld+json"
+      />
+
+      {/* Hero */}
+      <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-deep lg:min-h-[calc(100svh-4.5rem)]">
+        {heroMedia.video ? (
+          <video
+            autoPlay
+            className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
+            loop
+            muted
+            playsInline
+            poster={heroMedia.image.src}
+            src={heroMedia.video}
+          />
+        ) : null}
+        <Image
+          alt={heroMedia.image.alt}
+          className={cn(
+            "-z-30 object-cover",
+            heroMedia.video && "motion-safe:hidden"
+          )}
+          fill
+          priority
+          sizes="100vw"
+          src={heroMedia.image.src}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/65 to-scrim/10"
+        />
+        <HeroWaves className="absolute inset-x-0 bottom-0 -z-5 h-[37%] w-full" />
+        <div
+          aria-hidden="true"
+          className="tie-dye absolute -top-24 -right-24 -z-10 size-80 animate-drift rounded-full opacity-40 mix-blend-soft-light blur-2xl"
+        />
+
+        <div className="mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 sm:pb-20 lg:pb-24">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-scrim/70 px-4 py-1.5 font-semibold text-deep-accent text-sm uppercase tracking-[0.2em]">
+            Island reggae · Folk · Ska
+          </p>
+          <h1 className="max-w-4xl font-display text-[clamp(2.75rem,12vw,6rem)] text-deep-foreground leading-[0.95]">
+            Lucy Morningstar
+          </h1>
+          <p className="mt-5 max-w-xl text-deep-foreground text-xl leading-relaxed sm:text-2xl">
+            {site.tagline}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a className={buttonVariants({ size: "xl" })} href="#listen">
+              <HeadphonesIcon aria-hidden="true" />
+              Listen Now
+            </a>
+            <Link
+              className={buttonVariants({ size: "xl", variant: "onDeep" })}
+              href="/on-the-road"
+            >
+              <CalendarDaysIcon aria-hidden="true" />
+              See Her Live
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Listen */}
+      <section
+        aria-labelledby="listen-title"
+        className="scroll-mt-20 bg-deep text-deep-foreground"
+        id="listen"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-24">
+          <Reveal>
+            <SectionHeader
+              description="Sun-warmed reggae grooves, front-porch folk storytelling and a little ska kick — written in a van somewhere between New York and California."
+              eyebrow="Listen"
+              id="listen-title"
+              title="Press play on summer"
+              tone="deep"
+            />
+            <SocialLinks
+              className="mt-6 -ml-2"
+              links={socials.filter((s) =>
+                ["spotify", "bandcamp", "youtube"].includes(s.icon)
+              )}
+              showLabels
+              tone="deep"
+            />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <SpotifyEmbed />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Latest video */}
+      <section
+        aria-labelledby="video-title"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
+      >
+        <Reveal>
+          <SectionHeader
+            action={
+              <a
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+                href={`https://www.youtube.com/channel/${youtube.channelId}`}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                More on YouTube
+                <span className="sr-only"> (opens in a new tab)</span>
+                <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
+              </a>
+            }
+            eyebrow="Latest video"
+            id="video-title"
+            title="Fresh from the channel"
+          />
+        </Reveal>
+        <Reveal className="mt-10" delay={0.1}>
+          {video ? (
+            <YouTubeEmbed title={video.title} videoId={video.id} />
+          ) : (
+            <a
+              className="flex aspect-video items-center justify-center gap-3 rounded-2xl bg-deep font-semibold text-deep-foreground text-lg"
+              href={`https://www.youtube.com/channel/${youtube.channelId}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <PlayIcon aria-hidden="true" /> Watch on YouTube
+            </a>
+          )}
+        </Reveal>
+      </section>
+
+      {/* Featured merch */}
+      <section aria-labelledby="merch-title" className="bg-muted">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <Reveal>
+            <SectionHeader
+              action={
+                <Link
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                  href="/wear-the-vibe"
+                >
+                  Shop all merch
+                  <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
+                </Link>
+              }
+              description="Hand-dyed, made for long drives and sunny stages. Every piece keeps the van on the road."
+              eyebrow="Wear the vibe"
+              id="merch-title"
+              title="Merch with good energy"
+            />
+          </Reveal>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((product, index) => (
+              <li key={product.id}>
+                <Reveal className="h-full" delay={index * 0.08}>
+                  <ProductCard compact product={product} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Next show */}
+      <section
+        aria-labelledby="show-title"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
+      >
+        <Reveal>
+          <SectionHeader
+            action={
+              <Link
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+                href="/on-the-road"
+              >
+                All tour dates
+                <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
+              </Link>
+            }
+            eyebrow="On the road"
+            id="show-title"
+            title="Catch the next show"
+          />
+        </Reveal>
+        <Reveal className="mt-10" delay={0.1}>
+          {nextShow ? (
+            <EventCard featured show={nextShow} />
+          ) : (
+            <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
+              New dates are on the way.{" "}
+              <a
+                className="font-semibold text-link underline underline-offset-4"
+                href="#newsletter"
+              >
+                Join the newsletter below
+              </a>{" "}
+              to hear first.
+            </p>
+          )}
+        </Reveal>
+      </section>
+
+      {/* Film teaser */}
+      <section
+        aria-labelledby="film-title"
+        className="relative isolate overflow-hidden bg-deep text-deep-foreground"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
+          <Reveal className="order-2 lg:order-1">
+            <SectionHeader
+              description={film.logline}
+              eyebrow="The film"
+              id="film-title"
+              title={film.title}
+              tone="deep"
+            />
+            <Link
+              className={cn(buttonVariants({ size: "xl" }), "mt-8")}
+              href="/the-film"
+            >
+              Watch the trailer
+              <ArrowRightIcon aria-hidden="true" />
+            </Link>
+          </Reveal>
+          <Reveal className="order-1 lg:order-2" delay={0.1}>
+            <div className="relative aspect-video overflow-hidden rounded-3xl ring-1 ring-deep-border">
+              <Image
+                alt={film.poster.alt}
+                className="object-cover"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                src={film.poster.src}
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
 }

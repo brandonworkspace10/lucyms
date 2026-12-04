@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img">
+  <title>Lucy Morningstar LM logo</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eb6d4b"/><stop offset=".5" stop-color="#ddab46"/><stop offset="1" stop-color="#30aaba"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#ring)"/>
+  <circle cx="100" cy="100" r="84" fill="#064047"/>
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#edc885" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <text x="100" y="124" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="700" font-style="italic" fill="#fbf6ee" letter-spacing="-4">LM</text>
+  <path d="M60 142 q40 16 80 0" stroke="#edc885" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

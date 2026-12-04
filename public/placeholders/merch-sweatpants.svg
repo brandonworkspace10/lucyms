@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" role="img">
+  <title>Sweatpants grey (placeholder)</title>
+  <defs>
+    <radialGradient id="td1" cx=".3" cy=".3" r=".7"><stop offset="0" stop-color="#b9b5ae"/><stop offset=".35" stop-color="#d8d4cd"/><stop offset=".6" stop-color="#9c978f"/><stop offset=".8" stop-color="#b9b5ae"/><stop offset="1" stop-color="#d8d4cd"/></radialGradient>
+    <radialGradient id="td2" cx=".75" cy=".7" r=".5"><stop offset="0" stop-color="#d8d4cd" stop-opacity=".9"/><stop offset=".5" stop-color="#9c978f" stop-opacity=".6"/><stop offset="1" stop-color="#b9b5ae" stop-opacity="0"/></radialGradient>
+    <clipPath id="g"><path d="M260 150 h280 l30 640 h-130 l-40 -440 l-40 440 h-130z"/></clipPath>
+  </defs>
+  <rect width="800" height="900" fill="#f3ece1"/>
+  <circle cx="400" cy="470" r="330" fill="#e7ded1"/>
+  <g clip-path="url(#g)"><rect width="800" height="900" fill="url(#td1)"/><rect width="800" height="900" fill="url(#td2)"/></g>
+  <path d="M260 150 h280 l30 640 h-130 l-40 -440 l-40 440 h-130z" fill="none" stroke="#05292e" stroke-opacity=".35" stroke-width="4"/>
+  <g transform="translate(400 260)">
+    <circle r="44" fill="#fbf6ee" stroke="#05292e" stroke-width="5"/>
+    <text y="15" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#05292e">LM</text>
+  </g>
+  <g transform="translate(32 830)">
+    <rect width="355" height="44" rx="22" fill="#05292e" opacity=".85"/>
+    <text x="22" y="29" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#fbf6ee" letter-spacing="1">PLACEHOLDER · SWEATPANTS GREY</text>
+  </g>
+</svg>

@@ -1,98 +1,66 @@
-# Portfolio Starter
+# lucymorningstar.com
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app). This starter template includes a complete setup with shadcn/ui components and is designed to be used as a base for portfolio projects.
+The website for Lucy Morningstar, an independent artist blending island reggae, folk and ska. Built with Next.js (App Router), Tailwind CSS v4 and shadcn/ui (Base UI), and deployed on Vercel.
 
-## Using the Starter CLI
-
-This repository includes a CLI tool that allows you to initialize new projects from this starter template with a fresh git history.
-
-### Installation
-
-Install the CLI tool globally from this repository:
+## Getting started
 
 ```bash
-npm install -g .
-```
-
-Or use it directly with npx (if published to npm):
-
-```bash
-npx github:your-username/Portfolio-Starter sriket <project-name>
-```
-
-### Usage
-
-Create a new project from this starter:
-
-```bash
-sriket my-new-portfolio
-```
-
-This will:
-
-- Copy all files from the starter (excluding `.git` directory)
-- Initialize a fresh git repository
-- Create an initial commit
-- Update the project name in `package.json`
-
-### Options
-
-```bash
-# Specify a custom destination directory
-sriket my-new-portfolio --dir /path/to/destination
-
-# Or use the short form
-sriket my-new-portfolio -d /path/to/destination
-```
-
-### After Initialization
-
-Once your project is created:
-
-```bash
-cd my-new-portfolio
 npm install
 npm run dev
 ```
 
-To connect to GitHub:
+Open [http://localhost:3000](http://localhost:3000).
+
+## Environment variables
+
+Add these in Vercel → Project → Settings → Environment Variables, or in a local `.env.local` file. Everything still renders without them; each feature shows a friendly message until it's configured.
+
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO and Open Graph images (defaults to `https://lucymorningstar.com`) |
+| `STRIPE_SECRET_KEY` | Stripe Checkout for merch and tips (`sk_test_…` while testing) |
+| `RESEND_API_KEY` | Newsletter, film "Get notified" and booking form delivery |
+| `RESEND_AUDIENCE_ID` | Resend audience that newsletter and film signups are added to |
+| `BOOKING_INBOX` | Where booking/contact form messages are sent |
+| `EMAIL_FROM` | Sender for booking notifications, e.g. `Website <hello@lucymorningstar.com>` (the domain must be verified in Resend) |
+
+## Editing content
+
+Content lives in `content/`. You shouldn't need to touch components to make updates.
+
+| What | File |
+| --- | --- |
+| Tagline, booking email, social links, Spotify/YouTube IDs | `content/site.ts` |
+| Tour dates | `content/shows.json`: add `{ "date": "YYYY-MM-DD", "venue", "city", "ticketUrl" or "rsvpUrl" }`. Past dates move to the archive automatically (the page refreshes hourly). |
+| Merch (names, prices in cents, sizes, photos) | `content/products.ts` |
+| Gallery photos, band photo, hero photo/video | `content/gallery.ts` (put images in `public/photos/`) |
+| Film details, trailer, screenings | `content/film.ts` |
+| Logo | `public/brand/lm-logo.svg` and `app/icon.svg` |
+
+The homepage shows the newest upload from the YouTube channel automatically. To feature a specific video instead, set `youtube.pinnedVideoId` in `content/site.ts`.
+
+### Placeholders to replace
+
+Everything that still needs real content is marked with `TODO`:
 
 ```bash
-git remote add origin <your-repo-url>
-git push -u origin main
+grep -rn "TODO" app components content lib
 ```
 
-## Getting Started (Development)
+The images in `public/placeholders/` are labeled illustrations. Swap them for real photos and keep the `width`/`height` values in `content/gallery.ts` matched to each photo so the layout doesn't jump while it loads.
 
-First, run the development server:
+## Reusable components
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `SectionHeader`: eyebrow, display heading, tie-dye underline and optional action (light or deep tone)
+- `ProductCard`: product photo, price, accessible size picker and "Add to bag"
+- `EventCard`: date block, venue, city and ticket/RSVP button (`upcoming` or `past` variant)
+- `SocialLinks`: icon links to every platform, optionally with labels
+- Also: `SignupForm` (newsletter and film), `ContactForm`, `GalleryGrid` (masonry and lightbox), `YouTubeEmbed`, `SpotifyEmbed`, `Reveal`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design system
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Colors are perceptual OKLCH ramps (sand, teal, coral, gold) defined in `app/globals.css`. Components use semantic tokens only (`bg-deep`, `text-brand`, `bg-highlight` and so on), never raw hues. Measured contrast for every text/background pair is listed in a comment above `:root`. All body text meets WCAG AA (4.5:1) and controls meet 3:1. Headings use Shrikhand and body text uses Figtree. Animations respect `prefers-reduced-motion`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploying
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo in Vercel, then add the environment variables above. Per-page Open Graph images, `sitemap.xml` and `robots.txt` are generated automatically.

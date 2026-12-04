@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1067" width="1600" height="1067" role="img">
+  <title>Band (placeholder)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05292e"/>
+      <stop offset=".45" stop-color="#0b5761"/>
+      <stop offset=".9" stop-color="#eb6d4b"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11707b"/>
+      <stop offset="1" stop-color="#05292e"/>
+    </linearGradient>
+    <mask id="sunmask"><rect width="1600" height="1067" fill="white"/><rect x="0" y="583.649" width="1600" height="11.737000000000002" fill="black"/><rect x="0" y="541.3958" width="1600" height="13.237000000000002" fill="black"/><rect x="0" y="499.1426" width="1600" height="14.737000000000002" fill="black"/><rect x="0" y="456.8894" width="1600" height="16.237000000000002" fill="black"/><rect x="0" y="414.63620000000003" width="1600" height="17.737000000000002" fill="black"/></mask>
+  </defs>
+  <rect width="1600" height="1067" fill="url(#sky)"/>
+  <circle cx="800" cy="618.86" r="234.74" fill="#edc885" mask="url(#sunmask)"/>
+  <rect y="618.86" width="1600" height="448.14" fill="url(#sea)"/>
+  <g stroke="#53c7d7" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M0 634.86 q80 -10 160 0 t160 0 t160 0"/><path d="M97 698.88 q80 -10 160 0 t160 0 t160 0"/><path d="M194 762.9 q80 -10 160 0 t160 0 t160 0"/><path d="M291 826.9200000000001 q80 -10 160 0 t160 0 t160 0"/><path d="M388 890.94 q80 -10 160 0 t160 0 t160 0"/><path d="M485 954.96 q80 -10 160 0 t160 0 t160 0"/>
+  </g>
+  <g fill="#05292e"><g transform="translate(266 448.14) scale(0.9)">
+      <circle cx="60" cy="40" r="30"/><path d="M18 96 q42 -34 84 0 l14 640.1999999999999 h-112z"/></g><g transform="translate(577 448.14) scale(1.05)">
+      <circle cx="60" cy="40" r="30"/><path d="M18 96 q42 -34 84 0 l14 640.1999999999999 h-112z"/></g><g transform="translate(906 448.14) scale(0.9)">
+      <circle cx="60" cy="40" r="30"/><path d="M18 96 q42 -34 84 0 l14 640.1999999999999 h-112z"/></g><g transform="translate(1217 448.14) scale(1.05)">
+      <circle cx="60" cy="40" r="30"/><path d="M18 96 q42 -34 84 0 l14 640.1999999999999 h-112z"/></g></g>
+  <g transform="translate(64 980.3199999999999)">
+    <rect width="234" height="44" rx="22" fill="#05292e" opacity=".82"/>
+    <text x="22" y="29" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#fbf6ee" letter-spacing="1">PLACEHOLDER · BAND</text>
+  </g>
+</svg>

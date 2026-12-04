@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Film key art (placeholder)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b5761"/>
+      <stop offset=".45" stop-color="#eb6d4b"/>
+      <stop offset=".9" stop-color="#edc885"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11707b"/>
+      <stop offset="1" stop-color="#05292e"/>
+    </linearGradient>
+    <mask id="sunmask"><rect width="1600" height="900" fill="white"/><rect x="0" y="510.3" width="1600" height="9.9" fill="black"/><rect x="0" y="474.66" width="1600" height="11.4" fill="black"/><rect x="0" y="439.02" width="1600" height="12.9" fill="black"/><rect x="0" y="403.38" width="1600" height="14.4" fill="black"/><rect x="0" y="367.74" width="1600" height="15.9" fill="black"/></mask>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="800" cy="540" r="198" fill="#edc885" mask="url(#sunmask)"/>
+  <rect y="540" width="1600" height="360" fill="url(#sea)"/>
+  <g stroke="#53c7d7" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M0 556 q80 -10 160 0 t160 0 t160 0"/><path d="M97 607.4285714285714 q80 -10 160 0 t160 0 t160 0"/><path d="M194 658.8571428571429 q80 -10 160 0 t160 0 t160 0"/><path d="M291 710.2857142857142 q80 -10 160 0 t160 0 t160 0"/><path d="M388 761.7142857142858 q80 -10 160 0 t160 0 t160 0"/><path d="M485 813.1428571428571 q80 -10 160 0 t160 0 t160 0"/>
+  </g>
+  
+  <g transform="translate(560 420) scale(2.4)" fill="#05292e">
+    <path d="M0 60 Q0 10 40 6 L150 4 Q190 4 196 40 L200 60 Q200 72 188 72 L12 72 Q0 72 0 60Z"/>
+    <rect x="30" y="18" width="34" height="22" rx="4" fill="#edc885" opacity=".85"/>
+    <rect x="74" y="18" width="34" height="22" rx="4" fill="#edc885" opacity=".85"/>
+    <path d="M150 18 h24 q8 0 10 14 l1 8 h-35z" fill="#edc885" opacity=".85"/>
+    <circle cx="48" cy="74" r="16"/><circle cx="160" cy="74" r="16"/>
+    <circle cx="48" cy="74" r="6" fill="#a09789"/><circle cx="160" cy="74" r="6" fill="#a09789"/>
+    <rect x="40" y="-8" width="110" height="10" rx="3"/>
+  </g>
+  <g transform="translate(64 820)">
+    <rect width="322" height="44" rx="22" fill="#05292e" opacity=".82"/>
+    <text x="22" y="29" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#fbf6ee" letter-spacing="1">PLACEHOLDER · FILM KEY ART</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" role="img">
+  <title>Live show (placeholder)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b5761"/>
+      <stop offset=".45" stop-color="#eb6d4b"/>
+      <stop offset=".9" stop-color="#edc885"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11707b"/>
+      <stop offset="1" stop-color="#05292e"/>
+    </linearGradient>
+    <mask id="sunmask"><rect width="1200" height="1500" fill="white"/><rect x="0" y="830.3999999999999" width="1200" height="13.200000000000001" fill="black"/><rect x="0" y="782.8799999999999" width="1200" height="14.700000000000001" fill="black"/><rect x="0" y="735.3599999999999" width="1200" height="16.200000000000003" fill="black"/><rect x="0" y="687.8399999999999" width="1200" height="17.700000000000003" fill="black"/><rect x="0" y="640.3199999999999" width="1200" height="19.200000000000003" fill="black"/></mask>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#sky)"/>
+  <circle cx="600" cy="869.9999999999999" r="264" fill="#edc885" mask="url(#sunmask)"/>
+  <rect y="869.9999999999999" width="1200" height="630.0000000000001" fill="url(#sea)"/>
+  <g stroke="#53c7d7" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M0 885.9999999999999 q60 -10 120 0 t120 0 t120 0"/><path d="M97 975.9999999999999 q60 -10 120 0 t120 0 t120 0"/><path d="M194 1066 q60 -10 120 0 t120 0 t120 0"/><path d="M291 1156 q60 -10 120 0 t120 0 t120 0"/><path d="M388 1246 q60 -10 120 0 t120 0 t120 0"/><path d="M5 1336 q60 -10 120 0 t120 0 t120 0"/>
+  </g>
+  
+  <g transform="translate(330 700) scale(2.4)" fill="#05292e">
+    <circle cx="60" cy="40" r="30"/>
+    <path d="M30 30 q-20 60 0 110 q10 -50 12 -90z"/>
+    <path d="M90 30 q20 60 0 110 q-10 -50 -12 -90z"/>
+    <path d="M20 90 q40 -30 80 0 l12 170 h-104z"/>
+    <rect x="128" y="40" width="8" height="240"/>
+    <rect x="112" y="24" width="12" height="28" rx="6" transform="rotate(-30 118 38)"/>
+    <path d="M10 150 q60 -20 120 30 l-10 14 q-50 -40 -104 -24z"/>
+    <ellipse cx="40" cy="170" rx="48" ry="30" transform="rotate(-20 40 170)"/>
+  </g>
+  <g transform="translate(48 1396)">
+    <rect width="289" height="44" rx="22" fill="#05292e" opacity=".82"/>
+    <text x="22" y="29" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#fbf6ee" letter-spacing="1">PLACEHOLDER · LIVE SHOW</text>
+  </g>
+</svg>

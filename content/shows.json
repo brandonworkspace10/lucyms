@@ -1,0 +1,65 @@
+{
+  "$comment": "TODO: Replace these placeholder shows (invented venues) with Lucy's real tour dates. Dates are YYYY-MM-DD. Shows before today automatically move to the past-shows archive. ticketUrl or rsvpUrl are optional; leave both out to show 'Details soon'.",
+  "shows": [
+    {
+      "id": "2026-12-12-santa-cruz",
+      "date": "2026-12-12",
+      "time": "8:00 PM",
+      "venue": "The Driftwood Room",
+      "city": "Santa Cruz, CA",
+      "ticketUrl": "https://example.com/tickets",
+      "note": "With full band"
+    },
+    {
+      "id": "2026-12-19-san-diego",
+      "date": "2026-12-19",
+      "time": "7:30 PM",
+      "venue": "Tidepool Social Club",
+      "city": "San Diego, CA",
+      "ticketUrl": "https://example.com/tickets"
+    },
+    {
+      "id": "2027-01-09-ventura",
+      "date": "2027-01-09",
+      "time": "2:00 PM",
+      "venue": "Harbor Lawn Stage",
+      "city": "Ventura, CA",
+      "rsvpUrl": "https://example.com/rsvp",
+      "note": "Free all-ages beach set"
+    },
+    {
+      "id": "2027-01-23-los-angeles",
+      "date": "2027-01-23",
+      "time": "9:00 PM",
+      "venue": "The Golden Hour Lounge",
+      "city": "Los Angeles, CA",
+      "ticketUrl": "https://example.com/tickets"
+    },
+    {
+      "id": "2027-02-06-brooklyn",
+      "date": "2027-02-06",
+      "time": "8:00 PM",
+      "venue": "Canal Street Hall",
+      "city": "Brooklyn, NY",
+      "note": "Homecoming show"
+    },
+    {
+      "id": "2026-09-12-asheville",
+      "date": "2026-09-12",
+      "venue": "Riverbend Music Barn",
+      "city": "Asheville, NC"
+    },
+    {
+      "id": "2026-08-15-asbury",
+      "date": "2026-08-15",
+      "venue": "Boardwalk Summer Stage",
+      "city": "Asbury Park, NJ"
+    },
+    {
+      "id": "2026-07-04-venice",
+      "date": "2026-07-04",
+      "venue": "Sandbar Pavilion",
+      "city": "Venice, CA"
+    }
+  ]
+}
