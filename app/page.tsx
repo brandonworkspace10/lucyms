@@ -16,6 +16,7 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { WaveDivider } from "@/components/wave-divider";
 import { film } from "@/content/film";
 import { heroMedia } from "@/content/gallery";
 import { products } from "@/content/products";
@@ -145,6 +146,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <WaveDivider className="bg-deep text-background" />
+
       {/* Latest video */}
       <section
         aria-labelledby="video-title"
@@ -185,6 +188,8 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
+      <WaveDivider className="bg-background text-muted" />
+
       {/* Featured merch */}
       <section aria-labelledby="merch-title" className="bg-muted">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
@@ -216,6 +221,8 @@ export default async function HomePage() {
           </ul>
         </div>
       </section>
+
+      <WaveDivider className="bg-muted text-background" />
 
       {/* Next show */}
       <section
@@ -255,6 +262,8 @@ export default async function HomePage() {
           )}
         </Reveal>
       </section>
+
+      <WaveDivider className="bg-background text-deep" />
 
       {/* Film teaser */}
       <section

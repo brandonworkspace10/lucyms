@@ -103,9 +103,12 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift:
+    drift 18s ease-in-out infinite alternate, tie-dye-spin 40s linear infinite;
+  --animate-tie-dye: tie-dye-spin 40s linear infinite;
   --animate-wave-crest: wave-crest 9s linear infinite;
   --animate-wave-drift: wave-drift 9s linear infinite;
+  --animate-divider-drift: divider-drift 22s linear infinite;
 
   --shadow-card: 0 12px 32px -20px var(--shadow-color);
   --shadow-card-hover: 0 20px 40px -18px var(--shadow-color-strong);
@@ -214,13 +217,45 @@
   }
 }
 
+/* Must shift exactly one WaveDivider wavelength so the loop is seamless. */
+@keyframes divider-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(300px);
+  }
+}
+
+@property --tie-dye-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 210deg;
+}
+
+@keyframes tie-dye-spin {
+  to {
+    --tie-dye-angle: 570deg;
+  }
+}
+
+/* background-size is 200%, so moving 100% shifts exactly one repeat of the gradient. */
+@keyframes tie-dye-flow {
+  from {
+    background-position-x: 100%;
+  }
+  to {
+    background-position-x: 0%;
+  }
+}
+
 /* Decorative only — never place text directly on it without a solid surface. */
 @utility tie-dye {
   background-image:
     radial-gradient(circle at 20% 25%, var(--tie-dye-2) 0 12%, transparent 38%),
     radial-gradient(circle at 80% 70%, var(--tie-dye-3) 0 10%, transparent 40%),
     conic-gradient(
-      from 210deg at 50% 50% in oklch,
+      from var(--tie-dye-angle) at 50% 50% in oklch,
       var(--tie-dye-1),
       var(--tie-dye-2),
       var(--tie-dye-3),
@@ -229,14 +264,22 @@
     );
 }
 
+/* The color run repeats twice and starts and ends on the same color, so the flow loops seamlessly. */
 @utility tie-dye-line {
   background-image: linear-gradient(
     90deg in oklch,
     var(--tie-dye-3),
     var(--tie-dye-2),
     var(--tie-dye-1),
-    var(--tie-dye-4)
+    var(--tie-dye-4),
+    var(--tie-dye-3),
+    var(--tie-dye-2),
+    var(--tie-dye-1),
+    var(--tie-dye-4),
+    var(--tie-dye-3)
   );
+  background-size: 200% 100%;
+  animation: tie-dye-flow 12s linear infinite;
 }
 
 @layer base {

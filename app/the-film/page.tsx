@@ -123,7 +123,7 @@ export default function TheFilmPage() {
           >
             <div
               aria-hidden="true"
-              className="tie-dye absolute -top-16 -right-16 size-40 rounded-full opacity-50 blur-2xl"
+              className="tie-dye absolute -top-16 -right-16 size-40 animate-tie-dye rounded-full opacity-50 blur-2xl"
             />
             <BellRingIcon
               aria-hidden="true"

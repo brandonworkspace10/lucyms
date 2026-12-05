@@ -50,7 +50,7 @@ export function TipJar({ value, onChange }: TipJarProps) {
       className="rounded-3xl bg-card p-5 ring-1 ring-border sm:p-6"
     >
       <div className="flex items-start gap-3">
-        <span className="tie-dye flex size-11 shrink-0 items-center justify-center rounded-full">
+        <span className="tie-dye flex size-11 shrink-0 animate-tie-dye items-center justify-center rounded-full">
           <HeartIcon
             aria-hidden="true"
             className="size-5 fill-card text-card"

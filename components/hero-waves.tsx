@@ -15,20 +15,24 @@ const SEGMENTS = Math.ceil(
 const PATH_SPAN = SEGMENTS * HALF_WAVELENGTH;
 const CREST_DASH = (CREST_LENGTH / PATH_SPAN) * 100;
 
+const SWELL_DURATION = 16;
+const SWELL_START = -8;
+const CASCADE = 0.7;
+
 interface Wave {
   y: number;
   amplitude: number;
   strokeWidth: number;
-  duration: number;
-  delay: number;
+  opacity: number;
 }
 
+/* Back to front. The front wave's 0.4 is the opacity the hero text contrast was measured at. */
 const waves: Wave[] = [
-  { y: 30, amplitude: 4, strokeWidth: 1.5, duration: 15, delay: -4 },
-  { y: 85, amplitude: 5, strokeWidth: 2, duration: 19, delay: -11 },
-  { y: 145, amplitude: 7, strokeWidth: 2.25, duration: 17, delay: -2 },
-  { y: 210, amplitude: 8, strokeWidth: 2.5, duration: 21, delay: -15 },
-  { y: 280, amplitude: 10, strokeWidth: 3, duration: 16, delay: -8 },
+  { y: 30, amplitude: 4, strokeWidth: 1.5, opacity: 0.2 },
+  { y: 85, amplitude: 5, strokeWidth: 2, opacity: 0.25 },
+  { y: 145, amplitude: 7, strokeWidth: 2.25, opacity: 0.3 },
+  { y: 210, amplitude: 8, strokeWidth: 2.5, opacity: 0.35 },
+  { y: 280, amplitude: 10, strokeWidth: 3, opacity: 0.4 },
 ];
 
 function wavePath(y: number, amplitude: number) {
@@ -46,11 +50,12 @@ export function HeroWaves({ className }: { className?: string }) {
       strokeLinecap="round"
       viewBox={`0 0 ${VIEW_WIDTH} 300`}
     >
-      {waves.map((wave) => {
+      {waves.map((wave, index) => {
         const d = wavePath(wave.y, wave.amplitude);
+        const delay = SWELL_START + (waves.length - 1 - index) * CASCADE;
         const timing = {
-          animationDuration: `${wave.duration}s`,
-          animationDelay: `${wave.delay}s`,
+          animationDuration: `${SWELL_DURATION}s`,
+          animationDelay: `${delay}s`,
         };
         return (
           <g
@@ -59,11 +64,10 @@ export function HeroWaves({ className }: { className?: string }) {
             strokeWidth={wave.strokeWidth}
             style={timing}
           >
-            {/* 0.4 is the opacity the hero text contrast was measured at. */}
             <path
               className="animate-wave-crest motion-reduce:hidden"
               d={d}
-              opacity={0.4}
+              opacity={wave.opacity}
               pathLength={100}
               strokeDasharray={`${CREST_DASH} 100`}
               strokeDashoffset={CREST_DASH}
