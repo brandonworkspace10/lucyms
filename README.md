@@ -35,7 +35,7 @@ Content lives in `content/`. You shouldn't need to touch components to make upda
 | Merch (names, prices in cents, sizes, photos) | `content/products.ts` |
 | Gallery photos, band photo, hero photo/video | `content/gallery.ts` (put images in `public/photos/`) |
 | Film details, trailer, screenings | `content/film.ts` |
-| Logo | `public/brand/lm-logo.svg` and `app/icon.svg` |
+| Logo | `public/brand/lm-logo-dark.png` (header) and `public/brand/lm-logo.png` (footer), plus `app/icon.png` |
 
 The homepage shows the newest upload from the YouTube channel automatically. To feature a specific video instead, set `youtube.pinnedVideoId` in `content/site.ts`.
 

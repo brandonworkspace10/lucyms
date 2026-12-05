@@ -7,9 +7,10 @@ interface LogoProps {
   className?: string;
 }
 
-// TODO: Replace /public/brand/lm-logo.svg with the real circular "LM" logo file
-// (an SVG or a square PNG at least 512×512) and keep the same filename.
 export function Logo({ tone = "light", className }: LogoProps) {
+  const mark =
+    tone === "deep" ? "/brand/lm-logo.png" : "/brand/lm-logo-dark.png";
+
   return (
     <Link
       className={cn(
@@ -26,7 +27,7 @@ export function Logo({ tone = "light", className }: LogoProps) {
         className="size-11 shrink-0"
         height={44}
         priority
-        src="/brand/lm-logo.svg"
+        src={mark}
         width={44}
       />
       <span
