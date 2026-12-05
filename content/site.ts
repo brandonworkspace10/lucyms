@@ -62,14 +62,6 @@ export const socials: SocialLink[] = [
 
 export const spotifyArtistId = "0So46E4bG4OuoXn1h5Kmbz";
 
-/** Crisp artist photo for the Listen section. Replace with a higher-res file when available. */
-export const listenPhoto = {
-  src: "/photos/lucy-listen.jpg",
-  alt: "Lucy Morningstar smiling with her acoustic guitar",
-  width: 532,
-  height: 640,
-};
-
 export const youtube = {
   channelId: "UCLFZLne3YHXzW6XJFbWHRlg",
   // Set to a video ID to pin a specific video on the homepage instead of the latest upload.

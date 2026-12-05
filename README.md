@@ -34,7 +34,6 @@ Content lives in `content/`. You shouldn't need to touch components to make upda
 | Tour dates | `content/shows.json`: add `{ "date": "YYYY-MM-DD", "venue", "city", "ticketUrl" or "rsvpUrl" }`. Past dates move to the archive automatically (the page refreshes hourly). |
 | Merch (names, prices in cents, sizes, photos) | `content/products.ts` |
 | Gallery photos, band photo, hero photo/video | `content/gallery.ts` (put images in `public/photos/`) |
-| Listen section artist photo | `public/photos/lucy-listen.jpg` (and `listenPhoto` in `content/site.ts`) |
 | Film details, trailer, screenings | `content/film.ts` |
 | Logo | `public/brand/lm-logo-dark.png` (header) and `public/brand/lm-logo.png` (footer), plus `app/icon.png` |
 
