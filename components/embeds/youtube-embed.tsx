@@ -14,6 +14,7 @@ interface YouTubeEmbedProps {
 /** Loads only a thumbnail until the visitor presses play. */
 export function YouTubeEmbed({ videoId, title, className }: YouTubeEmbedProps) {
   const [playing, setPlaying] = useState(false);
+  const [thumb, setThumb] = useState<"maxres" | "hq">("maxres");
 
   return (
     <div
@@ -41,8 +42,14 @@ export function YouTubeEmbed({ videoId, title, className }: YouTubeEmbedProps) {
             alt=""
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
             fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+            onError={() => {
+              if (thumb === "maxres") {
+                setThumb("hq");
+              }
+            }}
+            priority
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            src={`https://i.ytimg.com/vi/${videoId}/${thumb === "maxres" ? "maxresdefault" : "hqdefault"}.jpg`}
           />
           <span className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/20 to-transparent" />
           <span className="absolute inset-0 flex items-center justify-center">
