@@ -21,7 +21,7 @@ import { film } from "@/content/film";
 import { heroMedia } from "@/content/gallery";
 import { products } from "@/content/products";
 import { getNextShow } from "@/content/shows";
-import { site, socials, youtube } from "@/content/site";
+import { listenPhoto, site, socials, youtube } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { getLatestVideo } from "@/lib/youtube";
 
@@ -141,7 +141,20 @@ export default async function HomePage() {
             />
           </Reveal>
           <Reveal delay={0.1}>
-            <SpotifyEmbed />
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
+              <div className="relative mx-auto aspect-[532/640] w-full max-w-[260px] shrink-0 overflow-hidden rounded-2xl ring-1 ring-deep-border sm:mx-0">
+                <Image
+                  alt={listenPhoto.alt}
+                  className="object-cover"
+                  fill
+                  priority
+                  quality={95}
+                  sizes="260px"
+                  src={listenPhoto.src}
+                />
+              </div>
+              <SpotifyEmbed className="min-w-0 flex-1" />
+            </div>
           </Reveal>
         </div>
       </section>
