@@ -97,7 +97,7 @@ export function EventCard({
 
       <div className="min-w-0 flex-1">
         {featured ? (
-          <p className="mb-2 inline-flex rounded-full bg-highlight px-3 py-0.5 font-bold text-highlight-foreground text-xs uppercase tracking-wider">
+          <p className="mb-2 inline-flex rounded-full bg-status-info px-3 py-0.5 font-bold text-status-info-foreground text-xs uppercase tracking-wider">
             Next show
           </p>
         ) : null}
@@ -124,7 +124,7 @@ export function EventCard({
           <a
             className={cn(
               buttonVariants({
-                variant: action.primary ? "default" : "outline",
+                variant: action.primary && featured ? "default" : "outline",
                 size: "lg",
               }),
               "w-full sm:w-auto"
@@ -141,7 +141,7 @@ export function EventCard({
           </a>
         ) : (
           <p className="rounded-full bg-muted px-4 py-2.5 text-center font-medium text-muted-foreground text-sm">
-            Details soon
+            Ticket details coming soon
           </p>
         )}
       </div>

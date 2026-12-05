@@ -1,5 +1,6 @@
 // TODO: Replace every field in this file with the real film details.
 export const film = {
+  published: false,
   title: "Morningstar: Songs from the Road",
   logline:
     "A singer, a van and ten thousand miles of coastline — the story behind the songs.",

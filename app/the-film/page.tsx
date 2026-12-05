@@ -1,4 +1,9 @@
-import { BellRingIcon, CalendarIcon, MapPinIcon } from "lucide-react";
+import {
+  BellRingIcon,
+  CalendarIcon,
+  ClapperboardIcon,
+  MapPinIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
@@ -9,11 +14,53 @@ import { film } from "@/content/film";
 
 export const metadata: Metadata = {
   title: "The Film",
-  description: `${film.title} — ${film.logline} Watch the trailer and get notified about screenings.`,
+  description:
+    "A Lucy Morningstar film is in the works. Join the notification list for the first confirmed release and screening news.",
   alternates: { canonical: "/the-film" },
 };
 
 export default function TheFilmPage() {
+  if (!film.published) {
+    return (
+      <>
+        <section
+          aria-labelledby="film-hero-title"
+          className="relative overflow-hidden bg-deep text-deep-foreground"
+        >
+          <div
+            aria-hidden="true"
+            className="tie-dye absolute -top-32 -right-32 size-[30rem] animate-drift rounded-full opacity-25 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+            <ClapperboardIcon
+              aria-hidden="true"
+              className="size-12 text-deep-accent"
+            />
+            <SectionHeader
+              as="h1"
+              className="mt-6"
+              description="A new film project is taking shape around Lucy’s music and life on the road. Release details will be shared here as soon as they are confirmed."
+              eyebrow="The Film"
+              id="film-hero-title"
+              title="The story is still unfolding"
+              tone="deep"
+            />
+          </div>
+        </section>
+        <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="rounded-4xl bg-card p-6 shadow-card ring-1 ring-border sm:p-9">
+            <BellRingIcon aria-hidden="true" className="size-8 text-brand" />
+            <h2 className="mt-4 font-display text-3xl">Hear when it’s ready</h2>
+            <p className="mt-3 text-lg text-muted-foreground">
+              Join the film list for confirmed trailer, release, and screening
+              news. One email when there is something real to share.
+            </p>
+            <SignupForm buttonLabel="Notify me" className="mt-6" list="film" />
+          </div>
+        </section>
+      </>
+    );
+  }
   return (
     <>
       <section
@@ -46,7 +93,7 @@ export default function TheFilmPage() {
                   sizes="(min-width: 1280px) 1232px, 100vw"
                   src={film.poster.src}
                 />
-                <p className="absolute top-4 left-4 rounded-full bg-highlight px-4 py-1.5 font-bold text-highlight-foreground text-sm uppercase tracking-wider">
+                <p className="absolute top-4 left-4 rounded-full bg-status-info px-4 py-1.5 font-bold text-sm text-status-info-foreground uppercase tracking-wider">
                   Trailer coming soon
                 </p>
               </div>

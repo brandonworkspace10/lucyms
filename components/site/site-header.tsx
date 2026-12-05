@@ -8,7 +8,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-border border-b bg-background/95 supports-backdrop-filter:bg-background/85 supports-backdrop-filter:backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-18">
-        <Logo />
+        <Logo className="[&>span]:hidden min-[360px]:[&>span]:inline" />
         <nav aria-label="Main" className="hidden lg:block">
           <NavLinks />
         </nav>

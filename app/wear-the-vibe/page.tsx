@@ -1,8 +1,15 @@
-import { HeartHandshakeIcon, PackageIcon, SparklesIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  BellIcon,
+  HeartHandshakeIcon,
+  PackageCheckIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
+import { SignupForm } from "@/components/forms/signup-form";
 import { PageIntro } from "@/components/page-intro";
-import { ProductCard } from "@/components/product-card";
-import { products } from "@/content/products";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Wear the Vibe",
@@ -11,21 +18,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/wear-the-vibe" },
 };
 
-// TODO: Confirm these promises match the real fulfillment setup.
 const perks = [
-  { icon: SparklesIcon, text: "Each tie-dye piece is one of a kind" },
+  { icon: PackageCheckIcon, text: "Made to order by Printify" },
   {
     icon: HeartHandshakeIcon,
     text: "Every purchase supports independent music",
   },
-  { icon: PackageIcon, text: "Ships from the road in 5–7 days" },
+  {
+    icon: ShieldCheckIcon,
+    text: "Secure checkout and shipping through Printify",
+  },
 ];
 
 export default function WearTheVibePage() {
+  const storeUrl = site.printifyStoreUrl;
   return (
     <>
       <PageIntro
-        description="Hand-dyed sunshine you can wear. Pick your size, add to your bag, and check out when you’re ready."
+        description="Sun-soaked Lucy Morningstar merch, made to order and fulfilled by Printify."
         eyebrow="Wear the Vibe"
         title="Official merch"
       >
@@ -40,16 +50,72 @@ export default function WearTheVibePage() {
       </PageIntro>
 
       <section
-        aria-label="Products"
-        className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24"
+        aria-labelledby="store-title"
+        className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-24"
       >
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product, index) => (
-            <li key={product.id}>
-              <ProductCard priority={index < 2} product={product} />
-            </li>
-          ))}
-        </ul>
+        <div className="relative overflow-hidden rounded-4xl bg-card p-6 shadow-card ring-1 ring-border sm:p-10">
+          <div
+            aria-hidden="true"
+            className="tie-dye absolute -top-24 -right-20 size-64 animate-tie-dye rounded-full opacity-20 blur-3xl"
+          />
+          <div className="relative max-w-2xl">
+            {storeUrl ? (
+              <>
+                <p className="font-semibold text-brand text-sm uppercase tracking-[0.18em]">
+                  The shop is open
+                </p>
+                <h2
+                  className="mt-3 font-display text-4xl sm:text-5xl"
+                  id="store-title"
+                >
+                  Wear the good energy
+                </h2>
+                <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+                  Browse available colors, sizes, and current shipping options
+                  in Lucy’s official Printify store.
+                </p>
+                <a
+                  className={buttonVariants({
+                    size: "xl",
+                    className: "mt-7",
+                  })}
+                  href={storeUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Shop Lucy’s Printify Store
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
+                </a>
+              </>
+            ) : (
+              <>
+                <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+                  <BellIcon aria-hidden="true" className="size-6" />
+                </span>
+                <p className="mt-5 font-semibold text-brand text-sm uppercase tracking-[0.18em]">
+                  Shop opening soon
+                </p>
+                <h2
+                  className="mt-3 font-display text-4xl sm:text-5xl"
+                  id="store-title"
+                >
+                  The next merch drop is taking shape
+                </h2>
+                <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+                  Lucy’s official Printify store is being prepared now. Join the
+                  road crew and you’ll hear when the first pieces go live.
+                </p>
+                <SignupForm
+                  buttonLabel="Tell me when it opens"
+                  className="mt-7 max-w-xl"
+                  helperText="Merch news, new music, and tour dates. Unsubscribe anytime."
+                  list="newsletter"
+                />
+              </>
+            )}
+          </div>
+        </div>
       </section>
     </>
   );

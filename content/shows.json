@@ -3,7 +3,9 @@
   "shows": [
     {
       "id": "2026-12-12-santa-cruz",
+      "published": false,
       "date": "2026-12-12",
+      "timeZone": "America/Los_Angeles",
       "time": "8:00 PM",
       "venue": "The Driftwood Room",
       "city": "Santa Cruz, CA",
@@ -12,7 +14,9 @@
     },
     {
       "id": "2026-12-19-san-diego",
+      "published": false,
       "date": "2026-12-19",
+      "timeZone": "America/Los_Angeles",
       "time": "7:30 PM",
       "venue": "Tidepool Social Club",
       "city": "San Diego, CA",
@@ -20,7 +24,9 @@
     },
     {
       "id": "2027-01-09-ventura",
+      "published": false,
       "date": "2027-01-09",
+      "timeZone": "America/Los_Angeles",
       "time": "2:00 PM",
       "venue": "Harbor Lawn Stage",
       "city": "Ventura, CA",
@@ -29,7 +35,9 @@
     },
     {
       "id": "2027-01-23-los-angeles",
+      "published": false,
       "date": "2027-01-23",
+      "timeZone": "America/Los_Angeles",
       "time": "9:00 PM",
       "venue": "The Golden Hour Lounge",
       "city": "Los Angeles, CA",
@@ -37,7 +45,9 @@
     },
     {
       "id": "2027-02-06-brooklyn",
+      "published": false,
       "date": "2027-02-06",
+      "timeZone": "America/New_York",
       "time": "8:00 PM",
       "venue": "Canal Street Hall",
       "city": "Brooklyn, NY",
@@ -45,19 +55,25 @@
     },
     {
       "id": "2026-09-12-asheville",
+      "published": false,
       "date": "2026-09-12",
+      "timeZone": "America/New_York",
       "venue": "Riverbend Music Barn",
       "city": "Asheville, NC"
     },
     {
       "id": "2026-08-15-asbury",
+      "published": false,
       "date": "2026-08-15",
+      "timeZone": "America/New_York",
       "venue": "Boardwalk Summer Stage",
       "city": "Asbury Park, NJ"
     },
     {
       "id": "2026-07-04-venice",
+      "published": false,
       "date": "2026-07-04",
+      "timeZone": "America/Los_Angeles",
       "venue": "Sandbar Pavilion",
       "city": "Venice, CA"
     }

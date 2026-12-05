@@ -1,9 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import type Stripe from "stripe";
 import { z } from "zod";
-import { getProduct } from "@/content/products";
 import { site } from "@/content/site";
 import { addSubscriber, sendInquiry } from "@/lib/email";
 import { getStripe } from "@/lib/stripe";
@@ -152,47 +150,24 @@ export async function createCheckoutSession(
     };
   }
   const { items, tipCents } = parsed.data;
+  if (items.length > 0) {
+    return {
+      error:
+        "Merch checkout is moving to Printify. Visit Wear the Vibe for the latest shop status.",
+    };
+  }
   if (tipCents > 0 && tipCents < MIN_TIP_CENTS) {
     return { error: "Tips start at $1." };
   }
-
-  const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
-  for (const item of items) {
-    const product = getProduct(item.productId);
-    if (!product?.sizes.includes(item.size)) {
-      return { error: "One of the items in your cart is no longer available." };
-    }
-    lineItems.push({
-      quantity: item.quantity,
-      price_data: {
-        currency: "usd",
-        unit_amount: product.price,
-        product_data: {
-          name: `${product.name} — ${item.size}`,
-          metadata: { productId: product.id, size: item.size },
-        },
-      },
-    });
-  }
-  if (tipCents > 0) {
-    lineItems.push({
-      quantity: 1,
-      price_data: {
-        currency: "usd",
-        unit_amount: tipCents,
-        product_data: { name: "Support the Music (tip)" },
-      },
-    });
-  }
-  if (lineItems.length === 0) {
-    return { error: "Your cart is empty." };
+  if (tipCents === 0) {
+    return { error: "Choose a support amount to continue." };
   }
 
   const stripe = getStripe();
   if (!stripe) {
     return {
       error:
-        "Checkout isn't connected yet. (Set STRIPE_SECRET_KEY to enable payments.)",
+        "Secure support checkout is temporarily unavailable. Please try again later.",
     };
   }
 
@@ -203,13 +178,18 @@ export async function createCheckoutSession(
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      line_items: lineItems,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: "usd",
+            unit_amount: tipCents,
+            product_data: { name: "Support Lucy’s Music" },
+          },
+        },
+      ],
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout`,
-      // TODO: Add shipping_options (flat rate / free over $X) once shipping prices are decided.
-      ...(items.length > 0 && {
-        shipping_address_collection: { allowed_countries: ["US", "CA"] },
-      }),
     });
     return session.url
       ? { url: session.url }

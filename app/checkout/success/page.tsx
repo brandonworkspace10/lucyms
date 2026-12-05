@@ -1,7 +1,6 @@
 import { ArrowRightIcon, PartyPopperIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClearCart } from "@/components/checkout/clear-cart";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getStripe } from "@/lib/stripe";
@@ -35,13 +34,12 @@ export default async function CheckoutSuccessPage({
 
   return (
     <section className="relative overflow-hidden">
-      {session ? <ClearCart /> : null}
       <div
         aria-hidden="true"
         className="tie-dye pointer-events-none absolute -top-32 left-1/2 size-[32rem] -translate-x-1/2 animate-drift rounded-full opacity-30 blur-3xl"
       />
       <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:py-28">
-        <span className="flex size-16 items-center justify-center rounded-full bg-highlight text-highlight-foreground">
+        <span className="flex size-16 items-center justify-center rounded-full bg-status-success text-status-success-foreground">
           <PartyPopperIcon aria-hidden="true" className="size-8" />
         </span>
         {session ? (
@@ -50,13 +48,13 @@ export default async function CheckoutSuccessPage({
               Thank you{firstName ? `, ${firstName}` : ""}!
             </h1>
             <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-              {/* TODO: Have Lucy personalize this note. */}
-              You just helped keep the van rolling and the songs coming. A
-              receipt is on its way to{" "}
+              You just helped keep the van rolling and the songs coming. Your
+              support goes directly toward independent music. A receipt is on
+              its way to{" "}
               <strong className="text-foreground">
                 {session.customer_details?.email ?? "your inbox"}
               </strong>
-              . If you ordered merch, we’ll email tracking as soon as it ships.
+              .
             </p>
           </>
         ) : (
@@ -66,7 +64,14 @@ export default async function CheckoutSuccessPage({
             </h1>
             <p className="mt-5 text-lg text-muted-foreground">
               We couldn’t find a completed payment for this page. If you were
-              charged, check your email for a Stripe receipt.
+              charged, check your email for a Stripe receipt or contact{" "}
+              <a
+                className="font-semibold text-link underline underline-offset-4"
+                href="mailto:booking@lucymorningstar.com"
+              >
+                booking@lucymorningstar.com
+              </a>
+              .
             </p>
           </>
         )}
@@ -82,7 +87,7 @@ export default async function CheckoutSuccessPage({
             Back home
           </Link>
         </div>
-        <p className="mt-10 font-semibold">Say hi and tag your new merch:</p>
+        <p className="mt-10 font-semibold">Stay close to the music:</p>
         <SocialLinks className="mt-2 justify-center" />
       </div>
     </section>

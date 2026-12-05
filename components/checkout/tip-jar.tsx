@@ -5,12 +5,13 @@ import { useId, useState } from "react";
 import { formatPrice } from "@/content/products";
 import { cn } from "@/lib/utils";
 
-// TODO: Adjust preset amounts and what each one pays for.
 const presets = [
   { cents: 500, label: "A coffee for the road" },
   { cents: 1500, label: "A fresh set of strings" },
   { cents: 3000, label: "Half a tank of gas" },
 ];
+const TIP_RE = /^\d+(?:\.\d{0,2})?$/;
+const MAX_TIP_CENTS = 100_000;
 
 function initialChoice(cents: number) {
   if (cents === 0) {
@@ -24,23 +25,28 @@ function initialChoice(cents: number) {
 interface TipJarProps {
   value: number;
   onChange: (cents: number) => void;
+  disabled?: boolean;
 }
 
-export function TipJar({ value, onChange }: TipJarProps) {
+export function TipJar({ value, onChange, disabled = false }: TipJarProps) {
   const id = useId();
   const [custom, setCustom] = useState("");
   const [choice, setChoice] = useState(() => initialChoice(value));
+  const [customError, setCustomError] = useState<string | null>(null);
   const centsFrom = (dollars: string) => {
+    if (!TIP_RE.test(dollars)) {
+      return null;
+    }
     const cents = Math.round(Number(dollars) * 100);
-    return Number.isFinite(cents) && cents >= 100 ? cents : 0;
+    return cents >= 100 && cents <= MAX_TIP_CENTS ? cents : null;
   };
 
   const optionClass = (selected: boolean) =>
     cn(
-      "flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl border-2 px-4 py-3 text-left transition-colors duration-150",
+      "flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl border-2 px-4 py-3 text-left transition-colors duration-150 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
       "peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-2",
       selected
-        ? "border-foreground bg-highlight text-highlight-foreground"
+        ? "border-control-selected bg-control-selected text-control-selected-foreground"
         : "border-input bg-card hover:bg-accent"
     );
 
@@ -50,33 +56,51 @@ export function TipJar({ value, onChange }: TipJarProps) {
       className="rounded-3xl bg-card p-5 ring-1 ring-border sm:p-6"
     >
       <div className="flex items-start gap-3">
-        <span className="tie-dye flex size-11 shrink-0 animate-tie-dye items-center justify-center rounded-full">
-          <HeartIcon
-            aria-hidden="true"
-            className="size-5 fill-card text-card"
-          />
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+          <HeartIcon aria-hidden="true" className="size-5" />
         </span>
         <div>
-          <h2 className="font-display text-2xl" id={`${id}-title`}>
+          <h2 className="font-semibold text-xl" id={`${id}-title`}>
             Support the Music
           </h2>
           <p className="mt-1 text-muted-foreground">
-            Independent music runs on people like you. Every tip goes straight
-            to keeping the van on the road. Totally optional.
+            Choose an amount that feels right. No pressure—listening and sharing
+            already help.
           </p>
         </div>
       </div>
 
       <fieldset className="mt-5">
         <legend className="sr-only">Choose a tip amount</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <label>
+            <input
+              checked={choice === "none"}
+              className="peer sr-only"
+              disabled={disabled}
+              name={`${id}-tip`}
+              onChange={() => {
+                setCustom("");
+                setCustomError(null);
+                setChoice("none");
+                onChange(0);
+              }}
+              type="radio"
+            />
+            <span className={optionClass(choice === "none")}>
+              <span className="font-bold text-lg">No tip</span>
+              <span className="text-sm">Not today</span>
+            </span>
+          </label>
           {presets.map((preset) => (
             <label key={preset.cents}>
               <input
                 checked={choice === String(preset.cents)}
                 className="peer sr-only"
+                disabled={disabled}
                 name={`${id}-tip`}
                 onChange={() => {
+                  setCustomError(null);
                   setChoice(String(preset.cents));
                   onChange(preset.cents);
                 }}
@@ -94,10 +118,17 @@ export function TipJar({ value, onChange }: TipJarProps) {
             <input
               checked={choice === "custom"}
               className="peer sr-only"
+              disabled={disabled}
               name={`${id}-tip`}
               onChange={() => {
                 setChoice("custom");
-                onChange(centsFrom(custom));
+                const cents = centsFrom(custom);
+                setCustomError(
+                  custom && cents === null
+                    ? "Enter an amount from $1 to $1,000 with no more than 2 decimal places."
+                    : null
+                );
+                onChange(cents ?? 0);
               }}
               type="radio"
             />
@@ -124,17 +155,27 @@ export function TipJar({ value, onChange }: TipJarProps) {
                 $
               </span>
               <input
-                aria-describedby={`${id}-custom-hint`}
+                aria-describedby={`${id}-custom-hint${customError ? ` ${id}-custom-error` : ""}`}
+                aria-invalid={customError ? true : undefined}
                 className="h-12 w-full rounded-xl border border-input bg-card pr-4 pl-8 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                disabled={disabled}
                 id={`${id}-custom`}
                 inputMode="decimal"
+                max={1000}
                 min={1}
                 onChange={(event) => {
-                  setCustom(event.target.value);
-                  onChange(centsFrom(event.target.value));
+                  const next = event.target.value;
+                  const cents = centsFrom(next);
+                  setCustom(next);
+                  setCustomError(
+                    next && cents === null
+                      ? "Enter an amount from $1 to $1,000 with no more than 2 decimal places."
+                      : null
+                  );
+                  onChange(cents ?? 0);
                 }}
-                placeholder="20"
-                step="1"
+                placeholder="20.00"
+                step="0.01"
                 type="number"
                 value={custom}
               />
@@ -145,22 +186,18 @@ export function TipJar({ value, onChange }: TipJarProps) {
             >
               Minimum $1.
             </p>
+            <div aria-live="polite">
+              {customError ? (
+                <p
+                  className="mt-2 font-medium text-destructive text-sm"
+                  id={`${id}-custom-error`}
+                >
+                  {customError}
+                </p>
+              ) : null}
+            </div>
           </div>
         ) : null}
-
-        {choice === "none" ? null : (
-          <button
-            className="mt-4 inline-flex min-h-11 cursor-pointer items-center font-medium text-link text-sm underline underline-offset-4"
-            onClick={() => {
-              setCustom("");
-              setChoice("none");
-              onChange(0);
-            }}
-            type="button"
-          >
-            Remove tip
-          </button>
-        )}
       </fieldset>
     </section>
   );

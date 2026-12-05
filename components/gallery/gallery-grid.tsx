@@ -23,6 +23,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
 
   const visible = useMemo(
     () =>
@@ -47,18 +48,15 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
 
   return (
     <div>
-      <div
-        aria-label="Filter photos"
-        className="mb-8 flex flex-wrap gap-2"
-        role="toolbar"
-      >
+      <fieldset className="mb-8 flex flex-wrap gap-2">
+        <legend className="sr-only">Filter photos</legend>
         {filters.map((option) => (
           <button
             aria-pressed={filter === option}
             className={cn(
               "inline-flex h-11 cursor-pointer items-center rounded-full border px-5 font-semibold text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
               filter === option
-                ? "border-foreground bg-foreground text-background"
+                ? "border-control-selected bg-control-selected text-control-selected-foreground"
                 : "border-input bg-card hover:bg-accent"
             )}
             key={option}
@@ -68,7 +66,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
             {option}
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <p aria-live="polite" className="sr-only">
         Showing {visible.length} photos
@@ -90,7 +88,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                 src={photo.src}
                 width={photo.width}
               />
-              <span className="absolute top-3 left-3 rounded-full bg-highlight px-3 py-1 font-bold text-highlight-foreground text-xs uppercase tracking-wider">
+              <span className="absolute top-3 left-3 rounded-full bg-status-info px-3 py-1 font-bold text-status-info-foreground text-xs uppercase tracking-wider">
                 {photo.category}
               </span>
               <span className="sr-only">Open larger view</span>
@@ -110,7 +108,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
         <DialogPortal>
           <DialogOverlay className="bg-scrim/90 supports-backdrop-filter:backdrop-blur-sm" />
           <DialogPrimitive.Popup
-            className="data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 flex flex-col items-center justify-center p-4 outline-none data-closed:animate-out data-open:animate-in sm:p-10"
+            className="data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 flex flex-col items-center justify-center overscroll-contain p-4 outline-none data-closed:animate-out data-open:animate-in sm:p-10"
             onKeyDown={(event) => {
               if (event.key === "ArrowRight") {
                 step(1);
@@ -120,18 +118,25 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
             }}
             onTouchEnd={(event) => {
               const start = touchStartX.current;
+              const startY = touchStartY.current;
               const end = event.changedTouches[0]?.clientX;
+              const endY = event.changedTouches[0]?.clientY;
               if (
                 start !== null &&
+                startY !== null &&
                 end !== undefined &&
-                Math.abs(end - start) > 50
+                endY !== undefined &&
+                Math.abs(end - start) > 50 &&
+                Math.abs(end - start) > Math.abs(endY - startY)
               ) {
                 step(end < start ? 1 : -1);
               }
               touchStartX.current = null;
+              touchStartY.current = null;
             }}
             onTouchStart={(event) => {
               touchStartX.current = event.touches[0]?.clientX ?? null;
+              touchStartY.current = event.touches[0]?.clientY ?? null;
             }}
           >
             {current ? (
@@ -165,7 +170,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                 <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-between sm:inset-x-6">
                   <Button
                     aria-label="Previous photo"
-                    className="bg-scrim/60"
+                    className="bg-overlay-control text-overlay-control-foreground"
                     onClick={() => step(-1)}
                     size="icon-xl"
                     variant="onDeep"
@@ -174,7 +179,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                   </Button>
                   <Button
                     aria-label="Next photo"
-                    className="bg-scrim/60"
+                    className="bg-overlay-control text-overlay-control-foreground"
                     onClick={() => step(1)}
                     size="icon-xl"
                     variant="onDeep"
@@ -186,7 +191,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                   render={
                     <Button
                       aria-label="Close"
-                      className="absolute top-4 right-4 bg-scrim/60"
+                      className="absolute top-4 right-4 bg-overlay-control text-overlay-control-foreground"
                       size="icon-xl"
                       variant="onDeep"
                     />

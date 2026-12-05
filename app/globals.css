@@ -41,6 +41,7 @@
   --color-gold-300: oklch(0.85 0.094 82);
   --color-gold-400: oklch(0.77 0.13 82);
 
+  --color-danger-300: oklch(0.82 0.1 20);
   --color-danger-700: oklch(0.5 0.185 20);
 }
 
@@ -80,6 +81,21 @@
   --color-deep-border: var(--deep-border);
   --color-scrim: var(--scrim);
   --color-wave: var(--wave);
+  --color-control-selected: var(--control-selected);
+  --color-control-selected-foreground: var(--control-selected-foreground);
+  --color-event-indicator: var(--event-indicator);
+  --color-price-badge: var(--price-badge);
+  --color-price-badge-foreground: var(--price-badge-foreground);
+  --color-status-info: var(--status-info);
+  --color-status-info-foreground: var(--status-info-foreground);
+  --color-status-success: var(--status-success);
+  --color-status-success-foreground: var(--status-success-foreground);
+  --color-overlay-control: var(--overlay-control);
+  --color-overlay-control-foreground: var(--overlay-control-foreground);
+  --color-overlay-caption: var(--overlay-caption);
+  --color-overlay-caption-foreground: var(--overlay-caption-foreground);
+  --color-backdrop: var(--backdrop);
+  --color-danger-on-deep: var(--danger-on-deep);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -128,6 +144,11 @@
  *   deep-accent on deep .................. 7.2:1
  *   highlight-foreground on highlight .... 9.7:1
  *   deep-foreground on wave at 40% over scrim ... 5.9:1 (crest's max opacity)
+ *   control-selected-foreground on control-selected ... 14.3:1
+ *   status-info-foreground on status-info ...... 9.7:1
+ *   status-success-foreground on status-success 11.7:1
+ *   overlay-control-foreground on overlay-control ... 14.3:1
+ *   danger-on-deep on deep-raised ............... 4.5:1
  */
 :root {
   color-scheme: light;
@@ -165,6 +186,21 @@
   --deep-border: var(--color-teal-700);
   --scrim: var(--color-teal-950);
   --wave: var(--color-teal-400);
+  --control-selected: var(--color-teal-950);
+  --control-selected-foreground: var(--color-sand-50);
+  --event-indicator: var(--color-coral-700);
+  --price-badge: var(--color-gold-300);
+  --price-badge-foreground: var(--color-teal-950);
+  --status-info: var(--color-gold-300);
+  --status-info-foreground: var(--color-teal-950);
+  --status-success: var(--color-teal-200);
+  --status-success-foreground: var(--color-teal-950);
+  --overlay-control: var(--color-teal-950);
+  --overlay-control-foreground: var(--color-sand-50);
+  --overlay-caption: var(--color-teal-950);
+  --overlay-caption-foreground: var(--color-sand-50);
+  --backdrop: oklch(0.26 0.04 208 / 0.8);
+  --danger-on-deep: var(--color-danger-300);
   --shadow-color: var(--color-sand-600);
   --shadow-color-strong: var(--color-sand-700);
 

@@ -1,31 +1,30 @@
-"use client";
-
 import { ShoppingBagIcon } from "lucide-react";
 import Link from "next/link";
-import { useCart } from "@/components/cart/cart-provider";
+import { site } from "@/content/site";
 
 export function CartButton() {
-  const { count, ready } = useCart();
-  const label =
-    ready && count > 0
-      ? `Bag, ${count} ${count === 1 ? "item" : "items"}`
-      : "Bag, empty";
-
+  const className =
+    "relative inline-flex size-11 items-center justify-center rounded-full transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2";
+  if (site.printifyStoreUrl) {
+    return (
+      <a
+        aria-label="Open Lucy’s Printify store in a new tab"
+        className={className}
+        href={site.printifyStoreUrl}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <ShoppingBagIcon aria-hidden="true" className="size-5" />
+      </a>
+    );
+  }
   return (
     <Link
-      aria-label={label}
+      aria-label="Merch shop"
       className="relative inline-flex size-11 items-center justify-center rounded-full transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
-      href="/checkout"
+      href="/wear-the-vibe"
     >
       <ShoppingBagIcon aria-hidden="true" className="size-5" />
-      {ready && count > 0 ? (
-        <span
-          aria-hidden="true"
-          className="absolute top-0.5 right-0.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 font-bold text-[11px] text-primary-foreground tabular-nums leading-5"
-        >
-          {count > 9 ? "9+" : count}
-        </span>
-      ) : null}
     </Link>
   );
 }

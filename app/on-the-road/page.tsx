@@ -80,8 +80,14 @@ export default function OnTheRoadPage() {
             </ul>
           ) : (
             <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
-              No shows on the calendar right now — new dates are coming soon.
-              Join the newsletter at the bottom of the page to hear first.
+              No shows are announced right now.{" "}
+              <a
+                className="font-semibold text-link underline underline-offset-4"
+                href="#newsletter"
+              >
+                Join the road crew
+              </a>{" "}
+              to hear when a new date lands.
             </p>
           )}
         </TourCalendar>

@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2Icon, Loader2Icon } from "lucide-react";
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 import { type FormState, subscribe } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,11 +28,23 @@ export function SignupForm({
 }: SignupFormProps) {
   const [state, formAction, pending] = useActionState(subscribe, initialState);
   const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLOutputElement>(null);
   const deep = tone === "deep";
   const emailError = state.fieldErrors?.email;
   const describedBy = [helperText && `${id}-help`, emailError && `${id}-error`]
     .filter(Boolean)
     .join(" ");
+
+  useEffect(() => {
+    if (state.status === "success") {
+      successRef.current?.focus();
+    } else if (state.status === "error" && emailError) {
+      formRef.current
+        ?.querySelector<HTMLInputElement>("input[type=email]")
+        ?.focus();
+    }
+  }, [emailError, state.status]);
 
   if (state.status === "success") {
     return (
@@ -44,6 +56,8 @@ export function SignupForm({
             : "bg-secondary text-secondary-foreground",
           className
         )}
+        ref={successRef}
+        tabIndex={-1}
       >
         <CheckCircle2Icon
           aria-hidden="true"
@@ -55,7 +69,12 @@ export function SignupForm({
   }
 
   return (
-    <form action={formAction} className={cn("w-full", className)} noValidate>
+    <form
+      action={formAction}
+      className={cn("w-full", className)}
+      noValidate
+      ref={formRef}
+    >
       <input name="list" type="hidden" value={list} />
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label htmlFor={`${id}-company`}>Company</label>
@@ -93,6 +112,7 @@ export function SignupForm({
           name="email"
           placeholder="you@example.com"
           required
+          spellCheck={false}
           type="email"
         />
         <Button
@@ -123,7 +143,7 @@ export function SignupForm({
           <p
             className={cn(
               "mt-2 font-medium text-sm",
-              deep ? "text-deep-accent" : "text-destructive"
+              deep ? "text-danger-on-deep" : "text-destructive"
             )}
             id={`${id}-error`}
           >

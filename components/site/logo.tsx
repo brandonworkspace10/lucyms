@@ -13,6 +13,7 @@ export function Logo({ tone = "light", className }: LogoProps) {
 
   return (
     <Link
+      aria-label="Lucy Morningstar home"
       className={cn(
         "inline-flex min-h-11 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4",
         tone === "deep"

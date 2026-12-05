@@ -21,7 +21,7 @@ interface CartContextValue {
   subtotal: number;
   /** False during server render and hydration, before the saved cart is read. */
   ready: boolean;
-  addItem: (productId: string, size: string) => void;
+  addItem: (productId: string, size: string) => "added" | "max";
   setQuantity: (productId: string, size: string, quantity: number) => void;
   removeItem: (productId: string, size: string) => void;
   clear: () => void;
@@ -74,6 +74,10 @@ const sameLine = (item: CartItem, productId: string, size: string) =>
 
 const actions = {
   addItem(productId: string, size: string) {
+    const existing = readCart().find((item) => sameLine(item, productId, size));
+    if (existing?.quantity === MAX_QUANTITY) {
+      return "max" as const;
+    }
     writeCart((items) =>
       items.some((item) => sameLine(item, productId, size))
         ? items.map((item) =>
@@ -83,6 +87,7 @@ const actions = {
           )
         : [...items, { productId, size, quantity: 1 }]
     );
+    return "added" as const;
   },
   setQuantity(productId: string, size: string, quantity: number) {
     writeCart((items) =>

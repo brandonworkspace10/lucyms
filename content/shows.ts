@@ -2,8 +2,12 @@ import data from "./shows.json";
 
 export interface Show {
   id: string;
+  /** Draft entries never render publicly. */
+  published?: boolean;
   /** YYYY-MM-DD, interpreted as the show's local calendar date. */
   date: string;
+  /** IANA timezone for deciding when the show moves to the archive. */
+  timeZone?: string;
   time?: string;
   venue: string;
   city: string;
@@ -14,24 +18,31 @@ export interface Show {
 
 const shows: Show[] = data.shows;
 
-export function todayKey(now = new Date()) {
-  // Compare calendar dates in Pacific time so a show stays "upcoming" through its own night.
+export function getPublishedShows() {
+  return shows.filter((show) => show.published !== false);
+}
+
+export function todayKey(now = new Date(), timeZone = "America/Los_Angeles") {
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Los_Angeles",
+    timeZone,
   }).format(now);
 }
 
 export function getUpcomingShows(now?: Date) {
-  const today = todayKey(now);
-  return shows
-    .filter((show) => show.date >= today)
+  return getPublishedShows()
+    .filter(
+      (show) =>
+        show.date >= todayKey(now, show.timeZone ?? "America/Los_Angeles")
+    )
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function getPastShows(now?: Date) {
-  const today = todayKey(now);
-  return shows
-    .filter((show) => show.date < today)
+  return getPublishedShows()
+    .filter(
+      (show) =>
+        show.date < todayKey(now, show.timeZone ?? "America/Los_Angeles")
+    )
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

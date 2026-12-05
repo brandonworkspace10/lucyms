@@ -18,9 +18,11 @@ Add these in Vercel → Project → Settings → Environment Variables, or in a 
 | Variable | Used for |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO and Open Graph images (defaults to `https://lucymorningstar.com`) |
-| `STRIPE_SECRET_KEY` | Stripe Checkout for merch and tips (`sk_test_…` while testing) |
+| `STRIPE_SECRET_KEY` | Stripe Checkout for voluntary music support (`sk_test_…` while testing) |
+| `NEXT_PUBLIC_PRINTIFY_STORE_URL` | Lucy’s published Printify Pop-Up Store URL. Until set, merch displays an opening-soon state. |
 | `RESEND_API_KEY` | Newsletter, film "Get notified" and booking form delivery |
-| `RESEND_AUDIENCE_ID` | Resend audience that newsletter and film signups are added to |
+| `RESEND_AUDIENCE_ID` | Resend audience for the road-crew newsletter |
+| `RESEND_FILM_AUDIENCE_ID` | Separate Resend audience for film notifications |
 | `BOOKING_INBOX` | Where booking/contact form messages are sent |
 | `EMAIL_FROM` | Sender for booking notifications, e.g. `Website <hello@lucymorningstar.com>` (the domain must be verified in Resend) |
 
@@ -31,8 +33,8 @@ Content lives in `content/`. You shouldn't need to touch components to make upda
 | What | File |
 | --- | --- |
 | Tagline, booking email, social links, Spotify/YouTube IDs | `content/site.ts` |
-| Tour dates | `content/shows.json`: add `{ "date": "YYYY-MM-DD", "venue", "city", "ticketUrl" or "rsvpUrl" }`. Past dates move to the archive automatically (the page refreshes hourly). |
-| Merch (names, prices in cents, sizes, photos) | `content/products.ts` |
+| Tour dates | `content/shows.json`: add the date, IANA `timeZone`, venue, city, and ticket or RSVP URL; set `published` to `true`. Past dates move to the archive automatically. |
+| Merch | Create and publish a Printify Pop-Up Store, complete Printify’s Stripe verification, then set `NEXT_PUBLIC_PRINTIFY_STORE_URL`. |
 | Gallery photos, band photo, hero photo/video | `content/gallery.ts` (put images in `public/photos/`) |
 | Film details, trailer, screenings | `content/film.ts` |
 | Logo | `public/brand/lm-logo-dark.png` (header) and `public/brand/lm-logo.png` (footer), plus `app/icon.png` |

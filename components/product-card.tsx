@@ -2,8 +2,7 @@
 
 import { ShoppingBagIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useCart } from "@/components/cart/cart-provider";
 import { Button } from "@/components/ui/button";
@@ -23,32 +22,37 @@ export function ProductCard({
   priority = false,
 }: ProductCardProps) {
   const { addItem } = useCart();
-  const router = useRouter();
   const [size, setSize] = useState<string | null>(null);
   const [showSizeError, setShowSizeError] = useState(false);
   const id = useId();
+  const firstSizeRef = useRef<HTMLInputElement>(null);
   const errorId = `${id}-size-error`;
 
   const handleAdd = () => {
     if (!size) {
       setShowSizeError(true);
+      firstSizeRef.current?.focus();
       return;
     }
-    addItem(product.id, size);
+    const result = addItem(product.id, size);
+    if (result === "max") {
+      toast.info(`Maximum quantity reached for ${product.name} (${size}).`);
+      return;
+    }
     toast.success(`${product.name} (${size}) added to your bag`, {
-      action: { label: "View bag", onClick: () => router.push("/checkout") },
+      description: "Quantity updated in your saved bag.",
     });
   };
 
   return (
     <article
       aria-labelledby={`${id}-name`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-border transition-shadow duration-300 hover:shadow-card-hover"
+      className="flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-border"
     >
       <div className="relative aspect-[8/9] overflow-hidden bg-muted">
         <Image
           alt={product.image.alt}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+          className="object-cover"
           fill
           priority={priority}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -61,7 +65,7 @@ export function ProductCard({
           <h3 className="font-semibold text-lg leading-snug" id={`${id}-name`}>
             {product.name}
           </h3>
-          <p className="shrink-0 rounded-full bg-highlight px-3 py-1 font-bold text-highlight-foreground text-sm tabular-nums">
+          <p className="shrink-0 rounded-full bg-price-badge px-3 py-1 font-bold text-price-badge-foreground text-sm tabular-nums">
             {formatPrice(product.price)}
           </p>
         </div>
@@ -89,6 +93,7 @@ export function ProductCard({
                     setSize(option);
                     setShowSizeError(false);
                   }}
+                  ref={option === product.sizes[0] ? firstSizeRef : undefined}
                   type="radio"
                   value={option}
                 />
@@ -96,7 +101,7 @@ export function ProductCard({
                   className={cn(
                     "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border px-3 font-semibold text-sm transition-colors duration-150",
                     "border-input bg-background hover:bg-accent",
-                    "peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background",
+                    "peer-checked:border-control-selected peer-checked:bg-control-selected peer-checked:text-control-selected-foreground",
                     "peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-2"
                   )}
                 >

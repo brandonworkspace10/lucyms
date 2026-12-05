@@ -20,7 +20,7 @@ const offerings = [
   {
     icon: Music4Icon,
     title: "Production work",
-    text: "Songwriting, session guitar and vocals, and co-production. TODO: confirm services.",
+    text: "Tell us about the music, timeline and kind of collaboration you have in mind.",
   },
   {
     icon: NewspaperIcon,
@@ -38,7 +38,7 @@ export default function BookingPage() {
         title="Let’s make something happen"
       />
       <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:pb-24">
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <ul className="flex flex-col gap-4">
             {offerings.map((offering) => (
               <li
@@ -59,14 +59,14 @@ export default function BookingPage() {
             <MailIcon aria-hidden="true" className="size-5" />
             Prefer email?{" "}
             <a
-              className="font-semibold text-link underline underline-offset-4"
+              className="break-all font-semibold text-link underline underline-offset-4"
               href={`mailto:${site.bookingEmail}`}
             >
               {site.bookingEmail}
             </a>
           </p>
         </div>
-        <div className="rounded-3xl bg-muted p-5 sm:p-8">
+        <div className="min-w-0 rounded-3xl bg-muted p-5 sm:p-8">
           <ContactForm />
         </div>
       </section>

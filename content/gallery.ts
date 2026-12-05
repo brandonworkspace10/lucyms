@@ -10,6 +10,8 @@ export interface GalleryPhoto {
   caption?: string;
 }
 
+export const galleryPublished = false;
+
 // TODO: Replace placeholder SVGs with real photos (put them in /public/photos).
 // Keep width/height matching the real image so the masonry grid doesn't shift while loading,
 // and write alt text that describes what's actually in each photo.
@@ -92,6 +94,7 @@ export const galleryPhotos: GalleryPhoto[] = [
 
 // TODO: Replace with a real band photo for the My Story page.
 export const bandPhoto = {
+  published: false,
   src: "/placeholders/band-photo.svg",
   alt: "Lucy Morningstar and her band standing together on a beach at golden hour (placeholder image)",
   width: 1600,
@@ -101,6 +104,7 @@ export const bandPhoto = {
 // TODO: Replace with a real hero photo (landscape, at least 2400px wide) — or set `video`
 // to a short, muted MP4 loop in /public/video for a moving hero.
 export const heroMedia = {
+  published: false,
   image: {
     src: "/placeholders/hero.svg",
     alt: "Lucy Morningstar performing on a beach stage at sunset (placeholder image)",

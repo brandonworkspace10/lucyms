@@ -1,12 +1,10 @@
 import { ArrowRightIcon, MapPinIcon, MusicIcon, SunIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageIntro } from "@/components/page-intro";
 import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { bandPhoto } from "@/content/gallery";
 
 export const metadata: Metadata = {
   title: "My Story",
@@ -15,25 +13,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/my-story" },
 };
 
-// TODO: Replace the placeholder story copy below with Lucy's real biography.
 const chapters = [
   {
     icon: MapPinIcon,
     eyebrow: "New York",
     title: "Where the songs started",
-    body: "TODO: Real copy. Lucy grew up on the East Coast with a hand-me-down guitar and a stack of her parents’ reggae records. Open mics in the city taught her how to win over a room — and that she wanted more sky than the skyline could give her.",
+    body: "Lucy’s journey begins in New York, where songwriting became a way to turn restless energy into connection. Those East Coast roots still shape the honesty and storytelling in every song.",
   },
   {
     icon: SunIcon,
     eyebrow: "The van years",
     title: "Home is wherever we park it",
-    body: "TODO: Real copy. One converted van, a lot of coffee and years of touring the country. Basement shows, beach bonfires, festival stages and more than a few breakdowns on the shoulder of the highway — every mile ended up in a song.",
+    body: "She took the music across the country while living out of a van. The road became home, the stage changed night after night, and every mile added another rhythm, story, and reason to keep going.",
   },
   {
     icon: MusicIcon,
     eyebrow: "California",
     title: "Finding the sound",
-    body: "TODO: Real copy. Somewhere along the Pacific Coast Highway, the pieces clicked: island reggae rhythms, folk storytelling and the bright upstroke of ska. The result is music made to lift people up and get them moving.",
+    body: "California opened a new chapter and brought the sound into focus: island reggae warmth, folk storytelling, and the bright upstroke of ska. It is music built to lift a room and bring people together.",
   },
 ];
 
@@ -48,22 +45,25 @@ export default function MyStoryPage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
-          <figure>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-muted">
-              <Image
-                alt={bandPhoto.alt}
-                className="object-cover"
-                fill
-                priority
-                sizes="(min-width: 1280px) 1232px, 100vw"
-                src={bandPhoto.src}
+          <div className="relative overflow-hidden rounded-4xl bg-deep px-6 py-10 text-deep-foreground sm:px-10">
+            <div
+              aria-hidden="true"
+              className="tie-dye absolute -top-32 left-1/2 size-80 -translate-x-1/2 animate-tie-dye rounded-full opacity-20 blur-3xl"
+            />
+            <div className="relative grid items-center gap-5 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
+              <p className="font-display text-3xl">New York</p>
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="mx-auto size-6 rotate-90 text-deep-accent sm:rotate-0"
               />
+              <p className="font-display text-3xl">On the road</p>
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="mx-auto size-6 rotate-90 text-deep-accent sm:rotate-0"
+              />
+              <p className="font-display text-3xl">California</p>
             </div>
-            <figcaption className="mt-3 text-muted-foreground text-sm">
-              {/* TODO: Name the band members and where the photo was taken. */}
-              Lucy and the band — TODO: names and location.
-            </figcaption>
-          </figure>
+          </div>
         </Reveal>
       </section>
 
@@ -114,14 +114,14 @@ export default function MyStoryPage() {
             delay={0.1}
           >
             <p>
-              TODO: Real copy. Lucy’s songs are about choosing joy on purpose —
-              about community, gratitude and the freedom of the open road. The
-              grooves are laid-back, the choruses are made for singing along,
-              and every show ends with strangers dancing like old friends.
+              Lucy’s music carries a simple invitation: find the joy that is
+              still here, share it, and keep moving. Laid-back grooves meet
+              honest stories and choruses made for a room to sing together.
             </p>
-            <blockquote className="border-deep-accent border-l-4 pl-5 font-display text-2xl text-deep-foreground leading-snug">
-              “TODO: A short quote from Lucy about why she makes music.”
-            </blockquote>
+            <p>
+              Whether the setting is a small room or an outdoor stage, the
+              message stays warm, free-spirited, and grounded in community.
+            </p>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <Link
                 className={buttonVariants({ size: "xl" })}

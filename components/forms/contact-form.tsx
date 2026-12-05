@@ -6,7 +6,13 @@ import {
   Loader2Icon,
   SendIcon,
 } from "lucide-react";
-import { type ReactNode, useActionState, useId } from "react";
+import {
+  type ReactNode,
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+} from "react";
 import { type FormState, sendBookingInquiry } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -70,6 +76,8 @@ export function ContactForm({ className }: { className?: string }) {
     initialState
   );
   const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLOutputElement>(null);
   const errors = state.fieldErrors ?? {};
   const values = state.values ?? {};
   const describedBy = (name: string, hint: boolean) => {
@@ -86,6 +94,18 @@ export function ContactForm({ className }: { className?: string }) {
     "aria-describedby": describedBy(name, hint),
   });
 
+  useEffect(() => {
+    if (state.status === "success") {
+      successRef.current?.focus();
+      return;
+    }
+    if (state.status === "error" && state.fieldErrors) {
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+        ?.focus();
+    }
+  }, [state.fieldErrors, state.status]);
+
   if (state.status === "success") {
     return (
       <output
@@ -93,6 +113,8 @@ export function ContactForm({ className }: { className?: string }) {
           "flex items-start gap-3 rounded-3xl bg-secondary p-6 text-secondary-foreground",
           className
         )}
+        ref={successRef}
+        tabIndex={-1}
       >
         <CheckCircle2Icon
           aria-hidden="true"
@@ -108,6 +130,7 @@ export function ContactForm({ className }: { className?: string }) {
       action={formAction}
       className={cn("grid gap-5 sm:grid-cols-2", className)}
       noValidate
+      ref={formRef}
     >
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label htmlFor={`${id}-company`}>Company</label>
@@ -134,6 +157,7 @@ export function ContactForm({ className }: { className?: string }) {
           className={controlClass}
           inputMode="email"
           required
+          spellCheck={false}
           type="email"
         />
       </Field>
@@ -170,12 +194,20 @@ export function ContactForm({ className }: { className?: string }) {
         label="Date(s)"
         optional
       >
-        <Input {...fieldProps("date", true)} className={controlClass} />
+        <Input
+          {...fieldProps("date", true)}
+          autoComplete="off"
+          className={controlClass}
+        />
       </Field>
 
       <div className="sm:col-span-2">
         <Field id={`${id}-location`} label="Venue or location" optional>
-          <Input {...fieldProps("location")} className={controlClass} />
+          <Input
+            {...fieldProps("location")}
+            autoComplete="off"
+            className={controlClass}
+          />
         </Field>
       </div>
 
