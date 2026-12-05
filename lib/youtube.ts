@@ -17,10 +17,28 @@ const decodeEntities = (text: string) =>
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">");
 
+async function getPinnedVideo(id: string): Promise<YouTubeVideo> {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`,
+      { next: { revalidate: 3600 } }
+    );
+    if (res.ok) {
+      const data = (await res.json()) as { title?: string };
+      if (data.title) {
+        return { id, title: data.title };
+      }
+    }
+  } catch {
+    // Fall through to a generic title if oEmbed is unavailable.
+  }
+  return { id, title: "Latest video" };
+}
+
 /** Latest upload from the channel's public RSS feed, refreshed hourly. */
 export async function getLatestVideo(): Promise<YouTubeVideo | null> {
   if (youtube.pinnedVideoId) {
-    return { id: youtube.pinnedVideoId, title: "Latest video" };
+    return getPinnedVideo(youtube.pinnedVideoId);
   }
   try {
     const res = await fetch(

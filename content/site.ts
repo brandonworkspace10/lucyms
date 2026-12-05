@@ -65,5 +65,5 @@ export const spotifyArtistId = "0So46E4bG4OuoXn1h5Kmbz";
 export const youtube = {
   channelId: "UCLFZLne3YHXzW6XJFbWHRlg",
   // Set to a video ID to pin a specific video on the homepage instead of the latest upload.
-  pinnedVideoId: null as string | null,
+  pinnedVideoId: "TOiNR86JTPI" as string | null,
 };
