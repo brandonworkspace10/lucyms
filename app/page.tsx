@@ -1,6 +1,5 @@
 import {
   ArrowRightIcon,
-  BellIcon,
   CalendarDaysIcon,
   ClapperboardIcon,
   HeadphonesIcon,
@@ -14,6 +13,7 @@ import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
 import { EventCard } from "@/components/event-card";
 import { HeroWaves } from "@/components/hero-waves";
+import { MerchRail } from "@/components/merch-rail";
 import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SocialLinks } from "@/components/social-links";
@@ -249,33 +249,30 @@ export default async function HomePage() {
             />
           </Reveal>
           <Reveal className="mt-10" delay={0.08}>
-            <div className="relative overflow-hidden rounded-4xl bg-deep p-6 text-deep-foreground sm:p-9">
-              <div
-                aria-hidden="true"
-                className="tie-dye absolute -right-20 -bottom-28 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
-              />
-              <div className="relative flex max-w-2xl items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-deep-raised text-deep-accent">
-                  {site.printifyStoreUrl ? (
+            {site.printifyStoreUrl ? (
+              <div className="relative overflow-hidden rounded-4xl bg-deep p-6 text-deep-foreground sm:p-9">
+                <div
+                  aria-hidden="true"
+                  className="tie-dye absolute -right-20 -bottom-28 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
+                />
+                <div className="relative flex max-w-2xl items-start gap-4">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-deep-raised text-deep-accent">
                     <ShoppingBagIcon aria-hidden="true" className="size-6" />
-                  ) : (
-                    <BellIcon aria-hidden="true" className="size-6" />
-                  )}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl">
-                    {site.printifyStoreUrl
-                      ? "Printed and fulfilled by Printify"
-                      : "First look for the road crew"}
-                  </h3>
-                  <p className="mt-2 text-deep-muted-foreground">
-                    {site.printifyStoreUrl
-                      ? "Printify handles secure checkout, current sizing, and shipping details."
-                      : "No placeholder products or surprise shipping. The real collection will appear when it is ready to order."}
-                  </p>
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl">
+                      Printed and fulfilled by Printify
+                    </h3>
+                    <p className="mt-2 text-deep-muted-foreground">
+                      Printify handles secure checkout, current sizing, and
+                      shipping details.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <MerchRail />
+            )}
           </Reveal>
         </div>
       </section>

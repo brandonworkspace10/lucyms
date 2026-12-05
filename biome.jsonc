@@ -8,6 +8,7 @@
       "!hooks/use-mobile.ts",
       "!components/supabase-ui",
       "!components/kibo-ui",
+      "!components/clothing-rail-hero.tsx",
       "!openapi"
     ]
   }
