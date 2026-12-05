@@ -4,8 +4,9 @@ import Link from "next/link";
 import { EventCard } from "@/components/event-card";
 import { PageIntro } from "@/components/page-intro";
 import { SectionHeader } from "@/components/section-header";
+import { TourCalendar } from "@/components/tour-calendar";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { getPastShows, getUpcomingShows } from "@/content/shows";
+import { getPastShows, getUpcomingShows, todayKey } from "@/content/shows";
 import { site } from "@/content/site";
 
 // Re-split upcoming vs. past shows hourly so dates roll into the archive on their own.
@@ -19,8 +20,9 @@ export const metadata: Metadata = {
 };
 
 export default function OnTheRoadPage() {
-  const upcoming = getUpcomingShows();
-  const past = getPastShows();
+  const now = new Date();
+  const upcoming = getUpcomingShows(now);
+  const past = getPastShows(now);
 
   const jsonLd = upcoming.map((show) => ({
     "@context": "https://schema.org",
@@ -63,24 +65,26 @@ export default function OnTheRoadPage() {
         aria-label="Upcoming shows"
         className="mx-auto max-w-7xl px-4 pb-16 sm:px-6"
       >
-        {upcoming.length > 0 ? (
-          <ul className="flex flex-col gap-4">
-            {upcoming.map((show, index) => (
-              <li key={show.id}>
-                <EventCard
-                  featured={index === 0}
-                  headingLevel="h2"
-                  show={show}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
-            No shows on the calendar right now — new dates are coming soon. Join
-            the newsletter at the bottom of the page to hear first.
-          </p>
-        )}
+        <TourCalendar shows={[...past, ...upcoming]} today={todayKey(now)}>
+          {upcoming.length > 0 ? (
+            <ul className="flex flex-col gap-4">
+              {upcoming.map((show, index) => (
+                <li key={show.id}>
+                  <EventCard
+                    featured={index === 0}
+                    headingLevel="h2"
+                    show={show}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
+              No shows on the calendar right now — new dates are coming soon.
+              Join the newsletter at the bottom of the page to hear first.
+            </p>
+          )}
+        </TourCalendar>
       </section>
 
       <section

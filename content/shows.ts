@@ -14,7 +14,7 @@ export interface Show {
 
 const shows: Show[] = data.shows;
 
-function todayKey(now = new Date()) {
+export function todayKey(now = new Date()) {
   // Compare calendar dates in Pacific time so a show stays "upcoming" through its own night.
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Los_Angeles",
