@@ -60,6 +60,7 @@ export const socials: SocialLink[] = [
 ];
 
 export const spotifyArtistId = "0So46E4bG4OuoXn1h5Kmbz";
+export const spotifyArtistPhoto = "/photos/lucy-spotify.jpg";
 
 export const youtube = {
   channelId: "UCLFZLne3YHXzW6XJFbWHRlg",
