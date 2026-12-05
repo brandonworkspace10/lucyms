@@ -104,10 +104,10 @@ export const bandPhoto = {
 // TODO: Replace with a real hero photo (landscape, at least 2400px wide) — or set `video`
 // to a short, muted MP4 loop in /public/video for a moving hero.
 export const heroMedia = {
-  published: false,
+  published: true,
   image: {
     src: "/placeholders/hero.svg",
-    alt: "Lucy Morningstar performing on a beach stage at sunset (placeholder image)",
+    alt: "",
   },
   video: null as string | null,
 };
