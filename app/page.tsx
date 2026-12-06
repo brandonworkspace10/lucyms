@@ -59,11 +59,7 @@ export default async function HomePage() {
 
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-deep lg:min-h-[calc(100svh-4.5rem)]">
-        <HeroVideo
-          className="-z-30"
-          poster={heroMedia.poster}
-          sources={heroMedia.sources}
-        />
+        <HeroVideo poster={heroMedia.poster} sources={heroMedia.sources} />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim/90 via-scrim/60 to-scrim/5 sm:via-scrim/45 sm:to-scrim/0"
