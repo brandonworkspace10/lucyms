@@ -190,8 +190,8 @@
   /* Warm sand-gold surface for the Listen band under the hero. */
   --sun: color-mix(
     in oklab,
-    var(--color-sand-100) 72%,
-    var(--color-gold-200) 28%
+    var(--color-sand-100) 48%,
+    var(--color-gold-200) 52%
   );
   --sun-foreground: var(--color-teal-950);
   --sun-muted-foreground: var(--color-sand-700);
