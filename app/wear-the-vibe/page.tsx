@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { SignupForm } from "@/components/forms/signup-form";
-import { MerchRail } from "@/components/merch-rail";
 import { PageIntro } from "@/components/page-intro";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { site } from "@/content/site";
@@ -54,7 +53,6 @@ export default function WearTheVibePage() {
         aria-labelledby="store-title"
         className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-24"
       >
-        {storeUrl ? null : <MerchRail className="mb-8" />}
         <div className="relative overflow-hidden rounded-4xl bg-card p-6 shadow-card ring-1 ring-border sm:p-10">
           <div
             aria-hidden="true"

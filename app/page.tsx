@@ -1,5 +1,6 @@
 import {
   ArrowRightIcon,
+  BellIcon,
   CalendarDaysIcon,
   ClapperboardIcon,
   HeadphonesIcon,
@@ -12,8 +13,8 @@ import Link from "next/link";
 import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
 import { EventCard } from "@/components/event-card";
+import { HeroVideo } from "@/components/hero-video";
 import { HeroWaves } from "@/components/hero-waves";
-import { MerchRail } from "@/components/merch-rail";
 import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SocialLinks } from "@/components/social-links";
@@ -58,38 +59,18 @@ export default async function HomePage() {
 
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-deep lg:min-h-[calc(100svh-4.5rem)]">
-        {heroMedia.published && heroMedia.video ? (
-          <video
-            autoPlay
-            className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
-            loop
-            muted
-            playsInline
-            poster={heroMedia.image.src}
-            src={heroMedia.video}
-          />
-        ) : null}
-        {heroMedia.published ? (
-          <Image
-            alt={heroMedia.image.alt}
-            className={cn(
-              "-z-30 object-cover",
-              heroMedia.video && "motion-safe:hidden"
-            )}
-            fill
-            priority
-            sizes="100vw"
-            src={heroMedia.image.src}
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="tie-dye absolute inset-0 -z-30 opacity-50"
-          />
-        )}
+        <HeroVideo
+          className="-z-30"
+          poster={heroMedia.poster}
+          sources={heroMedia.sources}
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/65 to-scrim/10"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim/90 via-scrim/60 to-scrim/5 sm:via-scrim/45 sm:to-scrim/0"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/60 via-scrim/20 to-transparent sm:block"
         />
         <HeroWaves className="absolute inset-x-0 bottom-0 -z-5 h-[37%] w-full" />
         <div
@@ -98,10 +79,10 @@ export default async function HomePage() {
         />
 
         <div className="mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 sm:pb-20 lg:pb-24">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-scrim/70 px-4 py-1.5 font-semibold text-deep-accent text-sm uppercase tracking-[0.2em]">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-scrim/70 px-4 py-1.5 font-semibold text-deep-accent text-sm uppercase tracking-[0.14em] sm:tracking-[0.2em]">
             Island reggae · Folk · Ska
           </p>
-          <h1 className="max-w-4xl font-display text-[clamp(2.75rem,12vw,6rem)] text-deep-foreground leading-[0.95]">
+          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,12vw,6rem)] text-deep-foreground leading-[0.95] [text-shadow:0_2px_24px_oklch(0.26_0.04_208/0.45)]">
             Lucy Morningstar
           </h1>
           <p className="mt-5 max-w-xl text-deep-foreground text-xl leading-relaxed sm:text-2xl">
@@ -249,30 +230,33 @@ export default async function HomePage() {
             />
           </Reveal>
           <Reveal className="mt-10" delay={0.08}>
-            {site.printifyStoreUrl ? (
-              <div className="relative overflow-hidden rounded-4xl bg-deep p-6 text-deep-foreground sm:p-9">
-                <div
-                  aria-hidden="true"
-                  className="tie-dye absolute -right-20 -bottom-28 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
-                />
-                <div className="relative flex max-w-2xl items-start gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-deep-raised text-deep-accent">
+            <div className="relative overflow-hidden rounded-4xl bg-deep p-6 text-deep-foreground sm:p-9">
+              <div
+                aria-hidden="true"
+                className="tie-dye absolute -right-20 -bottom-28 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
+              />
+              <div className="relative flex max-w-2xl items-start gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-deep-raised text-deep-accent">
+                  {site.printifyStoreUrl ? (
                     <ShoppingBagIcon aria-hidden="true" className="size-6" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-2xl">
-                      Printed and fulfilled by Printify
-                    </h3>
-                    <p className="mt-2 text-deep-muted-foreground">
-                      Printify handles secure checkout, current sizing, and
-                      shipping details.
-                    </p>
-                  </div>
+                  ) : (
+                    <BellIcon aria-hidden="true" className="size-6" />
+                  )}
+                </span>
+                <div>
+                  <h3 className="font-display text-2xl">
+                    {site.printifyStoreUrl
+                      ? "Printed and fulfilled by Printify"
+                      : "First look for the road crew"}
+                  </h3>
+                  <p className="mt-2 text-deep-muted-foreground">
+                    {site.printifyStoreUrl
+                      ? "Printify handles secure checkout, current sizing, and shipping details."
+                      : "No placeholder products or surprise shipping. The real collection will appear when it is ready to order."}
+                  </p>
                 </div>
               </div>
-            ) : (
-              <MerchRail />
-            )}
+            </div>
           </Reveal>
         </div>
       </section>

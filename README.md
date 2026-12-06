@@ -35,7 +35,8 @@ Content lives in `content/`. You shouldn't need to touch components to make upda
 | Tagline, booking email, social links, Spotify/YouTube IDs | `content/site.ts` |
 | Tour dates | `content/shows.json`: add the date, IANA `timeZone`, venue, city, and ticket or RSVP URL; set `published` to `true`. Past dates move to the archive automatically. |
 | Merch | Create and publish a Printify Pop-Up Store, complete Printify’s Stripe verification, then set `NEXT_PUBLIC_PRINTIFY_STORE_URL`. |
-| Gallery photos, band photo, hero photo/video | `content/gallery.ts` (put images in `public/photos/`) |
+| Gallery photos, band photo | `content/gallery.ts` (put images in `public/photos/`) |
+| Hero background video | `heroMedia` in `content/gallery.ts` (files in `public/videos/`) |
 | Film details, trailer, screenings | `content/film.ts` |
 | Logo | `public/brand/lm-logo-dark.png` (header) and `public/brand/lm-logo.png` (footer), plus `app/icon.png` |
 
@@ -50,6 +51,14 @@ grep -rn "TODO" app components content lib
 ```
 
 The images in `public/placeholders/` are labeled illustrations. Swap them for real photos and keep the `width`/`height` values in `content/gallery.ts` matched to each photo so the layout doesn't jump while it loads.
+
+### Media sources
+
+| File | Source | License |
+| --- | --- | --- |
+| `public/videos/hero-palms-*` | [Mixkit #44504 “Sunset on the beach through leaves of a palm tree”](https://mixkit.co/free-stock-video/sunset-on-the-beach-through-leaves-of-a-palm-tree-44504/) | [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree): commercial use, no attribution required |
+
+To swap the hero video, start from the original download (never re-encode an encoded file), loop it with a crossfade, and export a 1080p WebM and MP4 for desktop plus a 720p MP4 for phones. The poster is the loop's first frame.
 
 ## Reusable components
 

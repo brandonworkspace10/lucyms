@@ -101,13 +101,22 @@ export const bandPhoto = {
   height: 1067,
 };
 
-// TODO: Replace with a real hero photo (landscape, at least 2400px wide) — or set `video`
-// to a short, muted MP4 loop in /public/video for a moving hero.
+// Footage: Mixkit "Sunset on the beach through leaves of a palm tree" (#44504),
+// Mixkit Stock Video Free License — commercial use, no attribution required.
+// Looped with a 1.5s crossfade; poster is the loop's first frame.
 export const heroMedia = {
-  published: true,
-  image: {
-    src: "/placeholders/hero.svg",
-    alt: "",
-  },
-  video: null as string | null,
+  poster: "/videos/hero-palms-poster.jpg",
+  sources: [
+    {
+      src: "/videos/hero-palms-1080.webm",
+      type: "video/webm",
+      media: "(min-width: 768px)",
+    },
+    {
+      src: "/videos/hero-palms-1080.mp4",
+      type: "video/mp4",
+      media: "(min-width: 768px)",
+    },
+    { src: "/videos/hero-palms-720.mp4", type: "video/mp4" },
+  ],
 };
