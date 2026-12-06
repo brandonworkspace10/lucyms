@@ -80,7 +80,6 @@
   --color-deep-accent: var(--deep-accent);
   --color-deep-border: var(--deep-border);
   --color-scrim: var(--scrim);
-  --color-wave: var(--wave);
   --color-control-selected: var(--control-selected);
   --color-control-selected-foreground: var(--control-selected-foreground);
   --color-event-indicator: var(--event-indicator);
@@ -122,8 +121,6 @@
   --animate-drift:
     drift 18s ease-in-out infinite alternate, tie-dye-spin 40s linear infinite;
   --animate-tie-dye: tie-dye-spin 40s linear infinite;
-  --animate-wave-crest: wave-crest 9s linear infinite;
-  --animate-wave-drift: wave-drift 9s linear infinite;
   --animate-divider-drift: divider-drift 22s linear infinite;
 
   --shadow-card: 0 12px 32px -20px var(--shadow-color);
@@ -143,7 +140,6 @@
  *   deep-muted-foreground on deep ........ 8.7:1
  *   deep-accent on deep .................. 7.2:1
  *   highlight-foreground on highlight .... 9.7:1
- *   deep-foreground on wave at 40% over scrim ... 5.9:1 (crest's max opacity)
  *   control-selected-foreground on control-selected ... 14.3:1
  *   status-info-foreground on status-info ...... 9.7:1
  *   status-success-foreground on status-success 11.7:1
@@ -185,7 +181,6 @@
   --deep-accent: var(--color-gold-300);
   --deep-border: var(--color-teal-700);
   --scrim: var(--color-teal-950);
-  --wave: var(--color-teal-400);
   --control-selected: var(--color-teal-950);
   --control-selected-foreground: var(--color-sand-50);
   --event-indicator: var(--color-coral-700);
@@ -230,26 +225,6 @@
   }
   100% {
     transform: translate3d(4%, -3%, 0) rotate(18deg) scale(1.08);
-  }
-}
-
-/* Paths must use pathLength="100", set --dash to their dash length, and keep the dash shorter than its gap, so one crest travels off-screen to off-screen. */
-@keyframes wave-crest {
-  0% {
-    stroke-dashoffset: var(--dash);
-  }
-  100% {
-    stroke-dashoffset: -100px;
-  }
-}
-
-/* Must shift a whole number of wavelengths (150 units each) and share the crest's duration and delay, so both loops reset together while the crest is off-screen. */
-@keyframes wave-drift {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(900px);
   }
 }
 

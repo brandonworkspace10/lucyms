@@ -14,7 +14,6 @@ import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
 import { EventCard } from "@/components/event-card";
 import { HeroVideo } from "@/components/hero-video";
-import { HeroWaves } from "@/components/hero-waves";
 import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SocialLinks } from "@/components/social-links";
@@ -68,7 +67,6 @@ export default async function HomePage() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/60 via-scrim/20 to-transparent sm:block"
         />
-        <HeroWaves className="absolute inset-x-0 bottom-0 -z-5 h-[37%] w-full" />
         <div
           aria-hidden="true"
           className="tie-dye absolute -top-24 -right-24 -z-10 size-80 animate-drift rounded-full opacity-40 mix-blend-soft-light blur-2xl"
