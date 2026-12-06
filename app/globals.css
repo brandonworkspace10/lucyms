@@ -188,7 +188,8 @@
   --highlight: var(--color-gold-300);
   --highlight-foreground: var(--color-teal-950);
   /* Warm sand-gold surface for the Listen band under the hero. */
-  --sun: oklch(0.94 0.035 82);
+  /* Sunny sand-gold for the Listen band — warmer than page sand. */
+  --sun: oklch(0.925 0.055 82);
   --sun-foreground: var(--color-teal-950);
   --sun-muted-foreground: var(--color-sand-700);
   --deep: var(--color-teal-900);
