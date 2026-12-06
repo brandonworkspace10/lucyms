@@ -83,6 +83,9 @@
   --color-link: var(--link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+  --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
+  --color-sun-muted-foreground: var(--sun-muted-foreground);
   --color-deep: var(--deep);
   --color-deep-raised: var(--deep-raised);
   --color-deep-foreground: var(--deep-foreground);
@@ -184,6 +187,14 @@
   --link: var(--color-coral-700);
   --highlight: var(--color-gold-300);
   --highlight-foreground: var(--color-teal-950);
+  /* Warm sand-gold surface for the Listen band under the hero. */
+  --sun: color-mix(
+    in oklab,
+    var(--color-sand-100) 72%,
+    var(--color-gold-200) 28%
+  );
+  --sun-foreground: var(--color-teal-950);
+  --sun-muted-foreground: var(--color-sand-700);
   --deep: var(--color-teal-900);
   --deep-raised: var(--color-teal-800);
   --deep-foreground: var(--color-sand-50);

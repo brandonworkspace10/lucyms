@@ -17,7 +17,7 @@ export function SpotifyEmbed({
       <div className="@container relative">
         <iframe
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          className="block h-[352px] w-full rounded-2xl border-0 bg-deep-raised"
+          className="block h-[352px] w-full rounded-2xl border-0 bg-card shadow-card ring-1 ring-border"
           loading="lazy"
           src={`https://open.spotify.com/embed/artist/${artistId}?utm_source=generator&theme=0`}
           title="Lucy Morningstar on Spotify — top tracks"
@@ -37,7 +37,7 @@ export function SpotifyEmbed({
         />
       </div>
       <a
-        className="inline-flex min-h-11 items-center gap-2 self-end rounded-full px-4 font-semibold text-deep-foreground text-sm hover:bg-deep-raised focus-visible:outline-2 focus-visible:outline-deep-accent focus-visible:outline-offset-2"
+        className="inline-flex min-h-11 items-center gap-2 self-end rounded-full px-4 font-semibold text-foreground text-sm hover:bg-accent hover:text-brand focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
         href={`https://open.spotify.com/artist/${artistId}`}
         rel="noopener noreferrer"
         target="_blank"

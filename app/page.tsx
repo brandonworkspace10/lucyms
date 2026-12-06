@@ -61,11 +61,16 @@ export default async function HomePage() {
         <HeroVideo poster={heroMedia.poster} sources={heroMedia.sources} />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim/90 via-scrim/60 to-scrim/5 sm:via-scrim/45 sm:to-scrim/0"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim/85 via-scrim/50 to-scrim/5 sm:via-scrim/40 sm:to-scrim/0"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/60 via-scrim/20 to-transparent sm:block"
+        />
+        {/* Soft handoff into the warm Listen band below. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-sun sm:h-36"
         />
         <div
           aria-hidden="true"
@@ -101,17 +106,24 @@ export default async function HomePage() {
       {/* Listen */}
       <section
         aria-labelledby="listen-title"
-        className="scroll-mt-20 bg-deep text-deep-foreground"
+        className="relative scroll-mt-20 overflow-hidden bg-sun text-sun-foreground"
         id="listen"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-24">
+        <div
+          aria-hidden="true"
+          className="tie-dye pointer-events-none absolute -top-32 -left-24 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-hibiscus-100 opacity-50 blur-3xl"
+        />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-24">
           <Reveal>
             <SectionHeader
               description="Sun-warmed reggae grooves, front-porch folk storytelling and a little ska kick — written in a van somewhere between New York and California."
               eyebrow="Listen"
               id="listen-title"
               title="Press play on summer"
-              tone="deep"
             />
             <SocialLinks
               className="mt-6 -ml-2"
@@ -119,7 +131,6 @@ export default async function HomePage() {
                 ["spotify", "bandcamp", "youtube"].includes(s.icon)
               )}
               showLabels
-              tone="deep"
             />
           </Reveal>
           <Reveal delay={0.1}>
@@ -128,7 +139,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <WaveDivider className="bg-deep text-background" />
+      <WaveDivider className="bg-sun text-background" />
 
       {/* Latest video */}
       <section
