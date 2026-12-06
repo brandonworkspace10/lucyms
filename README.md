@@ -57,6 +57,7 @@ The images in `public/placeholders/` are labeled illustrations. Swap them for re
 | File | Source | License |
 | --- | --- | --- |
 | `public/videos/hero-palms-*` | [Mixkit #44504 “Sunset on the beach through leaves of a palm tree”](https://mixkit.co/free-stock-video/sunset-on-the-beach-through-leaves-of-a-palm-tree-44504/) | [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree): commercial use, no attribution required |
+| `public/videos/sand-drift-*` | [Mixkit #1929 “Beach sand close-up”](https://mixkit.co/free-stock-video/beach-sand-close-up-1929/) | Same Mixkit free license; warm-graded and loop-crossfaded for the Listen handoff |
 
 To swap the hero video, start from the original download (never re-encode an encoded file), loop it with a crossfade, and export a 1080p WebM and MP4 for desktop plus a 720p MP4 for phones. The poster is the loop's first frame.
 

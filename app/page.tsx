@@ -15,6 +15,7 @@ import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
 import { EventCard } from "@/components/event-card";
 import { HeroVideo } from "@/components/hero-video";
 import { Reveal } from "@/components/reveal";
+import { SandDrift } from "@/components/sand-drift";
 import { SectionHeader } from "@/components/section-header";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -59,25 +60,25 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-deep lg:min-h-[calc(100svh-4.5rem)]">
         <HeroVideo poster={heroMedia.poster} sources={heroMedia.sources} />
+        {/* Keep text readable up top, but ease the bottom out of teal toward sand. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim/85 via-scrim/50 to-scrim/5 sm:via-scrim/40 sm:to-scrim/0"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-sun/30 via-scrim/45 to-scrim/10 sm:via-scrim/35 sm:to-scrim/0"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/60 via-scrim/20 to-transparent sm:block"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/55 via-scrim/15 to-transparent sm:block"
         />
-        {/* Soft handoff into the warm Listen band below. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-b from-transparent to-sun sm:h-36"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent via-sun/55 to-sun sm:h-52"
         />
         <div
           aria-hidden="true"
           className="tie-dye absolute -top-24 -right-24 -z-10 size-80 animate-drift rounded-full opacity-40 mix-blend-soft-light blur-2xl"
         />
 
-        <div className="mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 sm:pb-20 lg:pb-24">
+        <div className="mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 sm:pb-24 lg:pb-28">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-scrim/70 px-4 py-1.5 font-semibold text-deep-accent text-sm uppercase tracking-[0.14em] sm:tracking-[0.2em]">
             Island reggae · Folk · Ska
           </p>
@@ -103,10 +104,12 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <SandDrift />
+
       {/* Listen */}
       <section
         aria-labelledby="listen-title"
-        className="relative scroll-mt-20 overflow-hidden bg-sun text-sun-foreground"
+        className="relative -mt-10 scroll-mt-20 overflow-hidden bg-sun text-sun-foreground sm:-mt-14"
         id="listen"
       >
         <div
