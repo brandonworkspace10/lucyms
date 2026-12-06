@@ -19,11 +19,15 @@
   --color-sand-900: oklch(0.34 0.018 78);
   --color-sand-950: oklch(0.26 0.016 78);
 
-  --color-teal-50: oklch(0.975 0.003 208);
-  --color-teal-100: oklch(0.945 0.013 208);
-  --color-teal-200: oklch(0.905 0.038 208);
-  --color-teal-300: oklch(0.85 0.09 208);
-  --color-teal-400: oklch(0.77 0.106 208);
+  /*
+   * Teal 50–400: OKLCH channel mix toward Lagoon (hue 185), heavier at the
+   * light end (72% → 28%). Teal 500–950 stay pure brand teal (hue 208).
+   */
+  --color-teal-50: oklch(0.975 0.003 191);
+  --color-teal-100: oklch(0.945 0.014 194);
+  --color-teal-200: oklch(0.905 0.04 197);
+  --color-teal-300: oklch(0.85 0.095 199);
+  --color-teal-400: oklch(0.77 0.11 202);
   --color-teal-500: oklch(0.68 0.105 208);
   --color-teal-600: oklch(0.59 0.096 208);
   --color-teal-700: oklch(0.5 0.082 208);
@@ -40,6 +44,12 @@
   --color-gold-200: oklch(0.905 0.039 82);
   --color-gold-300: oklch(0.85 0.094 82);
   --color-gold-400: oklch(0.77 0.13 82);
+
+  /* Hibiscus: light steps only — soft pink accents, never solid fills. */
+  --color-hibiscus-50: oklch(0.975 0.005 350);
+  --color-hibiscus-100: oklch(0.945 0.02 350);
+  --color-hibiscus-200: oklch(0.905 0.057 350);
+  --color-hibiscus-300: oklch(0.85 0.1 350);
 
   --color-danger-300: oklch(0.82 0.1 20);
   --color-danger-700: oklch(0.5 0.185 20);
@@ -203,7 +213,7 @@
   --chart-2: var(--color-coral-500);
   --chart-3: var(--color-gold-400);
   --chart-4: var(--color-teal-400);
-  --chart-5: var(--color-coral-300);
+  --chart-5: var(--color-hibiscus-200);
   --sidebar: var(--color-sand-100);
   --sidebar-foreground: var(--color-teal-950);
   --sidebar-primary: var(--color-coral-500);
@@ -214,9 +224,9 @@
   --sidebar-ring: var(--color-teal-600);
 
   --tie-dye-1: var(--color-coral-400);
-  --tie-dye-2: var(--color-gold-300);
-  --tie-dye-3: var(--color-teal-400);
-  --tie-dye-4: var(--color-coral-500);
+  --tie-dye-2: var(--color-hibiscus-200);
+  --tie-dye-3: var(--color-teal-300);
+  --tie-dye-4: var(--color-gold-300);
 }
 
 @keyframes drift {
