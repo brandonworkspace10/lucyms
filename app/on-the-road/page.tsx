@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EventCard } from "@/components/event-card";
 import { PageIntro } from "@/components/page-intro";
 import { SectionHeader } from "@/components/section-header";
+import { SunAccentSurface } from "@/components/sun-accent-surface";
 import { TourCalendar } from "@/components/tour-calendar";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getPastShows, getUpcomingShows, todayKey } from "@/content/shows";
@@ -59,40 +60,40 @@ export default function OnTheRoadPage() {
         description="Beach sets, small rooms and big festivals. Grab tickets, RSVP to free shows, and come say hi at the merch table."
         eyebrow="Calendar"
         title="Upcoming shows"
-        tone="lagoon"
+        tone="sun"
+        waves
       />
 
-      <section
-        aria-label="Upcoming shows"
-        className="mx-auto max-w-7xl px-4 pb-16 sm:px-6"
-      >
-        <TourCalendar shows={[...past, ...upcoming]} today={todayKey(now)}>
-          {upcoming.length > 0 ? (
-            <ul className="flex flex-col gap-4">
-              {upcoming.map((show, index) => (
-                <li key={show.id}>
-                  <EventCard
-                    featured={index === 0}
-                    headingLevel="h2"
-                    show={show}
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
-              No shows are announced right now. Follow Lucy on socials or{" "}
-              <Link
-                className="font-semibold text-link underline underline-offset-4"
-                href="/booking"
-              >
-                get in touch
-              </Link>{" "}
-              to book a date.
-            </p>
-          )}
-        </TourCalendar>
-      </section>
+      <SunAccentSurface aria-label="Upcoming shows">
+        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+          <TourCalendar shows={[...past, ...upcoming]} today={todayKey(now)}>
+            {upcoming.length > 0 ? (
+              <ul className="flex flex-col gap-4">
+                {upcoming.map((show, index) => (
+                  <li key={show.id}>
+                    <EventCard
+                      featured={index === 0}
+                      headingLevel="h2"
+                      show={show}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
+                No shows are announced right now. Follow Lucy on socials or{" "}
+                <Link
+                  className="font-semibold text-link underline underline-offset-4"
+                  href="/booking"
+                >
+                  get in touch
+                </Link>{" "}
+                to book a date.
+              </p>
+            )}
+          </TourCalendar>
+        </div>
+      </SunAccentSurface>
 
       <section
         aria-labelledby="book-title"

@@ -7,6 +7,7 @@ import {
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ProductCard } from "@/components/product-card";
+import { SunAccentSurface } from "@/components/sun-accent-surface";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
@@ -38,7 +39,8 @@ export default function WearTheVibePage() {
         description="Official Lucy Morningstar merch — hoodies, sweats, and sleeveless tees."
         eyebrow="Merch"
         title="Official merch"
-        tone="plain"
+        tone="sun"
+        waves
       >
         <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-6">
           {perks.map((perk) => (
@@ -65,10 +67,7 @@ export default function WearTheVibePage() {
         ) : null}
       </PageIntro>
 
-      <section
-        aria-labelledby="store-title"
-        className="bg-white"
-      >
+      <SunAccentSurface aria-labelledby="store-title">
         <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
           <h2 className="sr-only" id="store-title">
             Shop the collection
@@ -81,7 +80,7 @@ export default function WearTheVibePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </SunAccentSurface>
     </>
   );
 }

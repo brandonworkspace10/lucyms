@@ -2,6 +2,7 @@ import { MailIcon, MicIcon, Music4Icon, NewspaperIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageIntro } from "@/components/page-intro";
+import { SunAccentSurface } from "@/components/sun-accent-surface";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -36,9 +37,10 @@ export default function BookingPage() {
         description="Tell us a little about what you have in mind and Lucy’s team will get back to you within a few days."
         eyebrow="Booking & Contact"
         title="Let’s make something happen"
-        tone="plain"
+        tone="sun"
+        waves
       />
-      <section className="bg-white">
+      <SunAccentSurface>
         <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:pb-24">
           <div className="flex min-w-0 flex-col gap-6">
             <ul className="flex flex-col gap-4">
@@ -87,7 +89,7 @@ export default function BookingPage() {
             <ContactForm />
           </div>
         </div>
-      </section>
+      </SunAccentSurface>
     </>
   );
 }
