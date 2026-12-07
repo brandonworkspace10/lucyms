@@ -7,7 +7,7 @@ const ORANGE_WASH = [
 ].join(", ");
 
 /**
- * Soft orange wave texture for the Road Map band.
+ * Soft orange wave texture for the Calendar band.
  * CSS/SVG only (no WebGL) so browser zoom doesn’t resize a canvas and glitch.
  */
 export function SectionWaveGlow({ className }: { className?: string }) {

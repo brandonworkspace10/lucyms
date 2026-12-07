@@ -14,7 +14,8 @@ export const site = {
 export const navItems = [
   { href: "/my-story", label: "My Story" },
   { href: "/wear-the-vibe", label: "Merch" },
-  { href: "/on-the-road", label: "Road Map" },
+  { href: "/on-the-road", label: "Calendar" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/the-film", label: "Upcoming Films" },
   { href: "/booking", label: "Get in touch" },
 ] as const;

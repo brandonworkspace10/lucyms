@@ -257,7 +257,7 @@ export default async function HomePage() {
                   <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
                 </Link>
               }
-              eyebrow="Road Map"
+              eyebrow="Calendar"
               id="show-title"
               title="Catch the next show"
             />
@@ -272,7 +272,7 @@ export default async function HomePage() {
                   className="font-semibold text-link underline underline-offset-4"
                   href="/on-the-road"
                 >
-                  road map
+                  calendar
                 </Link>{" "}
                 soon.
               </p>
