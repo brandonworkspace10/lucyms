@@ -1,14 +1,7 @@
 "use client";
 
-import { PauseIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 export interface HeroVideoSource {
@@ -45,19 +38,15 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   // Server assumes reduced motion so the video never hydrates-mismatches.
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)", true);
-  const wide = useMediaQuery("(min-width: 768px)");
   const activeSources = useMemo(() => {
     if (reduceMotion) {
       return [];
     }
-    return sources.filter((source) => {
-      if (!source.media) {
-        return true;
-      }
-      return source.media.includes("min-width: 768px") ? wide : false;
-    });
-  }, [reduceMotion, sources, wide]);
-  const [paused, setPaused] = useState(false);
+    // Prefer sources without a media gate so the high-res loop stays selected
+    // for the full playthrough; media-gated entries remain as optional fallbacks.
+    const ungated = sources.filter((source) => !source.media);
+    return ungated.length > 0 ? ungated : sources;
+  }, [reduceMotion, sources]);
   const [inView, setInView] = useState(true);
 
   useEffect(() => {
@@ -78,14 +67,30 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
     if (!(video && activeSources.length > 0)) {
       return;
     }
-    if (paused || !inView) {
-      video.pause();
-      return;
+
+    const startFromBeginning = () => {
+      if (video.currentTime > 0.05) {
+        video.currentTime = 0;
+      }
+    };
+
+    // Always begin (and re-begin after a hard reload) on the first frame.
+    video.addEventListener("loadeddata", startFromBeginning);
+    if (video.readyState >= 2) {
+      startFromBeginning();
     }
+
+    if (!inView) {
+      video.pause();
+      return () => video.removeEventListener("loadeddata", startFromBeginning);
+    }
+
     video.play().catch(() => {
       // Autoplay blocked (e.g. Low Power Mode): the poster stays visible.
     });
-  }, [activeSources, paused, inView]);
+
+    return () => video.removeEventListener("loadeddata", startFromBeginning);
+  }, [activeSources, inView]);
 
   return (
     <div className="absolute inset-0 -z-30" ref={rootRef}>
@@ -118,23 +123,6 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
             <source key={source.src} src={source.src} type={source.type} />
           ))}
         </video>
-      ) : null}
-      {activeSources.length > 0 ? (
-        <button
-          aria-pressed={paused}
-          className="absolute right-4 bottom-4 z-10 inline-flex size-11 items-center justify-center rounded-full bg-overlay-control/70 text-overlay-control-foreground backdrop-blur-sm transition-colors hover:bg-overlay-control focus-visible:outline-2 focus-visible:outline-deep-accent focus-visible:outline-offset-2 sm:right-6 sm:bottom-6"
-          onClick={() => setPaused((value) => !value)}
-          type="button"
-        >
-          {paused ? (
-            <PlayIcon aria-hidden="true" className="size-5 fill-current" />
-          ) : (
-            <PauseIcon aria-hidden="true" className="size-5 fill-current" />
-          )}
-          <span className="sr-only">
-            {paused ? "Play background video" : "Pause background video"}
-          </span>
-        </button>
       ) : null}
     </div>
   );

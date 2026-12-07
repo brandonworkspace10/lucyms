@@ -106,17 +106,36 @@ export const bandPhoto = {
 // Looped with a 1.5s crossfade; poster is the loop's first frame.
 export const heroMedia = {
   poster: "/videos/hero-palms-poster.jpg",
+  // Always serve the high-res loop end-to-end; 720 is last-resort fallback only.
   sources: [
-    {
-      src: "/videos/hero-palms-1080.webm",
-      type: "video/webm",
-      media: "(min-width: 768px)",
-    },
-    {
-      src: "/videos/hero-palms-1080.mp4",
-      type: "video/mp4",
-      media: "(min-width: 768px)",
-    },
+    { src: "/videos/hero-palms-1080.webm", type: "video/webm" },
+    { src: "/videos/hero-palms-1080.mp4", type: "video/mp4" },
     { src: "/videos/hero-palms-720.mp4", type: "video/mp4" },
   ],
 };
+
+// Story band clips (user uploads, 1280x720), each with a 1.0s loop fade.
+// Page cycles A → B → C with a smooth 1.4s opacity crossfade.
+export const storyClips = [
+  {
+    poster: "/videos/story-van-a-poster.jpg",
+    sources: [
+      { src: "/videos/story-van-a-720.mp4", type: "video/mp4" },
+      { src: "/videos/story-van-a-720.webm", type: "video/webm" },
+    ],
+  },
+  {
+    poster: "/videos/story-van-b-poster.jpg",
+    sources: [
+      { src: "/videos/story-van-b-720.mp4", type: "video/mp4" },
+      { src: "/videos/story-van-b-720.webm", type: "video/webm" },
+    ],
+  },
+  {
+    poster: "/videos/story-van-c-poster.jpg",
+    sources: [
+      { src: "/videos/story-van-c-720.mp4", type: "video/mp4" },
+      { src: "/videos/story-van-c-720.webm", type: "video/webm" },
+    ],
+  },
+] as const;

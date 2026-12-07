@@ -13,11 +13,10 @@ export const site = {
 
 export const navItems = [
   { href: "/my-story", label: "My Story" },
-  { href: "/moments", label: "Moments" },
-  { href: "/wear-the-vibe", label: "Wear the Vibe" },
-  { href: "/on-the-road", label: "On the Road" },
-  { href: "/the-film", label: "The Film" },
-  { href: "/checkout", label: "Support" },
+  { href: "/wear-the-vibe", label: "Merch" },
+  { href: "/on-the-road", label: "Road Map" },
+  { href: "/the-film", label: "Upcoming Films" },
+  { href: "/booking", label: "Get in touch" },
 ] as const;
 
 export interface SocialLink {

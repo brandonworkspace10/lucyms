@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { navItems, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", ...navItems.map((item) => item.href), "/booking"].filter(
+  const routes = ["/", ...navItems.map((item) => item.href)].filter(
     (route) => route !== "/checkout"
   );
   return routes.map((route) => ({

@@ -5,11 +5,21 @@ import { cn } from "@/lib/utils";
 interface LogoProps {
   tone?: "light" | "deep";
   className?: string;
+  wordmarkClassName?: string;
 }
 
-export function Logo({ tone = "light", className }: LogoProps) {
+/** Bump when brand mark assets change so Next/Image + browsers drop stale caches. */
+const LOGO_VERSION = "teal-4f888e-2";
+
+export function Logo({
+  tone = "light",
+  className,
+  wordmarkClassName,
+}: LogoProps) {
   const mark =
-    tone === "deep" ? "/brand/lm-logo.png" : "/brand/lm-logo-dark.png";
+    tone === "deep"
+      ? `/brand/lm-logo.png?v=${LOGO_VERSION}`
+      : `/brand/lm-logo-dark.png?v=${LOGO_VERSION}`;
 
   return (
     <Link
@@ -29,12 +39,14 @@ export function Logo({ tone = "light", className }: LogoProps) {
         height={44}
         priority
         src={mark}
+        unoptimized
         width={44}
       />
       <span
         className={cn(
-          "font-display text-xl leading-none",
-          tone === "deep" ? "text-deep-foreground" : "text-foreground"
+          "whitespace-nowrap font-display text-xl leading-none",
+          tone === "deep" ? "text-deep-foreground" : "text-foreground",
+          wordmarkClassName
         )}
       >
         Lucy Morningstar

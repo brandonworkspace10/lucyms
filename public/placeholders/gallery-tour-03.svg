@@ -2,24 +2,24 @@
   <title>Campfire (placeholder)</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#05292e"/>
-      <stop offset=".45" stop-color="#0b5761"/>
+      <stop offset="0" stop-color="#1d3e41"/>
+      <stop offset=".45" stop-color="#4F888E"/>
       <stop offset=".9" stop-color="#eb6d4b"/>
     </linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#11707b"/>
-      <stop offset="1" stop-color="#05292e"/>
+      <stop offset="1" stop-color="#1d3e41"/>
     </linearGradient>
     <mask id="sunmask"><rect width="1200" height="1200" fill="white"/><rect x="0" y="656.4" width="1200" height="13.200000000000001" fill="black"/><rect x="0" y="608.88" width="1200" height="14.700000000000001" fill="black"/><rect x="0" y="561.36" width="1200" height="16.200000000000003" fill="black"/><rect x="0" y="513.8399999999999" width="1200" height="17.700000000000003" fill="black"/><rect x="0" y="466.32" width="1200" height="19.200000000000003" fill="black"/></mask>
   </defs>
   <rect width="1200" height="1200" fill="url(#sky)"/>
   <circle cx="600" cy="696" r="264" fill="#edc885" mask="url(#sunmask)"/>
   <rect y="696" width="1200" height="504" fill="url(#sea)"/>
-  <g stroke="#53c7d7" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+  <g stroke="#4F888E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
     <path d="M0 712 q60 -10 120 0 t120 0 t120 0"/><path d="M97 784 q60 -10 120 0 t120 0 t120 0"/><path d="M194 856 q60 -10 120 0 t120 0 t120 0"/><path d="M291 928 q60 -10 120 0 t120 0 t120 0"/><path d="M388 1000 q60 -10 120 0 t120 0 t120 0"/><path d="M5 1072 q60 -10 120 0 t120 0 t120 0"/>
   </g>
   
-  <g transform="translate(80 680) scale(2.2)" fill="#05292e">
+  <g transform="translate(80 680) scale(2.2)" fill="#1d3e41">
     <path d="M0 60 Q0 10 40 6 L150 4 Q190 4 196 40 L200 60 Q200 72 188 72 L12 72 Q0 72 0 60Z"/>
     <rect x="30" y="18" width="34" height="22" rx="4" fill="#edc885" opacity=".85"/>
     <rect x="74" y="18" width="34" height="22" rx="4" fill="#edc885" opacity=".85"/>
@@ -31,10 +31,10 @@
   <g transform="translate(760 1000)">
     <path d="M0 0 q20 -60 40 -90 q6 40 30 50 q10 -20 6 -40 q30 30 24 80z" fill="#eb6d4b"/>
     <path d="M20 0 q10 -30 22 -50 q6 26 22 30 q4 10 0 20z" fill="#edc885"/>
-    <rect x="-10" y="-4" width="120" height="12" rx="6" fill="#05292e" transform="rotate(8 50 2)"/>
+    <rect x="-10" y="-4" width="120" height="12" rx="6" fill="#1d3e41" transform="rotate(8 50 2)"/>
   </g>
   <g transform="translate(48 1108)">
-    <rect width="278" height="44" rx="22" fill="#05292e" opacity=".82"/>
+    <rect width="278" height="44" rx="22" fill="#1d3e41" opacity=".82"/>
     <text x="22" y="29" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#fbf6ee" letter-spacing="1">PLACEHOLDER · CAMPFIRE</text>
   </g>
 </svg>

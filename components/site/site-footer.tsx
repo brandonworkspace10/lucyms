@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SignupForm } from "@/components/forms/signup-form";
+import { SectionGlow } from "@/components/section-glow";
 import { Logo } from "@/components/site/logo";
 import { SocialLinks } from "@/components/social-links";
 import { navItems, site } from "@/content/site";
@@ -8,25 +8,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-deep text-deep-foreground">
-      <div aria-hidden="true" className="tie-dye-line h-1.5" />
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr] lg:py-20">
-        <div className="max-w-md scroll-mt-24" id="newsletter">
-          <h2 className="font-display text-3xl sm:text-4xl">
-            Join the road crew
-          </h2>
-          <p className="mt-3 text-deep-muted-foreground text-lg leading-relaxed">
-            Tour dates before they’re announced, new songs before anyone else,
-            and the occasional postcard from the van. No spam, ever.
-          </p>
-          <SignupForm
-            buttonLabel="Count me in"
-            className="mt-6"
-            helperText="One or two emails a month. Unsubscribe anytime."
-            list="newsletter"
-            tone="deep"
-          />
-        </div>
-
+      <SectionGlow tone="deep" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
         <nav aria-label="Footer">
           <h2 className="font-semibold text-deep-accent text-sm uppercase tracking-[0.2em]">
             Explore
@@ -35,7 +18,6 @@ export function SiteFooter() {
             {[
               { href: "/", label: "Home" },
               ...navItems,
-              { href: "/booking", label: "Booking & Contact" },
             ].map((item) => (
               <li key={item.href}>
                 <Link
@@ -73,7 +55,7 @@ export function SiteFooter() {
 
       <div className="border-deep-border border-t">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-deep-muted-foreground text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Logo className="[&_span]:text-base" tone="deep" />
+          <Logo tone="deep" wordmarkClassName="text-base" />
           <p>
             © {year} {site.name}. Made with sunshine on the road.
           </p>

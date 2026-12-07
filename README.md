@@ -18,7 +18,6 @@ Add these in Vercel → Project → Settings → Environment Variables, or in a 
 | Variable | Used for |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO and Open Graph images (defaults to `https://lucymorningstar.com`) |
-| `STRIPE_SECRET_KEY` | Stripe Checkout for voluntary music support (`sk_test_…` while testing) |
 | `NEXT_PUBLIC_PRINTIFY_STORE_URL` | Lucy’s published Printify Pop-Up Store URL. Until set, merch displays an opening-soon state. |
 | `RESEND_API_KEY` | Newsletter, film "Get notified" and booking form delivery |
 | `RESEND_AUDIENCE_ID` | Resend audience for the road-crew newsletter |
@@ -57,8 +56,6 @@ The images in `public/placeholders/` are labeled illustrations. Swap them for re
 | File | Source | License |
 | --- | --- | --- |
 | `public/videos/hero-palms-*` | [Mixkit #44504 “Sunset on the beach through leaves of a palm tree”](https://mixkit.co/free-stock-video/sunset-on-the-beach-through-leaves-of-a-palm-tree-44504/) | [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree): commercial use, no attribution required |
-| `public/videos/sand-drift-*` | [Mixkit #1929 “Beach sand close-up”](https://mixkit.co/free-stock-video/beach-sand-close-up-1929/) | Same Mixkit free license; warm-graded and loop-crossfaded for the Listen handoff |
-
 To swap the hero video, start from the original download (never re-encode an encoded file), loop it with a crossfade, and export a 1080p WebM and MP4 for desktop plus a 720p MP4 for phones. The poster is the loop's first frame.
 
 ## Reusable components
@@ -71,7 +68,7 @@ To swap the hero video, start from the original download (never re-encode an enc
 
 ## Design system
 
-Colors are perceptual OKLCH ramps (sand, teal, coral, gold) defined in `app/globals.css`. Components use semantic tokens only (`bg-deep`, `text-brand`, `bg-highlight` and so on), never raw hues. Measured contrast for every text/background pair is listed in a comment above `:root`. All body text meets WCAG AA (4.5:1) and controls meet 3:1. Headings use Shrikhand and body text uses Figtree. Animations respect `prefers-reduced-motion`.
+Colors are perceptual OKLCH ramps (sand, teal, coral, gold) defined in `app/globals.css`. Components use semantic tokens only (`bg-deep`, `text-brand`, `bg-highlight` and so on), never raw hues. Measured contrast for every text/background pair is listed in a comment above `:root`. All body text meets WCAG AA (4.5:1) and controls meet 3:1. Headings use Fraunces and body text uses Figtree. Animations respect `prefers-reduced-motion`.
 
 ## Deploying
 

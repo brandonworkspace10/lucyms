@@ -20,20 +20,20 @@
   --color-sand-950: oklch(0.26 0.016 78);
 
   /*
-   * Teal 50–400: OKLCH channel mix toward Lagoon (hue 185), heavier at the
-   * light end (72% → 28%). Teal 500–950 stay pure brand teal (hue 208).
+   * Brand teal centered on #4F888E (replaces old #064047).
+   * Hue ~204; teal-600 is the exact brand hex used for deep/brand.
    */
-  --color-teal-50: oklch(0.975 0.003 191);
-  --color-teal-100: oklch(0.945 0.014 194);
-  --color-teal-200: oklch(0.905 0.04 197);
-  --color-teal-300: oklch(0.85 0.095 199);
-  --color-teal-400: oklch(0.77 0.11 202);
-  --color-teal-500: oklch(0.68 0.105 208);
-  --color-teal-600: oklch(0.59 0.096 208);
-  --color-teal-700: oklch(0.5 0.082 208);
-  --color-teal-800: oklch(0.42 0.069 208);
-  --color-teal-900: oklch(0.34 0.055 208);
-  --color-teal-950: oklch(0.26 0.04 208);
+  --color-teal-50: oklch(0.975 0.027 204.3);
+  --color-teal-100: oklch(0.945 0.03 204.3);
+  --color-teal-200: oklch(0.905 0.033 204.3);
+  --color-teal-300: oklch(0.85 0.038 204.3);
+  --color-teal-400: oklch(0.77 0.045 204.3);
+  --color-teal-500: oklch(0.68 0.053 204.3);
+  --color-teal-600: oklch(0.59 0.061 204.3); /* #4F888E */
+  --color-teal-700: oklch(0.5 0.053 204.3);
+  --color-teal-800: oklch(0.42 0.046 204.3);
+  --color-teal-900: oklch(0.34 0.039 204.3);
+  --color-teal-950: oklch(0.26 0.032 204.3);
 
   --color-coral-300: oklch(0.85 0.042 36);
   --color-coral-400: oklch(0.77 0.093 36);
@@ -57,7 +57,7 @@
 
 @theme inline {
   --font-sans: var(--font-figtree);
-  --font-display: var(--font-shrikhand);
+  --font-display: var(--font-fraunces);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -135,6 +135,7 @@
     drift 18s ease-in-out infinite alternate, tie-dye-spin 40s linear infinite;
   --animate-tie-dye: tie-dye-spin 40s linear infinite;
   --animate-divider-drift: divider-drift 22s linear infinite;
+  --animate-volume-bar: volume-bar 1.4s ease-in-out infinite;
 
   --shadow-card: 0 12px 32px -20px var(--shadow-color);
   --shadow-card-hover: 0 20px 40px -18px var(--shadow-color-strong);
@@ -183,23 +184,23 @@
   --input: var(--color-sand-600);
   --ring: var(--color-teal-600);
 
-  --brand: var(--color-teal-700);
+  --brand: #4f888e;
   --link: var(--color-coral-700);
   --highlight: var(--color-gold-300);
   --highlight-foreground: var(--color-teal-950);
-  /* Warm sand-gold surface for the Listen band under the hero. */
-  /* Sunny sand-gold for the Listen band — warmer than page sand. */
-  --sun: oklch(0.925 0.055 82);
+  /* Radiant translucent orange for the Listen band under the hero. */
+  --sun: oklch(0.94 0.09 45);
   --sun-foreground: var(--color-teal-950);
   --sun-muted-foreground: var(--color-sand-700);
-  --deep: var(--color-teal-900);
-  --deep-raised: var(--color-teal-800);
+  --deep: #4f888e;
+  --deep-raised: #5f9aa0; /* lighter step of the same brand teal */
   --deep-foreground: var(--color-sand-50);
-  --deep-muted-foreground: var(--color-teal-200);
-  --deep-accent: var(--color-gold-300);
-  --deep-border: var(--color-teal-700);
+  --deep-muted-foreground: #d7f3f6; /* teal-100 */
+  /* Soft sun-orange accent — complements #4F888E, matches Listen fades. */
+  --deep-accent: #f0c9a0;
+  --deep-border: #3c6c71;
   --scrim: var(--color-teal-950);
-  --control-selected: var(--color-teal-950);
+  --control-selected: #4f888e;
   --control-selected-foreground: var(--color-sand-50);
   --event-indicator: var(--color-coral-700);
   --price-badge: var(--color-gold-300);
@@ -208,11 +209,11 @@
   --status-info-foreground: var(--color-teal-950);
   --status-success: var(--color-teal-200);
   --status-success-foreground: var(--color-teal-950);
-  --overlay-control: var(--color-teal-950);
+  --overlay-control: #4f888e;
   --overlay-control-foreground: var(--color-sand-50);
-  --overlay-caption: var(--color-teal-950);
+  --overlay-caption: #4f888e;
   --overlay-caption-foreground: var(--color-sand-50);
-  --backdrop: oklch(0.26 0.04 208 / 0.8);
+  --backdrop: oklch(0.26 0.032 204.3 / 0.8);
   --danger-on-deep: var(--color-danger-300);
   --shadow-color: var(--color-sand-600);
   --shadow-color-strong: var(--color-sand-700);
@@ -256,6 +257,26 @@
   }
 }
 
+/* Soft orange wave band — CSS tile drift (no WebGL / zoom glitch). */
+@keyframes section-wave-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 320px 0;
+  }
+}
+
+.section-wave-texture {
+  animation: section-wave-drift 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-wave-texture {
+    animation: none;
+  }
+}
+
 @property --tie-dye-angle {
   syntax: "<angle>";
   inherits: false;
@@ -275,6 +296,19 @@
   }
   to {
     background-position-x: 0%;
+  }
+}
+
+@keyframes volume-bar {
+  0%,
+  100% {
+    transform: translateY(18%) scaleY(0.45);
+  }
+  35% {
+    transform: translateY(-8%) scaleY(1);
+  }
+  65% {
+    transform: translateY(6%) scaleY(0.7);
   }
 }
 

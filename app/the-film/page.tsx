@@ -1,64 +1,43 @@
-import {
-  BellRingIcon,
-  CalendarIcon,
-  ClapperboardIcon,
-  MapPinIcon,
-} from "lucide-react";
+import { CalendarIcon, ClapperboardIcon, MapPinIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
-import { SignupForm } from "@/components/forms/signup-form";
 import { Reveal } from "@/components/reveal";
+import { SectionGlow } from "@/components/section-glow";
 import { SectionHeader } from "@/components/section-header";
 import { film } from "@/content/film";
 
 export const metadata: Metadata = {
-  title: "The Film",
+  title: "Upcoming Films",
   description:
-    "A Lucy Morningstar film is in the works. Join the notification list for the first confirmed release and screening news.",
+    "A Lucy Morningstar film is in the works. Confirmed release and screening news will appear here.",
   alternates: { canonical: "/the-film" },
 };
 
 export default function TheFilmPage() {
   if (!film.published) {
     return (
-      <>
-        <section
-          aria-labelledby="film-hero-title"
-          className="relative overflow-hidden bg-deep text-deep-foreground"
-        >
-          <div
+      <section
+        aria-labelledby="film-hero-title"
+        className="relative overflow-hidden bg-deep text-deep-foreground"
+      >
+        <SectionGlow tone="deep" />
+        <div className="relative mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+          <ClapperboardIcon
             aria-hidden="true"
-            className="tie-dye absolute -top-32 -right-32 size-[30rem] animate-drift rounded-full opacity-25 blur-3xl"
+            className="size-12 text-deep-accent"
           />
-          <div className="relative mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
-            <ClapperboardIcon
-              aria-hidden="true"
-              className="size-12 text-deep-accent"
-            />
-            <SectionHeader
-              as="h1"
-              className="mt-6"
-              description="A new film project is taking shape around Lucy’s music and life on the road. Release details will be shared here as soon as they are confirmed."
-              eyebrow="The Film"
-              id="film-hero-title"
-              title="The story is still unfolding"
-              tone="deep"
-            />
-          </div>
-        </section>
-        <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
-          <div className="rounded-4xl bg-card p-6 shadow-card ring-1 ring-border sm:p-9">
-            <BellRingIcon aria-hidden="true" className="size-8 text-brand" />
-            <h2 className="mt-4 font-display text-3xl">Hear when it’s ready</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Join the film list for confirmed trailer, release, and screening
-              news. One email when there is something real to share.
-            </p>
-            <SignupForm buttonLabel="Notify me" className="mt-6" list="film" />
-          </div>
-        </section>
-      </>
+          <SectionHeader
+            as="h1"
+            className="mt-6"
+            description="A new film project is taking shape around Lucy’s music and life on the road. Release details will be shared here as soon as they are confirmed."
+            eyebrow="Upcoming Films"
+            id="film-hero-title"
+            title="The story is still unfolding"
+            tone="deep"
+          />
+        </div>
+      </section>
     );
   }
   return (
@@ -71,7 +50,7 @@ export default function TheFilmPage() {
           <SectionHeader
             as="h1"
             description={film.logline}
-            eyebrow="The Film"
+            eyebrow="Upcoming Films"
             id="film-hero-title"
             title={film.title}
             tone="deep"
@@ -162,36 +141,6 @@ export default function TheFilmPage() {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section
-            aria-labelledby="notify-title"
-            className="relative overflow-hidden rounded-3xl bg-deep p-6 text-deep-foreground"
-          >
-            <div
-              aria-hidden="true"
-              className="tie-dye absolute -top-16 -right-16 size-40 animate-tie-dye rounded-full opacity-50 blur-2xl"
-            />
-            <BellRingIcon
-              aria-hidden="true"
-              className="relative size-8 text-deep-accent"
-            />
-            <h2
-              className="relative mt-3 font-display text-2xl"
-              id="notify-title"
-            >
-              Get notified
-            </h2>
-            <p className="relative mt-2 text-deep-muted-foreground">
-              Be the first to know about the release, streaming and screenings
-              near you. Just one email when it matters.
-            </p>
-            <SignupForm
-              buttonLabel="Notify me"
-              className="relative mt-5"
-              list="film"
-              tone="deep"
-            />
           </section>
         </Reveal>
       </section>

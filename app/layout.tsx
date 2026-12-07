@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Shrikhand } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -8,10 +8,9 @@ import { site, socials } from "@/content/site";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
-const shrikhand = Shrikhand({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-shrikhand",
+  variable: "--font-fraunces",
 });
 
 export const metadata: Metadata = {
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#064047",
+  themeColor: "#4F888E",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,7 +54,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className={`${figtree.variable} ${shrikhand.variable}`} lang="en">
+    <html className={`${figtree.variable} ${fraunces.variable}`} lang="en">
       <body className="flex min-h-svh flex-col antialiased">
         <a
           className="sr-only z-50 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

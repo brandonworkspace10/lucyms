@@ -2,6 +2,7 @@
 
 import { MenuIcon } from "lucide-react";
 import { useState } from "react";
+import { MenuWaveBackdrop } from "@/components/site/menu-wave-backdrop";
 import { NavLinks } from "@/components/site/nav-links";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -13,12 +14,26 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  DEFAULT_WAVE_TINT,
+  getMenuWaveTint,
+  type WaveTint,
+} from "@/lib/backdrop-tint";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [tint, setTint] = useState<WaveTint>(DEFAULT_WAVE_TINT);
+
+  const handleOpenChange = (next: boolean) => {
+    if (next) {
+      // Sample while the page is still fully visible — before the overlay mounts.
+      setTint(getMenuWaveTint());
+    }
+    setOpen(next);
+  };
 
   return (
-    <Sheet onOpenChange={setOpen} open={open}>
+    <Sheet onOpenChange={handleOpenChange} open={open}>
       <SheetTrigger
         render={
           <Button aria-label="Open menu" size="icon-xl" variant="ghost" />
@@ -28,6 +43,8 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent
         className="gap-0 bg-background data-[side=right]:w-[88%]"
+        overlay={open ? <MenuWaveBackdrop tint={tint} /> : null}
+        overlayClassName="bg-transparent supports-backdrop-filter:backdrop-blur-none"
         side="right"
       >
         <SheetHeader className="px-6 pt-6">

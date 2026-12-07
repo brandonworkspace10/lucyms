@@ -9,46 +9,41 @@ export interface Product {
   featured?: boolean;
 }
 
-// TODO: Replace placeholder images in /public/placeholders with real product photos
-// (square, at least 1200×1200) and update `src` + `alt` below.
-// TODO: Replace placeholder descriptions with real fabric/fit details.
 export const products: Product[] = [
+  {
+    id: "lm-tie-dye-hoodie-1",
+    name: "LM Tie-Dye Quality Hoodie 1",
+    price: 7500,
+    description: "Olive & rust tie-dye with an orange LM logo on the left chest.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    image: {
+      src: "/photos/merch/lm-tie-dye-hoodie-1.jpg",
+      alt: "LM Tie-Dye Quality Hoodie 1 in olive and rust with orange LM logo",
+    },
+    featured: true,
+  },
   {
     id: "lm-tie-dye-hoodie",
     name: "LM Tie-Dye Quality Hoodie",
     price: 7500,
     description:
-      "Heavyweight, hand-dyed hoodie in sunset swirls. Soft enough for cold green-room nights.",
+      "Black & grey spiral tie-dye with a pink LM logo on the left chest.",
     sizes: ["S", "M", "L", "XL", "XXL"],
     image: {
-      src: "/placeholders/merch-hoodie.svg",
-      alt: "LM Tie-Dye Quality Hoodie in coral, gold and teal swirls (placeholder image)",
-    },
-    featured: true,
-  },
-  {
-    id: "lm-tie-dye-hoodie-1",
-    name: "LM Tie-Dye Quality Hoodie 1",
-    price: 7500,
-    description:
-      "The second dye run — deeper ocean tones, same cozy heavyweight fleece.",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    image: {
-      src: "/placeholders/merch-hoodie-1.svg",
-      alt: "LM Tie-Dye Quality Hoodie 1 in deep teal swirls (placeholder image)",
+      src: "/photos/merch/lm-tie-dye-hoodie.jpg",
+      alt: "LM Tie-Dye Quality Hoodie in black and grey spiral with pink LM logo",
     },
     featured: true,
   },
   {
     id: "lm-sweatpants-grey",
-    name: "LM Sweatpants Grey",
+    name: "LM Sweatpants (Grey)",
     price: 5000,
-    description:
-      "Relaxed-fit heather grey sweats with the LM mark. Built for long drives.",
+    description: "Heather grey with a Lucy Morningstar leg print.",
     sizes: ["S", "M", "L", "XL"],
     image: {
-      src: "/placeholders/merch-sweatpants.svg",
-      alt: "LM Sweatpants in heather grey (placeholder image)",
+      src: "/photos/merch/lm-sweatpants-grey.jpg",
+      alt: "LM Sweatpants in heather grey with Lucy Morningstar leg print",
     },
     featured: true,
   },
@@ -56,22 +51,22 @@ export const products: Product[] = [
     id: "lm-quality-sleeveless",
     name: "LM Quality Sleeveless",
     price: 4000,
-    description: "Lightweight sleeveless tee for sunny stages and beach sets.",
+    description: "Seafoam with a white LM logo on the left chest.",
     sizes: ["XS", "S", "M", "L", "XL"],
     image: {
-      src: "/placeholders/merch-sleeveless.svg",
-      alt: "LM Quality Sleeveless tee in sand (placeholder image)",
+      src: "/photos/merch/lm-quality-sleeveless.jpg",
+      alt: "LM Quality Sleeveless in seafoam with white LM logo",
     },
   },
   {
     id: "lm-sleeveless-1",
     name: "LM Sleeveless 1",
     price: 4000,
-    description: "The alternate sleeveless colorway with a tie-dye LM print.",
+    description: "Washed blue with a white LM logo on the left chest.",
     sizes: ["XS", "S", "M", "L", "XL"],
     image: {
-      src: "/placeholders/merch-sleeveless-1.svg",
-      alt: "LM Sleeveless 1 tee with tie-dye LM print (placeholder image)",
+      src: "/photos/merch/lm-sleeveless-1.jpg",
+      alt: "LM Sleeveless 1 in washed blue with white LM logo",
     },
   },
 ];

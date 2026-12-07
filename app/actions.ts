@@ -1,10 +1,8 @@
 "use server";
 
-import { headers } from "next/headers";
 import { z } from "zod";
 import { site } from "@/content/site";
 import { addSubscriber, sendInquiry } from "@/lib/email";
-import { getStripe } from "@/lib/stripe";
 
 export interface FormState {
   status: "idle" | "success" | "error";
@@ -120,82 +118,4 @@ export async function sendBookingInquiry(
     status: "success",
     message: "Thank you! Lucy's team will get back to you within a few days.",
   };
-}
-
-const checkoutSchema = z.object({
-  items: z
-    .array(
-      z.object({
-        productId: z.string(),
-        size: z.string(),
-        quantity: z.number().int().min(1).max(10),
-      })
-    )
-    .max(20),
-  tipCents: z.number().int().min(0).max(100_000),
-});
-
-export type CheckoutInput = z.infer<typeof checkoutSchema>;
-
-const MIN_TIP_CENTS = 100;
-
-export async function createCheckoutSession(
-  input: CheckoutInput
-): Promise<{ url: string } | { error: string }> {
-  const parsed = checkoutSchema.safeParse(input);
-  if (!parsed.success) {
-    return {
-      error:
-        "Something looks off with your cart. Please refresh and try again.",
-    };
-  }
-  const { items, tipCents } = parsed.data;
-  if (items.length > 0) {
-    return {
-      error:
-        "Merch checkout is moving to Printify. Visit Wear the Vibe for the latest shop status.",
-    };
-  }
-  if (tipCents > 0 && tipCents < MIN_TIP_CENTS) {
-    return { error: "Tips start at $1." };
-  }
-  if (tipCents === 0) {
-    return { error: "Choose a support amount to continue." };
-  }
-
-  const stripe = getStripe();
-  if (!stripe) {
-    return {
-      error:
-        "Secure support checkout is temporarily unavailable. Please try again later.",
-    };
-  }
-
-  const origin =
-    (await headers()).get("origin") ??
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    site.url;
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: "usd",
-            unit_amount: tipCents,
-            product_data: { name: "Support Lucy’s Music" },
-          },
-        },
-      ],
-      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/checkout`,
-    });
-    return session.url
-      ? { url: session.url }
-      : { error: "Couldn't start checkout." };
-  } catch (error) {
-    console.error("[checkout]", error);
-    return { error: "Couldn't start checkout. Please try again in a moment." };
-  }
 }

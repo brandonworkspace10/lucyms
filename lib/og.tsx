@@ -6,18 +6,18 @@ const FONT_URL_RE = /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/;
 
 // Satori can't read CSS variables; these mirror the sRGB values of the tokens in globals.css.
 const colors = {
-  deep: "#064047",
+  deep: "#4F888E",
   text: "#fbf6ee",
   gold: "#edc885",
   coral: "#eb6d4b",
-  teal: "#53c7d7",
+  teal: "#71a2a7",
 };
 
 async function loadDisplayFont(text: string) {
   try {
     const css = await (
       await fetch(
-        `https://fonts.googleapis.com/css2?family=Shrikhand&text=${encodeURIComponent(text)}`
+        `https://fonts.googleapis.com/css2?family=Fraunces:wght@600&text=${encodeURIComponent(text)}`
       )
     ).text();
     const url = css.match(FONT_URL_RE)?.[1];
@@ -39,7 +39,7 @@ export async function renderOgImage({
 }) {
   const text = ["LM", site.name, title, eyebrow ?? ""].join(" ");
   const font = await loadDisplayFont(text + text.toUpperCase());
-  const display = font ? "Shrikhand" : "serif";
+  const display = font ? "Fraunces" : "serif";
 
   return new ImageResponse(
     <div
@@ -126,7 +126,9 @@ export async function renderOgImage({
     </div>,
     {
       ...ogSize,
-      fonts: font ? [{ name: "Shrikhand", data: font, style: "normal" }] : [],
+      fonts: font
+        ? [{ name: "Fraunces", data: font, style: "normal", weight: 600 }]
+        : [],
     }
   );
 }

@@ -36,38 +36,56 @@ export default function BookingPage() {
         description="Tell us a little about what you have in mind and Lucy’s team will get back to you within a few days."
         eyebrow="Booking & Contact"
         title="Let’s make something happen"
+        tone="plain"
       />
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:pb-24">
-        <div className="flex min-w-0 flex-col gap-6">
-          <ul className="flex flex-col gap-4">
-            {offerings.map((offering) => (
-              <li
-                className="flex gap-4 rounded-3xl bg-card p-5 ring-1 ring-border"
-                key={offering.title}
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:pb-24">
+          <div className="flex min-w-0 flex-col gap-6">
+            <ul className="flex flex-col gap-4">
+              {offerings.map((offering) => (
+                <li
+                  className="flex gap-4 rounded-3xl bg-card p-5 ring-1 ring-border"
+                  key={offering.title}
+                >
+                  <span
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full"
+                    style={{
+                      backgroundColor: "rgba(240, 160, 96, 0.22)",
+                      color: "#e07a30",
+                    }}
+                  >
+                    <offering.icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <div>
+                    <h2 className="font-semibold text-lg">{offering.title}</h2>
+                    <p className="text-muted-foreground">{offering.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="flex items-center gap-2 text-muted-foreground">
+              <MailIcon aria-hidden="true" className="size-5" />
+              Prefer email?{" "}
+              <a
+                className="break-all font-semibold text-link underline underline-offset-4"
+                href={`mailto:${site.bookingEmail}`}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
-                  <offering.icon aria-hidden="true" className="size-5" />
-                </span>
-                <div>
-                  <h2 className="font-semibold text-lg">{offering.title}</h2>
-                  <p className="text-muted-foreground">{offering.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="flex items-center gap-2 text-muted-foreground">
-            <MailIcon aria-hidden="true" className="size-5" />
-            Prefer email?{" "}
-            <a
-              className="break-all font-semibold text-link underline underline-offset-4"
-              href={`mailto:${site.bookingEmail}`}
-            >
-              {site.bookingEmail}
-            </a>
-          </p>
-        </div>
-        <div className="min-w-0 rounded-3xl bg-muted p-5 sm:p-8">
-          <ContactForm />
+                {site.bookingEmail}
+              </a>
+            </p>
+          </div>
+          <div
+            className="relative min-w-0 overflow-hidden rounded-3xl p-5 ring-1 ring-border sm:p-8"
+            style={{
+              background: [
+                "radial-gradient(120% 90% at 0% 0%, #ffc9cc 0%, transparent 55%)",
+                "radial-gradient(110% 85% at 100% 100%, #4f888e 0%, transparent 52%)",
+                "linear-gradient(165deg, #fff5f6 0%, #f7fbfb 48%, #e8f2f3 100%)",
+              ].join(", "),
+            }}
+          >
+            <ContactForm />
+          </div>
         </div>
       </section>
     </>

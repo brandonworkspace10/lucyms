@@ -2,3 +2,7 @@ sand-drift-* : Mixkit #1929 "Beach sand close-up"
 https://mixkit.co/free-stock-video/beach-sand-close-up-1929/
 License: Mixkit Stock Video Free License (commercial use, no attribution required)
 Warm color grade + 1.2s loop crossfade applied for web delivery.
+story-van-a-* : User upload 4451472-hd_1280_720_24fps.mp4 (1280x720) — plays first
+story-van-b-* : User upload 10434246-hd_2048_1080_25fps.mp4 (first 11s, 1280x720) — second
+story-van-c-* : User upload 9641030-hd_1280_720_25fps.mp4 (1280x720) — third
+Each looped with 1.0s end fade; page cycles A→B→C over 1.4s opacity fades.

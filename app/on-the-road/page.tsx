@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "On the Road",
+  title: "Road Map",
   description:
     "Upcoming Lucy Morningstar tour dates, tickets and RSVPs — plus an archive of past shows.",
   alternates: { canonical: "/on-the-road" },
@@ -57,8 +57,9 @@ export default function OnTheRoadPage() {
       ) : null}
       <PageIntro
         description="Beach sets, small rooms and big festivals. Grab tickets, RSVP to free shows, and come say hi at the merch table."
-        eyebrow="On the Road"
+        eyebrow="Road Map"
         title="Upcoming shows"
+        tone="lagoon"
       />
 
       <section
@@ -80,14 +81,14 @@ export default function OnTheRoadPage() {
             </ul>
           ) : (
             <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
-              No shows are announced right now.{" "}
-              <a
+              No shows are announced right now. Follow Lucy on socials or{" "}
+              <Link
                 className="font-semibold text-link underline underline-offset-4"
-                href="#newsletter"
+                href="/booking"
               >
-                Join the road crew
-              </a>{" "}
-              to hear when a new date lands.
+                get in touch
+              </Link>{" "}
+              to book a date.
             </p>
           )}
         </TourCalendar>

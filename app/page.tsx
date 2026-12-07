@@ -1,11 +1,9 @@
 import {
   ArrowRightIcon,
-  BellIcon,
   CalendarDaysIcon,
   ClapperboardIcon,
   HeadphonesIcon,
   PlayIcon,
-  ShoppingBagIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -14,10 +12,13 @@ import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
 import { EventCard } from "@/components/event-card";
 import { HeroVideo } from "@/components/hero-video";
+import { ListenWaveBand } from "@/components/listen-wave-band";
 import { Reveal } from "@/components/reveal";
-import { SandDrift } from "@/components/sand-drift";
+import { SectionGlow } from "@/components/section-glow";
 import { SectionHeader } from "@/components/section-header";
+import { SectionWaveGlow } from "@/components/section-wave-glow";
 import { SocialLinks } from "@/components/social-links";
+import { VolumeFillTitle } from "@/components/volume-fill-title";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { WaveDivider } from "@/components/wave-divider";
 import { film } from "@/content/film";
@@ -57,75 +58,69 @@ export default async function HomePage() {
         type="application/ld+json"
       />
 
-      {/* Hero */}
+      {/* Hero — original dark video vignette (Explore/footer keep the new teal glow). */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-deep lg:min-h-[calc(100svh-4.5rem)]">
         <HeroVideo poster={heroMedia.poster} sources={heroMedia.sources} />
-        {/* Keep text readable up top, but ease the bottom out of teal toward sand. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-sun/30 via-scrim/45 to-scrim/10 sm:via-scrim/35 sm:to-scrim/0"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-scrim/55 via-scrim/15 to-transparent sm:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent via-sun/55 to-sun sm:h-52"
-        />
-        <div
-          aria-hidden="true"
-          className="tie-dye absolute -top-24 -right-24 -z-10 size-80 animate-drift rounded-full opacity-40 mix-blend-soft-light blur-2xl"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background: [
+              "radial-gradient(125% 125% at 50% 10%, transparent 40%, color-mix(in oklch, var(--scrim) 78%, transparent) 100%)",
+              "radial-gradient(70% 50% at 80% 70%, oklch(0.85 0.094 82 / 0.12), transparent 60%)",
+            ].join(", "),
+          }}
         />
 
-        <div className="mx-auto w-full max-w-7xl px-4 pt-32 pb-20 sm:px-6 sm:pb-24 lg:pb-28">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-scrim/70 px-4 py-1.5 font-semibold text-deep-accent text-sm uppercase tracking-[0.14em] sm:tracking-[0.2em]">
-            Island reggae · Folk · Ska
-          </p>
-          <h1 className="max-w-4xl font-display text-[clamp(2.25rem,12vw,6rem)] text-deep-foreground leading-[0.95] [text-shadow:0_2px_24px_oklch(0.26_0.04_208/0.45)]">
-            Lucy Morningstar
-          </h1>
-          <p className="mt-5 max-w-xl text-deep-foreground text-xl leading-relaxed sm:text-2xl">
-            {site.tagline}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a className={buttonVariants({ size: "xl" })} href="#listen">
-              <HeadphonesIcon aria-hidden="true" />
-              Listen Now
-            </a>
-            <Link
-              className={buttonVariants({ size: "xl", variant: "onDeep" })}
-              href="/on-the-road"
+        <div className="mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pb-20 lg:max-w-none lg:px-10 lg:pb-24 xl:px-16">
+          <div className="max-w-3xl lg:max-w-4xl">
+            <h1
+              className="font-display text-[clamp(2.75rem,11vw,7rem)] text-balance text-deep-foreground leading-[0.92] tracking-tight [text-shadow:0_2px_24px_oklch(0.26_0.04_208/0.45)]"
+              translate="no"
             >
-              <CalendarDaysIcon aria-hidden="true" />
-              See Her Live
-            </Link>
+              Lucy&nbsp;Morningstar
+            </h1>
+            <p className="mt-5 max-w-xl text-pretty text-deep-foreground text-lg leading-relaxed sm:text-xl lg:text-2xl">
+              {site.tagline}
+            </p>
+            <p className="mt-3 font-semibold text-deep-accent text-sm uppercase tracking-[0.16em]">
+              Island reggae · Folk · Ska
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a className={buttonVariants({ size: "xl" })} href="#listen">
+                <HeadphonesIcon aria-hidden="true" />
+                Listen Now
+              </a>
+              <Link
+                className={buttonVariants({ size: "xl", variant: "onDeep" })}
+                href="/on-the-road"
+              >
+                <CalendarDaysIcon aria-hidden="true" />
+                See Her Live
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <SandDrift />
-
       {/* Listen */}
       <section
-        aria-labelledby="listen-title"
-        className="relative -mt-10 scroll-mt-20 overflow-hidden bg-sun text-sun-foreground sm:-mt-14"
+        aria-label="Listen"
+        className="relative scroll-mt-20 overflow-hidden bg-sun text-sun-foreground"
         id="listen"
       >
+        <SectionGlow tone="sun" />
+        <ListenWaveBand />
         <div
           aria-hidden="true"
-          className="tie-dye pointer-events-none absolute -top-32 -left-24 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
+          className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-coral-400/45 opacity-70 blur-3xl"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -bottom-24 size-80 rounded-full bg-hibiscus-100 opacity-50 blur-3xl"
-        />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:py-24">
-          <Reveal>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          {/* Phone copy */}
+          <Reveal className="md:hidden">
             <SectionHeader
               description="Sun-warmed reggae grooves, front-porch folk storytelling and a little ska kick — written in a van somewhere between New York and California."
               eyebrow="Listen"
-              id="listen-title"
               title="Press play on summer"
             />
             <SocialLinks
@@ -136,24 +131,98 @@ export default async function HomePage() {
               showLabels
             />
           </Reveal>
-          <Reveal delay={0.1}>
-            <SpotifyEmbed />
+
+          {/* Desktop: one line for both players */}
+          <Reveal className="hidden md:block">
+            <p className="mb-3 font-semibold text-brand text-sm uppercase tracking-[0.2em]">
+              Listen
+            </p>
+            <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">
+              <VolumeFillTitle>Listen to Lucy</VolumeFillTitle>
+            </h2>
+            <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground leading-relaxed">
+              Songs and videos in one place — press play on Spotify or YouTube.
+            </p>
           </Reveal>
+
+          {/* Phone: Spotify alone. Desktop: equal Spotify + YouTube frames. */}
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:items-start md:gap-6">
+            <Reveal className="min-w-0 md:[&_a]:hidden" delay={0.08}>
+              <p className="mb-3 hidden font-semibold text-muted-foreground text-xs uppercase tracking-[0.18em] md:block">
+                Spotify
+              </p>
+              <SpotifyEmbed />
+            </Reveal>
+            <div className="hidden min-w-0 md:block">
+              <Reveal delay={0.16}>
+                <p className="mb-3 font-semibold text-muted-foreground text-xs uppercase tracking-[0.18em]">
+                  YouTube
+                </p>
+                {video ? (
+                  <YouTubeEmbed
+                    className="aspect-auto h-[352px]"
+                    title={video.title}
+                    videoId={video.id}
+                  />
+                ) : (
+                  <a
+                    className={cn(
+                      buttonVariants({ size: "xl" }),
+                      "flex h-[352px] w-full rounded-2xl"
+                    )}
+                    href={`https://www.youtube.com/channel/${youtube.channelId}`}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <PlayIcon aria-hidden="true" /> Watch on YouTube
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </Reveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      <WaveDivider className="bg-sun text-background" />
-
-      {/* Latest video */}
-      <section
-        aria-labelledby="video-title"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
-      >
-        <Reveal>
-          <SectionHeader
-            action={
+      {/* Latest video — phone only (desktop lives beside Spotify). */}
+      <div className="md:hidden">
+        <WaveDivider className="bg-sun text-gold-200" />
+        <section
+          aria-labelledby="video-title-mobile"
+          className="relative overflow-hidden bg-gold-200"
+        >
+          <SectionGlow tone="gold" />
+          <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6">
+            <Reveal>
+              {video ? (
+                <YouTubeEmbed title={video.title} videoId={video.id} />
+              ) : (
+                <a
+                  className={cn(
+                    buttonVariants({ size: "xl" }),
+                    "aspect-video h-auto w-full rounded-2xl"
+                  )}
+                  href={`https://www.youtube.com/channel/${youtube.channelId}`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <PlayIcon aria-hidden="true" /> Watch on YouTube
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </Reveal>
+            <Reveal className="mt-8" delay={0.08}>
+              <p className="mb-2 font-semibold text-brand text-sm uppercase tracking-[0.2em]">
+                Latest video
+              </p>
+              <h2
+                className="font-display text-3xl leading-[1.05] sm:text-4xl"
+                id="video-title-mobile"
+              >
+                <VolumeFillTitle>Fresh from the channel</VolumeFillTitle>
+              </h2>
               <a
-                className={buttonVariants({ variant: "outline", size: "lg" })}
+                className={cn(buttonVariants({ variant: "outline" }), "mt-5")}
                 href={`https://www.youtube.com/channel/${youtube.channelId}`}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -162,162 +231,65 @@ export default async function HomePage() {
                 <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
               </a>
-            }
-            eyebrow="Latest video"
-            id="video-title"
-            title="Fresh from the channel"
-          />
-        </Reveal>
-        <Reveal className="mt-10" delay={0.1}>
-          {video ? (
-            <YouTubeEmbed title={video.title} videoId={video.id} />
-          ) : (
-            <a
-              className={cn(
-                buttonVariants({ size: "xl" }),
-                "aspect-video h-auto w-full rounded-2xl"
-              )}
-              href={`https://www.youtube.com/channel/${youtube.channelId}`}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <PlayIcon aria-hidden="true" /> Watch on YouTube
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-        </Reveal>
-      </section>
+            </Reveal>
+          </div>
+        </section>
+        <WaveDivider className="bg-gold-200 text-teal-50" />
+      </div>
 
-      <WaveDivider className="bg-background text-muted" />
-
-      {/* Featured merch */}
-      <section aria-labelledby="merch-title" className="bg-muted">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-          <Reveal>
-            <SectionHeader
-              action={
-                site.printifyStoreUrl ? (
-                  <a
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "lg",
-                    })}
-                    href={site.printifyStoreUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Shop on Printify
-                    <span className="sr-only"> (opens in a new tab)</span>
-                    <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
-                  </a>
-                ) : (
-                  <Link
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "lg",
-                    })}
-                    href="/wear-the-vibe"
-                  >
-                    Get shop updates
-                    <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
-                  </Link>
-                )
-              }
-              description={
-                site.printifyStoreUrl
-                  ? "Made-to-order pieces for long drives, sunny stages, and keeping independent music moving."
-                  : "Lucy’s official Printify store is taking shape. Join the road crew to hear when it opens."
-              }
-              eyebrow="Wear the vibe"
-              id="merch-title"
-              title={
-                site.printifyStoreUrl
-                  ? "Merch with good energy"
-                  : "The shop is almost here"
-              }
-            />
-          </Reveal>
-          <Reveal className="mt-10" delay={0.08}>
-            <div className="relative overflow-hidden rounded-4xl bg-deep p-6 text-deep-foreground sm:p-9">
-              <div
-                aria-hidden="true"
-                className="tie-dye absolute -right-20 -bottom-28 size-72 animate-tie-dye rounded-full opacity-25 blur-3xl"
-              />
-              <div className="relative flex max-w-2xl items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-deep-raised text-deep-accent">
-                  {site.printifyStoreUrl ? (
-                    <ShoppingBagIcon aria-hidden="true" className="size-6" />
-                  ) : (
-                    <BellIcon aria-hidden="true" className="size-6" />
-                  )}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl">
-                    {site.printifyStoreUrl
-                      ? "Printed and fulfilled by Printify"
-                      : "First look for the road crew"}
-                  </h3>
-                  <p className="mt-2 text-deep-muted-foreground">
-                    {site.printifyStoreUrl
-                      ? "Printify handles secure checkout, current sizing, and shipping details."
-                      : "No placeholder products or surprise shipping. The real collection will appear when it is ready to order."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <WaveDivider className="bg-muted text-background" />
+      <WaveDivider className="hidden bg-sun text-teal-50 md:block" />
 
       {/* Next show */}
       <section
         aria-labelledby="show-title"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
+        className="relative overflow-hidden bg-teal-50"
       >
-        <Reveal>
-          <SectionHeader
-            action={
-              <Link
-                className={buttonVariants({ variant: "outline", size: "lg" })}
-                href="/on-the-road"
-              >
-                All tour dates
-                <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
-              </Link>
-            }
-            eyebrow="On the road"
-            id="show-title"
-            title="Catch the next show"
-          />
-        </Reveal>
-        <Reveal className="mt-10" delay={0.1}>
-          {nextShow ? (
-            <EventCard featured show={nextShow} />
-          ) : (
-            <p className="rounded-3xl bg-card p-6 text-lg ring-1 ring-border">
-              New dates are on the way.{" "}
-              <a
-                className="font-semibold text-link underline underline-offset-4"
-                href="#newsletter"
-              >
-                Join the newsletter below
-              </a>{" "}
-              to hear first.
-            </p>
-          )}
-        </Reveal>
+        <SectionWaveGlow />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <Reveal>
+            <SectionHeader
+              action={
+                <Link
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                  href="/on-the-road"
+                >
+                  All tour dates
+                  <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
+                </Link>
+              }
+              eyebrow="Road Map"
+              id="show-title"
+              title="Catch the next show"
+            />
+          </Reveal>
+          <Reveal className="mt-10" delay={0.1}>
+            {nextShow ? (
+              <EventCard featured show={nextShow} />
+            ) : (
+              <p className="rounded-3xl bg-card/80 p-6 text-lg ring-1 ring-border backdrop-blur-sm">
+                New dates are on the way. Follow Lucy on socials or check the{" "}
+                <Link
+                  className="font-semibold text-link underline underline-offset-4"
+                  href="/on-the-road"
+                >
+                  road map
+                </Link>{" "}
+                soon.
+              </p>
+            )}
+          </Reveal>
+        </div>
       </section>
 
-      <WaveDivider className="bg-background text-deep" />
+      <WaveDivider className="bg-teal-50 text-deep" />
 
       {/* Film teaser */}
       <section
         aria-labelledby="film-title"
         className="relative isolate overflow-hidden bg-deep text-deep-foreground"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
+        <SectionGlow tone="deep" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
           <Reveal className="order-2 lg:order-1">
             <SectionHeader
               description={
@@ -325,7 +297,7 @@ export default async function HomePage() {
                   ? film.logline
                   : "A new film project is taking shape around Lucy’s music and life on the road. Confirmed details will be shared when they are ready."
               }
-              eyebrow="The film"
+              eyebrow="Upcoming Films"
               id="film-title"
               title={
                 film.published ? film.title : "The story is still unfolding"
@@ -352,8 +324,9 @@ export default async function HomePage() {
                 />
               </div>
             ) : (
-              <div className="tie-dye relative flex aspect-video items-center justify-center overflow-hidden rounded-3xl ring-1 ring-deep-border">
-                <span className="flex size-20 items-center justify-center rounded-full bg-scrim/80 text-deep-accent backdrop-blur-sm">
+              <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-3xl bg-deep-raised ring-1 ring-deep-border">
+                <SectionGlow tone="deep" />
+                <span className="relative flex size-20 items-center justify-center rounded-full bg-deep text-deep-accent ring-1 ring-deep-border">
                   <ClapperboardIcon aria-hidden="true" className="size-10" />
                 </span>
               </div>

@@ -1,142 +1,81 @@
-import { ArrowRightIcon, MapPinIcon, MusicIcon, SunIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageIntro } from "@/components/page-intro";
+import { CrossfadeBandVideo } from "@/components/crossfade-band-video";
 import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
+import { SectionGlow } from "@/components/section-glow";
+import { WaveDivider } from "@/components/wave-divider";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { storyClips } from "@/content/gallery";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "My Story",
   description:
-    "From New York to California by van: how Lucy Morningstar found her sound in island reggae, folk and ska.",
+    "Island reggae, folk and ska from the van — Lucy Morningstar’s road from New York to California.",
   alternates: { canonical: "/my-story" },
 };
 
-const chapters = [
-  {
-    icon: MapPinIcon,
-    eyebrow: "New York",
-    title: "Where the songs started",
-    body: "Lucy’s journey begins in New York, where songwriting became a way to turn restless energy into connection. Those East Coast roots still shape the honesty and storytelling in every song.",
-  },
-  {
-    icon: SunIcon,
-    eyebrow: "The van years",
-    title: "Home is wherever we park it",
-    body: "She took the music across the country while living out of a van. The road became home, the stage changed night after night, and every mile added another rhythm, story, and reason to keep going.",
-  },
-  {
-    icon: MusicIcon,
-    eyebrow: "California",
-    title: "Finding the sound",
-    body: "California opened a new chapter and brought the sound into focus: island reggae warmth, folk storytelling, and the bright upstroke of ska. It is music built to lift a room and bring people together.",
-  },
-];
+const story = [
+  "Island Reggae meets Folk & Ska in the passionate music of Lucy Morningstar. Her energy and spirit have connected her with musicians and fans alike who cherish her non-conformity and authentic sound.",
+  "Getting out of New York and seeing what California life was all about inspired this East Coast native to travel the country over a decade ago — performing regularly while living out of a van.",
+  "Soothing and awakening all at once, people describe Lucy Morningstar and her soulful reggae music as fun, catchy, and bound to spark joy in your heart — making you wanna dance. Melodic, improvisational and uplifting, the songs tell stories about the trials and tribulations we encounter on our way.",
+  "Lucy’s multi-instrumental productions and recognizable sound have become a sought-after resource and the foundation of her career as an artist. Performing live and bringing people together are what it’s all about, and Lucy Morningstar Band features musicians who care deeply about the message in the music.",
+  "That feeling is what speaks through the instrumentation and vocals — making every concert a unique, memorable experience.",
+] as const;
 
 export default function MyStoryPage() {
   return (
     <>
-      <PageIntro
-        description="An East Coast songwriter, a van, and the long way to the Pacific."
-        eyebrow="My Story"
-        title="Coast to coast, one sunset at a time"
-      />
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-4xl bg-deep px-6 py-10 text-deep-foreground sm:px-10">
-            <div
-              aria-hidden="true"
-              className="tie-dye absolute -top-32 left-1/2 size-80 -translate-x-1/2 animate-tie-dye rounded-full opacity-20 blur-3xl"
-            />
-            <div className="relative grid items-center gap-5 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
-              <p className="font-display text-3xl">New York</p>
-              <ArrowRightIcon
-                aria-hidden="true"
-                className="mx-auto size-6 rotate-90 text-deep-accent sm:rotate-0"
-              />
-              <p className="font-display text-3xl">On the road</p>
-              <ArrowRightIcon
-                aria-hidden="true"
-                className="mx-auto size-6 rotate-90 text-deep-accent sm:rotate-0"
-              />
-              <p className="font-display text-3xl">California</p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      <section
-        aria-label="Lucy's journey"
-        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
-      >
-        <ol className="relative grid gap-10 lg:grid-cols-3 lg:gap-8">
-          {chapters.map((chapter, index) => (
-            <li key={chapter.title}>
-              <Reveal className="h-full" delay={index * 0.08}>
-                <article className="flex h-full flex-col gap-4 rounded-3xl bg-card p-6 ring-1 ring-border sm:p-8">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-brand">
-                    <chapter.icon aria-hidden="true" className="size-6" />
-                  </span>
-                  <p className="font-semibold text-brand text-sm uppercase tracking-[0.2em]">
-                    <span className="sr-only">Chapter {index + 1}: </span>
-                    {chapter.eyebrow}
-                  </p>
-                  <h2 className="font-display text-3xl leading-tight">
-                    {chapter.title}
-                  </h2>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    {chapter.body}
-                  </p>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
-        aria-labelledby="message-title"
-        className="bg-deep text-deep-foreground"
-      >
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
-          <Reveal>
-            <SectionHeader
-              eyebrow="The sound & the message"
-              id="message-title"
-              title="Music that lifts you up"
-              tone="deep"
-            />
-          </Reveal>
-          <Reveal
-            className="flex flex-col gap-5 text-deep-muted-foreground text-lg leading-relaxed"
-            delay={0.1}
+      {/* Road band — full-bleed wide, shorter vertically than a full hero */}
+      <section className="relative isolate flex aspect-[2.35/1] max-h-[22rem] min-h-[12rem] w-full items-end overflow-hidden bg-deep sm:max-h-[26rem] sm:min-h-[16rem]">
+        <CrossfadeBandVideo
+          clips={storyClips}
+          fadeMs={1400}
+          objectPosition="center 72%"
+        />
+        {/* Light bottom scrim only — keep the clip clean, text still readable. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2 bg-gradient-to-t from-scrim/55 to-transparent"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 sm:pb-7">
+          <p className="font-semibold text-deep-accent text-sm uppercase tracking-[0.2em]">
+            My Story
+          </p>
+          <h1
+            className="mt-1.5 max-w-3xl font-display text-balance text-deep-foreground text-[clamp(1.75rem,5vw,3.25rem)] leading-[0.95] [text-shadow:0_1px_12px_oklch(0.26_0.032_204.3/0.35)]"
+            translate="no"
           >
-            <p>
-              Lucy’s music carries a simple invitation: find the joy that is
-              still here, share it, and keep moving. Laid-back grooves meet
-              honest stories and choruses made for a room to sing together.
-            </p>
-            <p>
-              Whether the setting is a small room or an outdoor stage, the
-              message stays warm, free-spirited, and grounded in community.
-            </p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <Link
-                className={buttonVariants({ size: "xl" })}
-                href="/on-the-road"
-              >
-                See her live
-                <ArrowRightIcon aria-hidden="true" />
-              </Link>
-              <Link
-                className={buttonVariants({ size: "xl", variant: "onDeep" })}
-                href="/booking"
-              >
-                Book Lucy
-              </Link>
+            From the van to the shore
+          </h1>
+        </div>
+      </section>
+
+      <WaveDivider className="bg-deep text-sun" />
+
+      <section className="relative overflow-hidden bg-sun text-sun-foreground">
+        <SectionGlow tone="sun" />
+        <div className="relative mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+          <Reveal>
+            <div className="flex flex-col gap-7 text-pretty text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+              {story.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
             </div>
+          </Reveal>
+
+          <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row" delay={0.1}>
+            <Link className={buttonVariants({ size: "xl" })} href="/on-the-road">
+              See her live
+              <ArrowRightIcon aria-hidden="true" />
+            </Link>
+            <Link
+              className={cn(buttonVariants({ size: "xl", variant: "outline" }))}
+              href="/#listen"
+            >
+              Listen now
+            </Link>
           </Reveal>
         </div>
       </section>

@@ -26,7 +26,9 @@ export function YouTubeEmbed({ videoId, title, className }: YouTubeEmbedProps) {
   return (
     <div
       className={cn(
-        "relative aspect-video overflow-hidden rounded-2xl bg-deep-raised",
+        "relative overflow-hidden rounded-2xl bg-deep-raised",
+        // Default 16:9; callers can pass aspect-auto + fixed height to match Spotify.
+        !className?.includes("aspect-") && "aspect-video",
         className
       )}
     >
