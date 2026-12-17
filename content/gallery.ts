@@ -112,13 +112,13 @@ export const galleryPhotos: GalleryPhoto[] = [
     category: "Road & fans",
   },
   {
-    id: "fan-jay-michael-tee",
-    src: "/photos/gallery/fan-jay-michael-tee.jpg",
-    alt: "Radio host Jay Michael in a cowboy hat wearing a Lucy Morningstar Band T-shirt and holding an acoustic guitar",
-    width: 1268,
-    height: 1597,
+    id: "fan-jay-michael-post",
+    src: "/photos/gallery/fan-jay-michael-post.jpg",
+    alt: "Instagram post from radio host Jay Michael in Waco, Texas, wearing a Lucy Morningstar Band T-shirt with his guitar. He wrote: Hey @lucymorningstarofficial! Got the t-shirt! Absolutely love it! I'll wear it proudly! Happy to support you on your #guitar journey! Thank you for the sticker, it's going on my amp!",
+    width: 1284,
+    height: 2778,
     category: "Road & fans",
-    caption: "Jay Michael rocking the Lucy Morningstar Band tee",
+    caption: "Jay Michael got the tee — “I’ll wear it proudly!”",
   },
 ];
 
