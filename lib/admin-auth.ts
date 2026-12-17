@@ -81,10 +81,11 @@ export async function endSession() {
 }
 
 export async function isAdmin() {
+  // Read the cookie first so admin pages always render per request.
+  const value = (await cookies()).get(COOKIE)?.value;
   if (!adminConfigured()) {
     return false;
   }
-  const value = (await cookies()).get(COOKIE)?.value;
   const [expires, signature] = value?.split(".") ?? [];
   if (!(expires && signature) || Number(expires) < Date.now()) {
     return false;
