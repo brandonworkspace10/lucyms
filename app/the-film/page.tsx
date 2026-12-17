@@ -8,9 +8,9 @@ import { SectionHeader } from "@/components/section-header";
 import { film } from "@/content/film";
 
 export const metadata: Metadata = {
-  title: "Upcoming Films",
+  title: "Films",
   description:
-    "A Lucy Morningstar film is in the works. Confirmed release and screening news will appear here.",
+    "Films with Lucy Morningstar — upcoming projects and past work.",
   alternates: { canonical: "/the-film" },
 };
 
@@ -31,7 +31,7 @@ export default function TheFilmPage() {
             as="h1"
             className="mt-6"
             description="A new film project is taking shape around Lucy’s music and life on the road. Release details will be shared here as soon as they are confirmed."
-            eyebrow="Upcoming Films"
+            eyebrow="Films"
             id="film-hero-title"
             title="The story is still unfolding"
             tone="deep"
@@ -50,7 +50,7 @@ export default function TheFilmPage() {
           <SectionHeader
             as="h1"
             description={film.logline}
-            eyebrow="Upcoming Films"
+            eyebrow="Films"
             id="film-hero-title"
             title={film.title}
             tone="deep"

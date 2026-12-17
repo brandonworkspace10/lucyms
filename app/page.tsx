@@ -297,7 +297,7 @@ export default async function HomePage() {
                   ? film.logline
                   : "A new film project is taking shape around Lucy’s music and life on the road. Confirmed details will be shared when they are ready."
               }
-              eyebrow="Upcoming Films"
+              eyebrow="Films"
               id="film-title"
               title={
                 film.published ? film.title : "The story is still unfolding"

@@ -17,7 +17,7 @@ export const navItems = [
   { href: "/on-the-road", label: "Calendar" },
   { href: "/gallery", label: "Gallery" },
   { href: "/interviews", label: "Interviews" },
-  { href: "/the-film", label: "Upcoming Films" },
+  { href: "/the-film", label: "Films" },
   { href: "/booking", label: "Get in touch" },
 ] as const;
 
