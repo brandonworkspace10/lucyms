@@ -8,12 +8,14 @@
     "start": "next start",
     "lint": "eslint",
     "check": "npx ultracite check",
-    "fix": "npx ultracite fix"
+    "fix": "npx ultracite fix",
+    "admin:password": "node scripts/set-admin-password.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.0.0",
     "@hookform/resolvers": "^5.2.2",
     "@paper-design/shaders-react": "^0.0.84",
+    "@vercel/blob": "^2.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

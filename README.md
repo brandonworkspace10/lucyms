@@ -23,7 +23,17 @@ Add these in Vercel → Project → Settings → Environment Variables, or in a 
 | `RESEND_AUDIENCE_ID` | Resend audience for the road-crew newsletter |
 | `RESEND_FILM_AUDIENCE_ID` | Separate Resend audience for film notifications |
 | `BOOKING_INBOX` | Where booking/contact form messages are sent |
+| `BLOB_READ_WRITE_TOKEN` | Private Vercel Blob store (`lucyms-calendar`) that holds the show calendar. Added automatically when the store is connected. |
+| `ADMIN_PASSWORD_HASH` | Scrambled admin password for `/admin`. Set it with `npm run admin:password` (never paste the password itself anywhere). |
 | `EMAIL_FROM` | Sender for booking notifications, e.g. `Website <hello@lucymorningstar.com>` (the domain must be verified in Resend) |
+
+## Admin (show calendar)
+
+Lucy manages tour dates at **/admin** with a single password (no email or account).
+
+- **Set or change the password:** run `npm run admin:password` in a Terminal window from this folder. It asks for the password twice with hidden typing, saves only a scrambled hash to Vercel as `ADMIN_PASSWORD_HASH`, and redeploys the live site. Changing it signs everyone out.
+- **Sessions** last 30 days in an HTTP-only signed cookie.
+- **Storage:** shows live in one private JSON file (`calendar/shows.json`) in the `lucyms-calendar` Blob store. Locally without a Blob token they're saved to `.data/shows.json`.
 
 ## Editing content
 
@@ -32,11 +42,11 @@ Content lives in `content/`. You shouldn't need to touch components to make upda
 | What | File |
 | --- | --- |
 | Tagline, booking email, social links, Spotify/YouTube IDs | `content/site.ts` |
-| Tour dates | `content/shows.json`: add the date, IANA `timeZone`, venue, city, and ticket or RSVP URL; set `published` to `true`. Past dates move to the archive automatically. |
+| Tour dates | Sign in at `/admin` and add, edit or delete shows. They're saved to Vercel Blob and appear on the site immediately. Past dates move to the archive automatically. |
 | Merch | Create and publish a Printify Pop-Up Store, complete Printify’s Stripe verification, then set `NEXT_PUBLIC_PRINTIFY_STORE_URL`. |
 | Gallery photos, band photo | `content/gallery.ts` (put images in `public/photos/`) |
 | Hero background video | `heroMedia` in `content/gallery.ts` (files in `public/videos/`) |
-| Film details, trailer, screenings | `content/film.ts` |
+| Films | `content/films.ts` |
 | Logo | `public/brand/lm-logo-dark.png` (header) and `public/brand/lm-logo.png` (footer), plus `app/icon.png` |
 
 The homepage shows the newest upload from the YouTube channel automatically. To feature a specific video instead, set `youtube.pinnedVideoId` in `content/site.ts`.

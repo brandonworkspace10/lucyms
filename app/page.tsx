@@ -23,6 +23,7 @@ import { featuredReel } from "@/content/films";
 import { heroMedia } from "@/content/gallery";
 import { getNextShow } from "@/content/shows";
 import { site, socials, youtube } from "@/content/site";
+import { loadShows } from "@/lib/shows-store";
 import { cn } from "@/lib/utils";
 import { getLatestVideo } from "@/lib/youtube";
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const video = await getLatestVideo();
-  const nextShow = getNextShow();
+  const nextShow = getNextShow(await loadShows());
 
   const jsonLd = {
     "@context": "https://schema.org",

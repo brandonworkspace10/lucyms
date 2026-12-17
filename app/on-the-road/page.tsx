@@ -9,6 +9,7 @@ import { TourCalendar } from "@/components/tour-calendar";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getPastShows, getUpcomingShows, todayKey } from "@/content/shows";
 import { site } from "@/content/site";
+import { loadShows } from "@/lib/shows-store";
 
 // Re-split upcoming vs. past shows hourly so dates roll into the archive on their own.
 export const revalidate = 3600;
@@ -20,10 +21,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/on-the-road" },
 };
 
-export default function OnTheRoadPage() {
+export default async function OnTheRoadPage() {
   const now = new Date();
-  const upcoming = getUpcomingShows(now);
-  const past = getPastShows(now);
+  const shows = await loadShows();
+  const upcoming = getUpcomingShows(shows, now);
+  const past = getPastShows(shows, now);
 
   const jsonLd = upcoming.map((show) => ({
     "@context": "https://schema.org",
