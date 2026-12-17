@@ -12,7 +12,7 @@ export const site = {
 } as const;
 
 export const navItems = [
-  { href: "/my-story", label: "My Story" },
+  { href: "/about-me", label: "About Me" },
   { href: "/wear-the-vibe", label: "Merch" },
   { href: "/on-the-road", label: "Calendar" },
   { href: "/gallery", label: "Gallery" },

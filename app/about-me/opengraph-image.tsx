@@ -1,12 +1,12 @@
 import { renderOgImage } from "@/lib/og";
 
-export const alt = "My Story — Coast to coast, one sunset at a time";
+export const alt = "About Me — Music, entertainment, film and adventure";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
   return renderOgImage({
-    eyebrow: "My Story",
-    title: "Coast to coast, one sunset at a time",
+    eyebrow: "About Me",
+    title: "Following the music, chasing the sunshine",
   });
 }

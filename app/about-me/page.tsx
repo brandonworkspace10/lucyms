@@ -10,10 +10,10 @@ import { storyClips } from "@/content/gallery";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "My Story",
+  title: "About Me",
   description:
     "Musician, singer-songwriter, entertainer and actress — Lucy Morningstar’s journey from the East Coast to Maui and around the world.",
-  alternates: { canonical: "/my-story" },
+  alternates: { canonical: "/about-me" },
 };
 
 const intro = [
@@ -33,7 +33,7 @@ const beyond = [
   "The music is playing. The next adventure is waiting. And there’s always something new around the corner.",
 ] as const;
 
-export default function MyStoryPage() {
+export default function AboutMePage() {
   return (
     <>
       {/* Road band — full-bleed wide, shorter vertically than a full hero */}
@@ -50,7 +50,7 @@ export default function MyStoryPage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 sm:pb-7">
           <p className="font-semibold text-deep-accent text-sm uppercase tracking-[0.2em]">
-            My Story
+            About Me
           </p>
           <h1
             className="mt-1.5 max-w-3xl text-balance font-display text-[clamp(1.75rem,5vw,3.25rem)] text-deep-foreground leading-[0.95] [text-shadow:0_1px_12px_oklch(0.26_0.032_204.3/0.35)]"

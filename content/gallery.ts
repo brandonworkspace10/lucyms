@@ -122,7 +122,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
 ];
 
-// TODO: Replace with a real band photo for the My Story page.
+// TODO: Replace with a real band photo for the About Me page.
 export const bandPhoto = {
   published: false,
   src: "/placeholders/band-photo.svg",
