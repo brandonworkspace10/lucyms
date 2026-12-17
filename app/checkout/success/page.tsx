@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { site } from "@/content/site";
 import { getStripe } from "@/lib/stripe";
 
 export const metadata: Metadata = {
@@ -67,9 +68,9 @@ export default async function CheckoutSuccessPage({
               charged, check your email for a Stripe receipt or contact{" "}
               <a
                 className="font-semibold text-link underline underline-offset-4"
-                href="mailto:booking@lucymorningstar.com"
+                href={`mailto:${site.bookingEmail}`}
               >
-                booking@lucymorningstar.com
+                {site.bookingEmail}
               </a>
               .
             </p>

@@ -1,12 +1,10 @@
 import {
   ArrowRightIcon,
   CalendarDaysIcon,
-  ClapperboardIcon,
   HeadphonesIcon,
   PlayIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SpotifyEmbed } from "@/components/embeds/spotify-embed";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
@@ -18,10 +16,10 @@ import { SectionGlow } from "@/components/section-glow";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWaveGlow } from "@/components/section-wave-glow";
 import { SocialLinks } from "@/components/social-links";
-import { VolumeFillTitle } from "@/components/volume-fill-title";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { VolumeFillTitle } from "@/components/volume-fill-title";
 import { WaveDivider } from "@/components/wave-divider";
-import { film } from "@/content/film";
+import { featuredReel } from "@/content/films";
 import { heroMedia } from "@/content/gallery";
 import { getNextShow } from "@/content/shows";
 import { site, socials, youtube } from "@/content/site";
@@ -75,7 +73,7 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pb-20 lg:max-w-none lg:px-10 lg:pb-24 xl:px-16">
           <div className="max-w-3xl lg:max-w-4xl">
             <h1
-              className="font-display text-[clamp(2.75rem,11vw,7rem)] text-balance text-deep-foreground leading-[0.92] tracking-tight [text-shadow:0_2px_24px_oklch(0.26_0.04_208/0.45)]"
+              className="text-balance font-display text-[clamp(2.75rem,11vw,7rem)] text-deep-foreground leading-[0.92] tracking-tight [text-shadow:0_2px_24px_oklch(0.26_0.04_208/0.45)]"
               translate="no"
             >
               Lucy&nbsp;Morningstar
@@ -292,45 +290,26 @@ export default async function HomePage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
           <Reveal className="order-2 lg:order-1">
             <SectionHeader
-              description={
-                film.published
-                  ? film.logline
-                  : "A new film project is taking shape around Lucy’s music and life on the road. Confirmed details will be shared when they are ready."
-              }
+              description="Short films, music videos and an acting reel, with a brand-new film project on the way. Details coming soon."
               eyebrow="Films"
               id="film-title"
-              title={
-                film.published ? film.title : "The story is still unfolding"
-              }
+              title="Lucy on screen"
               tone="deep"
             />
             <Link
               className={cn(buttonVariants({ size: "xl" }), "mt-8")}
               href="/the-film"
             >
-              {film.published ? "Watch the trailer" : "Get film updates"}
+              Watch her films
               <ArrowRightIcon aria-hidden="true" />
             </Link>
           </Reveal>
           <Reveal className="order-1 lg:order-2" delay={0.1}>
-            {film.published ? (
-              <div className="relative aspect-video overflow-hidden rounded-3xl ring-1 ring-deep-border">
-                <Image
-                  alt={film.poster.alt}
-                  className="object-cover"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  src={film.poster.src}
-                />
-              </div>
-            ) : (
-              <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-3xl bg-deep-raised ring-1 ring-deep-border">
-                <SectionGlow tone="deep" />
-                <span className="relative flex size-20 items-center justify-center rounded-full bg-deep text-deep-accent ring-1 ring-deep-border">
-                  <ClapperboardIcon aria-hidden="true" className="size-10" />
-                </span>
-              </div>
-            )}
+            <YouTubeEmbed
+              className="rounded-3xl ring-1 ring-deep-border"
+              title={featuredReel.title}
+              videoId={featuredReel.videoId}
+            />
           </Reveal>
         </div>
       </section>

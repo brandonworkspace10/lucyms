@@ -1,4 +1,10 @@
-export type GalleryCategory = "Live" | "Tour" | "Band";
+export const galleryCategories = [
+  "Live",
+  "Studio",
+  "Portraits",
+  "Road & fans",
+] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
 
 export interface GalleryPhoto {
   id: string;
@@ -10,85 +16,109 @@ export interface GalleryPhoto {
   caption?: string;
 }
 
-export const galleryPublished = false;
+export const galleryPublished = true;
 
-// TODO: Replace placeholder SVGs with real photos (put them in /public/photos).
-// Keep width/height matching the real image so the masonry grid doesn't shift while loading,
-// and write alt text that describes what's actually in each photo.
+// Photos live in /public/photos/gallery. Keep width/height matching the file so the
+// masonry grid doesn't shift while loading.
 export const galleryPhotos: GalleryPhoto[] = [
   {
-    id: "live-01",
-    src: "/placeholders/gallery-live-01.svg",
-    alt: "Lucy singing at the mic under warm stage lights (placeholder image)",
-    width: 1200,
-    height: 1500,
+    id: "full-band-live",
+    src: "/photos/gallery/full-band-live.jpg",
+    alt: "Lucy singing and playing guitar on a lit-up stage with the full Lucy Morningstar Band, including saxophone, guitars and drums",
+    width: 1202,
+    height: 800,
     category: "Live",
-    caption: "TODO: caption — venue, city",
+    caption: "Lucy Morningstar Band, live",
   },
   {
-    id: "tour-01",
-    src: "/placeholders/gallery-tour-01.svg",
-    alt: "The tour van parked on a coastal highway at sunset (placeholder image)",
-    width: 1600,
-    height: 1067,
-    category: "Tour",
-    caption: "TODO: caption — somewhere on Highway 1",
-  },
-  {
-    id: "band-01",
-    src: "/placeholders/gallery-band-01.svg",
-    alt: "The full band laughing together backstage (placeholder image)",
-    width: 1200,
-    height: 1200,
-    category: "Band",
-  },
-  {
-    id: "live-02",
-    src: "/placeholders/gallery-live-02.svg",
-    alt: "Crowd dancing in front of an outdoor beach stage (placeholder image)",
-    width: 1600,
-    height: 1067,
+    id: "bar-set-white-strat",
+    src: "/photos/gallery/bar-set-white-strat.jpg",
+    alt: "Lucy in a wide-brimmed hat smiling at the mic while playing a white electric guitar at an indoor gig",
+    width: 1500,
+    height: 2000,
     category: "Live",
   },
   {
-    id: "tour-02",
-    src: "/placeholders/gallery-tour-02.svg",
-    alt: "Guitar case and setlists on the van dashboard (placeholder image)",
-    width: 1200,
-    height: 1600,
-    category: "Tour",
-  },
-  {
-    id: "live-03",
-    src: "/placeholders/gallery-live-03.svg",
-    alt: "Lucy mid-strum with her acoustic guitar (placeholder image)",
-    width: 1200,
+    id: "family-show-selfie",
+    src: "/photos/gallery/family-show-selfie.jpg",
+    alt: "Lucy in a black hat taking a selfie in front of a big outdoor crowd of families sitting on the lawn before her show",
+    width: 2000,
     height: 1500,
     category: "Live",
   },
   {
-    id: "band-02",
-    src: "/placeholders/gallery-band-02.svg",
-    alt: "Horn section playing a ska break (placeholder image)",
-    width: 1600,
-    height: 1067,
-    category: "Band",
-  },
-  {
-    id: "tour-03",
-    src: "/placeholders/gallery-tour-03.svg",
-    alt: "Campfire after a show with the van in the background (placeholder image)",
-    width: 1200,
-    height: 1200,
-    category: "Tour",
-  },
-  {
-    id: "live-04",
-    src: "/placeholders/gallery-live-04.svg",
-    alt: "Lucy waving to the crowd at the end of a set (placeholder image)",
-    width: 1200,
-    height: 1600,
+    id: "club-stage-green-lights",
+    src: "/photos/gallery/club-stage-green-lights.jpg",
+    alt: "Lucy playing electric guitar alone on a club stage under green and pink lights",
+    width: 1024,
+    height: 768,
     category: "Live",
+  },
+  {
+    id: "studio-vocal-take",
+    src: "/photos/gallery/studio-vocal-take.jpg",
+    alt: "Lucy in headphones and a backwards cap singing into a studio microphone in front of guitar amps",
+    width: 2000,
+    height: 1500,
+    category: "Studio",
+  },
+  {
+    id: "studio-telecaster-bw",
+    src: "/photos/gallery/studio-telecaster-bw.jpg",
+    alt: "Black-and-white photo of Lucy laughing in headphones while playing a Telecaster in the studio",
+    width: 1284,
+    height: 1341,
+    category: "Studio",
+  },
+  {
+    id: "portrait-black-hat",
+    src: "/photos/gallery/portrait-black-hat.jpg",
+    alt: "Portrait of Lucy smiling in a black hat and black dress, holding an acoustic guitar",
+    width: 1084,
+    height: 1370,
+    category: "Portraits",
+  },
+  {
+    id: "portrait-in-the-grass",
+    src: "/photos/gallery/portrait-in-the-grass.jpg",
+    alt: "Black-and-white photo of Lucy laughing while lying in the grass in a sun hat and embroidered top",
+    width: 1920,
+    height: 1279,
+    category: "Portraits",
+    caption: "Photo: @entertainmentphotographyplus",
+  },
+  {
+    id: "portrait-nylon-guitar",
+    src: "/photos/gallery/portrait-nylon-guitar.jpg",
+    alt: "Lucy smiling and hugging a nylon-string guitar by a sunny window",
+    width: 720,
+    height: 964,
+    category: "Portraits",
+  },
+  {
+    id: "street-yellow-telecaster",
+    src: "/photos/gallery/street-yellow-telecaster.jpg",
+    alt: "Lucy in a headscarf and blue dress playing a yellow Telecaster in the street beside a painted van",
+    width: 466,
+    height: 700,
+    category: "Road & fans",
+  },
+  {
+    id: "motorcycle-warehouse",
+    src: "/photos/gallery/motorcycle-warehouse.jpg",
+    alt: "Lucy in a green dress with her arms spread wide in a warehouse full of motorcycles",
+    width: 2000,
+    height: 1500,
+    category: "Road & fans",
+  },
+  {
+    id: "fan-jay-michael-tee",
+    src: "/photos/gallery/fan-jay-michael-tee.jpg",
+    alt: "Radio host Jay Michael in a cowboy hat wearing a Lucy Morningstar Band T-shirt and holding an acoustic guitar",
+    width: 1268,
+    height: 1597,
+    category: "Road & fans",
+    caption: "Jay Michael rocking the Lucy Morningstar Band tee",
   },
 ];
 

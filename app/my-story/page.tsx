@@ -4,24 +4,33 @@ import Link from "next/link";
 import { CrossfadeBandVideo } from "@/components/crossfade-band-video";
 import { Reveal } from "@/components/reveal";
 import { SectionGlow } from "@/components/section-glow";
-import { WaveDivider } from "@/components/wave-divider";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { WaveDivider } from "@/components/wave-divider";
 import { storyClips } from "@/content/gallery";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "My Story",
   description:
-    "Island reggae, folk and ska from the van — Lucy Morningstar’s road from New York to California.",
+    "Musician, singer-songwriter, entertainer and actress — Lucy Morningstar’s journey from the East Coast to Maui and around the world.",
   alternates: { canonical: "/my-story" },
 };
 
-const story = [
-  "Island Reggae meets Folk & Ska in the passionate music of Lucy Morningstar. Her energy and spirit have connected her with musicians and fans alike who cherish her non-conformity and authentic sound.",
-  "Getting out of New York and seeing what California life was all about inspired this East Coast native to travel the country over a decade ago — performing regularly while living out of a van.",
-  "Soothing and awakening all at once, people describe Lucy Morningstar and her soulful reggae music as fun, catchy, and bound to spark joy in your heart — making you wanna dance. Melodic, improvisational and uplifting, the songs tell stories about the trials and tribulations we encounter on our way.",
-  "Lucy’s multi-instrumental productions and recognizable sound have become a sought-after resource and the foundation of her career as an artist. Performing live and bringing people together are what it’s all about, and Lucy Morningstar Band features musicians who care deeply about the message in the music.",
-  "That feeling is what speaks through the instrumentation and vocals — making every concert a unique, memorable experience.",
+const intro = [
+  "Some people find their rhythm in one place. Lucy Morningstar has found hers all over the world.",
+  "A musician, singer-songwriter, entertainer, actress, and creative soul, Lucy has built her journey around a love of music, adventure, and the excitement of never quite knowing what comes next.",
+  "Her story has taken her from the East Coast to the Hawaiian Islands, where she founded Lucy Morningstar Band and performed throughout Maui and Oahu. Inspired by island life, reggae rhythms, tropical folk, ska, rock, and world music, she developed a sound that brings together a little sunshine, a little soul, and a lot of personality. Three of the original musicians who started the band with her still call Maui home, keeping those island roots close no matter where the road leads.",
+  "Since then, the music has carried her much farther. From the beaches of Hawaii to performances in Brazil, Jamaica, and Europe, and across the United States, Lucy has embraced the adventure of sharing her music with different audiences and cultures.",
+  "These days, she’s back on the road, performing Coast to Coast, introducing new audiences to her music, and setting her sights on bigger tours and new destinations. It’s all about the connections, the experiences, and growing a following that genuinely loves what she creates.",
+] as const;
+
+const beyond = [
+  "Lucy has a natural love for entertaining and bringing people together. Whether it’s a lively private party, a wedding, a corporate event, a festival, or a special celebration, she brings music, energy, and personality to the occasion. From intimate acoustic performances to full-band entertainment and customized event experiences, she loves creating those moments people talk about long after the party is over.",
+  "And because sitting still has never really been her thing, there’s also a world of film and production in the mix.",
+  "Lucy has expanded into acting and creative production, exploring storytelling both in front of and behind the camera. She’s currently working on a new film project, adding another exciting dimension to her creative life. Details coming soon… stay tuned!",
+  "Whether she’s picking up an instrument, stepping onto a stage, traveling to her next destination, entertaining a crowd, or bringing a new creative idea to life, Lucy is always discovering another way to express herself.",
+  "From island beginnings to international adventures, from live music to the world of film, she’s creating a journey that’s entirely her own.",
+  "The music is playing. The next adventure is waiting. And there’s always something new around the corner.",
 ] as const;
 
 export default function MyStoryPage() {
@@ -44,11 +53,14 @@ export default function MyStoryPage() {
             My Story
           </p>
           <h1
-            className="mt-1.5 max-w-3xl font-display text-balance text-deep-foreground text-[clamp(1.75rem,5vw,3.25rem)] leading-[0.95] [text-shadow:0_1px_12px_oklch(0.26_0.032_204.3/0.35)]"
+            className="mt-1.5 max-w-3xl text-balance font-display text-[clamp(1.75rem,5vw,3.25rem)] text-deep-foreground leading-[0.95] [text-shadow:0_1px_12px_oklch(0.26_0.032_204.3/0.35)]"
             translate="no"
           >
-            From the van to the shore
+            Lucy Morningstar
           </h1>
+          <p className="mt-2 font-semibold text-deep-foreground text-sm uppercase tracking-[0.2em] [text-shadow:0_1px_12px_oklch(0.26_0.032_204.3/0.35)] sm:text-base">
+            Music • Entertainment • Film • Adventure
+          </p>
         </div>
       </section>
 
@@ -58,15 +70,39 @@ export default function MyStoryPage() {
         <SectionGlow tone="sun" />
         <div className="relative mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
           <Reveal>
-            <div className="flex flex-col gap-7 text-pretty text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-              {story.map((paragraph) => (
+            <p className="text-balance font-display text-3xl leading-tight sm:text-4xl">
+              Following the music, chasing the sunshine, and making life a
+              little more interesting along the way.
+            </p>
+            <div className="mt-10 flex flex-col gap-7 text-pretty text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+              {intro.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
             </div>
           </Reveal>
 
+          <Reveal className="mt-16">
+            <h2 className="font-display text-3xl uppercase tracking-wide sm:text-4xl">
+              The music is only the beginning.
+            </h2>
+            <div className="mt-8 flex flex-col gap-7 text-pretty text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+              {beyond.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="mt-12 font-display text-3xl sm:text-4xl">
+              Welcome to the world of Lucy Morningstar.
+            </p>
+            <p className="mt-3 font-semibold text-lg sm:text-xl">
+              Stay curious. Stay tuned. Enjoy the ride.
+            </p>
+          </Reveal>
+
           <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row" delay={0.1}>
-            <Link className={buttonVariants({ size: "xl" })} href="/on-the-road">
+            <Link
+              className={buttonVariants({ size: "xl" })}
+              href="/on-the-road"
+            >
               See her live
               <ArrowRightIcon aria-hidden="true" />
             </Link>

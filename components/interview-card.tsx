@@ -1,11 +1,19 @@
 "use client";
 
+import { ClapperboardIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { YouTubeEmbed } from "@/components/embeds/youtube-embed";
-import type { Interview } from "@/content/interviews";
 import { cn } from "@/lib/utils";
 
-type Motif = "sun" | "waves" | "vinyl" | "mic" | "star" | "signal" | "leaf" | "ring";
+type Motif =
+  | "sun"
+  | "waves"
+  | "vinyl"
+  | "mic"
+  | "star"
+  | "signal"
+  | "leaf"
+  | "ring";
 
 const MOTIFS: Motif[] = [
   "sun",
@@ -29,13 +37,7 @@ const ACCENTS = [
   { ink: "#4f888e", wash: "rgba(184, 224, 200, 0.35)" },
 ] as const;
 
-function MotifMark({
-  motif,
-  color,
-}: {
-  motif: Motif;
-  color: string;
-}) {
+function MotifMark({ motif, color }: { motif: Motif; color: string }) {
   const common = {
     fill: "none",
     stroke: color,
@@ -48,7 +50,7 @@ function MotifMark({
     case "sun":
       return (
         <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3.2" fill={color} stroke="none" />
+          <circle cx="12" cy="12" fill={color} r="3.2" stroke="none" />
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
             <line
               key={deg}
@@ -75,7 +77,7 @@ function MotifMark({
         <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24">
           <circle {...common} cx="12" cy="12" r="8.5" />
           <circle {...common} cx="12" cy="12" r="5" />
-          <circle cx="12" cy="12" r="1.4" fill={color} stroke="none" />
+          <circle cx="12" cy="12" fill={color} r="1.4" stroke="none" />
         </svg>
       );
     case "mic":
@@ -126,11 +128,47 @@ function MotifMark({
   }
 }
 
+function NoVideoPanel({ title, color }: { title: string; color: string }) {
+  return (
+    <div className="relative flex aspect-video flex-col items-center justify-center gap-3 rounded-3xl bg-deep px-6 text-center text-deep-foreground">
+      <ClapperboardIcon
+        aria-hidden="true"
+        className="size-10"
+        style={{ color }}
+      />
+      <p className="font-display text-2xl">{title}</p>
+      <p className="text-deep-muted-foreground text-sm uppercase tracking-wider">
+        Video not available online
+      </p>
+    </div>
+  );
+}
+
+function CardMedia({ item, color }: { item: VideoCardItem; color: string }) {
+  if (!item.videoId) {
+    return <NoVideoPanel color={color} title={item.title} />;
+  }
+  return (
+    <YouTubeEmbed
+      className="rounded-3xl"
+      title={`${item.title} — ${item.outlet}`}
+      videoId={item.videoId}
+    />
+  );
+}
+
+/** Anything with a title, a subtitle line and an optional YouTube video. */
+export interface VideoCardItem {
+  title: string;
+  outlet: string;
+  videoId: string | null;
+}
+
 export function InterviewCard({
   interview,
   index,
 }: {
-  interview: Interview;
+  interview: VideoCardItem;
   index: number;
 }) {
   const reduceMotion = useReducedMotion();
@@ -155,11 +193,7 @@ export function InterviewCard({
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         whileHover={reduceMotion ? undefined : { y: -4 }}
       >
-        <YouTubeEmbed
-          className="rounded-3xl"
-          title={`${interview.title} — ${interview.outlet}`}
-          videoId={interview.videoId}
-        />
+        <CardMedia color={accent.ink} item={interview} />
       </motion.div>
 
       <div className="flex items-start gap-3 px-1">
@@ -173,7 +207,10 @@ export function InterviewCard({
           whileHover={
             reduceMotion
               ? undefined
-              : { rotate: motif === "vinyl" || motif === "ring" ? 180 : 12, scale: 1.08 }
+              : {
+                  rotate: motif === "vinyl" || motif === "ring" ? 180 : 12,
+                  scale: 1.08,
+                }
           }
         >
           <motion.span
@@ -190,10 +227,14 @@ export function InterviewCard({
               reduceMotion
                 ? undefined
                 : motif === "vinyl" || motif === "ring"
-                  ? { duration: 14, repeat: Infinity, ease: "linear" }
+                  ? {
+                      duration: 14,
+                      repeat: Number.POSITIVE_INFINITY,
+                      ease: "linear",
+                    }
                   : {
                       duration: 3.2,
-                      repeat: Infinity,
+                      repeat: Number.POSITIVE_INFINITY,
                       ease: "easeInOut",
                     }
             }
@@ -211,7 +252,11 @@ export function InterviewCard({
                 className="absolute inset-x-0 -bottom-1 h-[2px] origin-left rounded-full"
                 initial={reduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
                 style={{ backgroundColor: accent.ink, opacity: 0.55 }}
-                transition={{ duration: 0.7, delay: delay + 0.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.7,
+                  delay: delay + 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 viewport={{ once: true }}
                 whileInView={{ scaleX: 1 }}
               />

@@ -6,7 +6,7 @@ export const site = {
   tagline: "Uplifting island reggae for the long road home.",
   description:
     "Lucy Morningstar is an independent artist blending island reggae, folk and ska — songs written on the road from New York to California, out of a van, under a lot of sunsets.",
-  bookingEmail: "booking@lucymorningstar.com",
+  bookingEmail: "lucymorningstarmusic@gmail.com",
   locale: "en_US",
   printifyStoreUrl: process.env.NEXT_PUBLIC_PRINTIFY_STORE_URL || null,
 } as const;

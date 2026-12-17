@@ -13,11 +13,15 @@ import {
   DialogPortal,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { GalleryCategory, GalleryPhoto } from "@/content/gallery";
+import {
+  type GalleryCategory,
+  type GalleryPhoto,
+  galleryCategories,
+} from "@/content/gallery";
 import { cn } from "@/lib/utils";
 
 type Filter = "All" | GalleryCategory;
-const filters: Filter[] = ["All", "Live", "Tour", "Band"];
+const filters: Filter[] = ["All", ...galleryCategories];
 
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   const [filter, setFilter] = useState<Filter>("All");
