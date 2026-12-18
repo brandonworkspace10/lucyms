@@ -28,12 +28,12 @@ const perks = [
   },
   {
     icon: ShieldCheckIcon,
-    text: "Secure checkout through this site",
+    text: "Online checkout coming soon",
   },
 ];
 
-// Re-pull products from Printful every 10 minutes.
-export const revalidate = 600;
+// Re-pull products from Printful at most once an hour.
+export const revalidate = 3600;
 
 export default async function WearTheVibePage() {
   const storeUrl = site.printifyStoreUrl;

@@ -1,10 +1,8 @@
 "use client";
 
-import { ShoppingBagIcon } from "lucide-react";
+import { ClockIcon, ShoppingBagIcon } from "lucide-react";
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
-import { toast } from "sonner";
-import { useCart } from "@/components/cart/cart-provider";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   formatPrice,
@@ -33,13 +31,9 @@ function priceLabel(min: number, max: number, currency: string) {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
-  const { addItem } = useCart();
   const [colorIndex, setColorIndex] = useState(0);
   const [size, setSize] = useState<string | null>(null);
-  const [showSizeError, setShowSizeError] = useState(false);
   const id = useId();
-  const firstSizeRef = useRef<HTMLInputElement>(null);
-  const errorId = `${id}-size-error`;
 
   const color = product.colors[colorIndex] ?? product.colors[0];
   const variant = color.variants.find((v) => v.size === size && v.available);
@@ -62,30 +56,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     }
   };
 
-  const handleAdd = () => {
-    const chosen =
-      variant ??
-      (singleSize && color.variants[0].available ? color.variants[0] : null);
-    if (!chosen) {
-      setShowSizeError(true);
-      firstSizeRef.current?.focus();
-      return;
-    }
-    const label = `${product.name} (${color.name}${singleSize ? "" : `, ${chosen.size}`})`;
-    const result = addItem({
-      variantId: chosen.id,
-      name: product.name,
-      color: color.name,
-      size: chosen.size,
-      price: chosen.price,
-    });
-    if (result === "max") {
-      toast.info(`Maximum quantity reached for ${label}.`);
-      return;
-    }
-    toast.success(`${label} added to your bag`);
-  };
-
   return (
     <article
       aria-labelledby={`${id}-name`}
@@ -94,7 +64,11 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       <div className="relative aspect-[8/9] overflow-hidden bg-white">
         {color.image ? (
           <Image
-            alt={`${product.name} in ${color.name}`}
+            alt={
+              color.name === "Default"
+                ? product.name
+                : `${product.name} in ${color.name}`
+            }
             className="object-contain p-3 transition-opacity duration-300"
             fill
             key={color.image}
@@ -166,30 +140,27 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                 ))}
               </div>
             </fieldset>
-          ) : (
+          ) : null}
+          {product.colors.length === 1 && color.name !== "Default" ? (
             <p className="font-medium text-sm">
               Color: <span className="font-normal">{color.name}</span>
             </p>
-          )}
+          ) : null}
 
           {singleSize ? null : (
-            <fieldset aria-describedby={showSizeError ? errorId : undefined}>
+            <fieldset>
               <legend className="mb-2 font-medium text-sm">
                 Size{size ? `: ${size}` : ""}
               </legend>
               <div className="flex flex-wrap gap-2">
-                {color.variants.map((option, index) => (
+                {color.variants.map((option) => (
                   <label className="relative" key={option.id}>
                     <input
                       checked={size === option.size}
                       className="peer sr-only"
                       disabled={!option.available}
                       name={`${id}-size`}
-                      onChange={() => {
-                        setSize(option.size);
-                        setShowSizeError(false);
-                      }}
-                      ref={index === 0 ? firstSizeRef : undefined}
+                      onChange={() => setSize(option.size)}
                       type="radio"
                       value={option.size}
                     />
@@ -202,21 +173,13 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                   </label>
                 ))}
               </div>
-              {showSizeError ? (
-                <p
-                  className="mt-2 font-medium text-destructive text-sm"
-                  id={errorId}
-                  role="alert"
-                >
-                  Pick a size first.
-                </p>
-              ) : null}
             </fieldset>
           )}
 
-          <Button className="w-full" onClick={handleAdd} size="lg">
-            <ShoppingBagIcon aria-hidden="true" data-icon="inline-start" />
-            Add to bag
+          {/* Checkout isn't built yet (Stripe comes later). */}
+          <Button className="w-full" disabled size="lg">
+            <ClockIcon aria-hidden="true" data-icon="inline-start" />
+            Coming soon
           </Button>
         </div>
       </div>

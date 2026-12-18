@@ -12,8 +12,9 @@ import type { MerchColor, MerchProduct, MerchVariant } from "@/lib/merch";
  * and with account-level tokens (several stores, X-PF-Store-Id) as well as
  * store-level tokens.
  */
-const API = "https://api.printful.com";
-const REVALIDATE_SECONDS = 600;
+// PRINTFUL_API_BASE is only for local testing against a mock server.
+const API = process.env.PRINTFUL_API_BASE ?? "https://api.printful.com";
+const REVALIDATE_SECONDS = 3600;
 const SIZE_ORDER = [
   "XXS",
   "XS",
@@ -186,6 +187,8 @@ function catalogVariants(productId: number) {
   return cached;
 }
 
+const NO_COLOR = "Default";
+const ONE_SIZE = "One size";
 const LEADING_SEPARATOR = /^\s*[-/]\s*/;
 
 /** Fallback when catalog data is missing: "Hoodie - Black / M" → Black, M. */
@@ -201,7 +204,8 @@ function parseVariantName(productName: string, variantName: string) {
   if (parts.length >= 2) {
     return { color: parts[0], size: parts.at(-1) ?? "" };
   }
-  return { color: parts[0] ?? "", size: "" };
+  // A single option is far more often a size ("11 oz", "8×10") than a colour.
+  return { color: "", size: parts[0] ?? "" };
 }
 
 const toCents = (price: string | null) =>
@@ -299,11 +303,19 @@ async function describeVariant(productName: string, variant: SyncVariant) {
         variant.product.variant_id
       )
     : undefined;
+  if (catalog) {
+    // Trust the catalog, even when it says the product has no colour.
+    return {
+      color: catalog.color || variant.color || NO_COLOR,
+      size: catalog.size || variant.size || ONE_SIZE,
+      hex: catalog.color_code,
+    };
+  }
   const parsed = parseVariantName(productName, variant.name);
   return {
-    color: catalog?.color || variant.color || parsed.color || "Default",
-    size: catalog?.size || variant.size || parsed.size || "One size",
-    hex: catalog?.color_code ?? null,
+    color: variant.color || parsed.color || NO_COLOR,
+    size: variant.size || parsed.size || ONE_SIZE,
+    hex: null,
   };
 }
 

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
-import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -62,14 +61,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <CartProvider>
-          <SiteHeader />
-          <main className="flex-1" id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <SiteFooter />
-          <Toaster position="bottom-center" theme="light" />
-        </CartProvider>
+        <SiteHeader />
+        <main className="flex-1" id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+        <Toaster position="bottom-center" theme="light" />
       </body>
     </html>
   );
