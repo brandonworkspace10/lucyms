@@ -263,12 +263,25 @@ async function loadAllDetails() {
   if (details.length === 0) {
     // Diagnostic: designs may be saved as product templates instead.
     try {
-      const { result, paging } = await printful<{ items?: unknown[] }>(
-        "/product-templates?limit=1"
-      );
+      const { result, paging } = await printful<{
+        items?: {
+          title: string;
+          product_id: number;
+          colors?: { color_name: string }[];
+          sizes?: string[];
+          available_variant_ids?: number[];
+          mockup_file_url?: string | null;
+        }[];
+      }>("/product-templates?limit=100");
+      const items = result.items ?? [];
       console.info(
-        `[printful] no store products found; product templates in account: ${paging?.total ?? result.items?.length ?? 0}`
+        `[printful] no store products found; product templates in account: ${paging?.total ?? items.length}`
       );
+      for (const t of items) {
+        console.info(
+          `[printful] template "${t.title}" (catalog ${t.product_id}): colors=[${(t.colors ?? []).map((c) => c.color_name).join(", ")}] sizes=[${(t.sizes ?? []).join(", ")}] variants=${t.available_variant_ids?.length ?? 0} mockup=${t.mockup_file_url ? "yes" : "no"}`
+        );
+      }
     } catch (error) {
       console.info(
         "[printful] product templates unavailable:",
