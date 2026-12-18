@@ -140,8 +140,10 @@ async function getStores(): Promise<(StoreSummary | undefined)[]> {
 async function listAll(base: string, storeId?: number) {
   const items: ProductSummary[] = [];
   for (let offset = 0; ; offset += 100) {
+    // Platform stores only list synced products unless asked for all.
+    const status = base === "/sync/products" ? "&status=all" : "";
     const page = await printful<ProductSummary[]>(
-      `${base}?limit=100&offset=${offset}`,
+      `${base}?limit=100&offset=${offset}${status}`,
       storeId
     );
     items.push(...page.result);
@@ -257,6 +259,22 @@ async function loadAllDetails() {
     console.info(
       `[printful] store ${store ? `"${store.name}" (${store.type})` : "default"}: ${visible.length} products via ${base}`
     );
+  }
+  if (details.length === 0) {
+    // Diagnostic: designs may be saved as product templates instead.
+    try {
+      const { result, paging } = await printful<{ items?: unknown[] }>(
+        "/product-templates?limit=1"
+      );
+      console.info(
+        `[printful] no store products found; product templates in account: ${paging?.total ?? result.items?.length ?? 0}`
+      );
+    } catch (error) {
+      console.info(
+        "[printful] product templates unavailable:",
+        error instanceof Error ? error.message : error
+      );
+    }
   }
   return details;
 }
