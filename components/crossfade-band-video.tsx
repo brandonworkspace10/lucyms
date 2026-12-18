@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { playMuted } from "@/lib/autoplay";
 import { cn } from "@/lib/utils";
 
 export interface BandVideoSource {
@@ -64,11 +65,8 @@ export function CrossfadeBandVideo({
     }
 
     const playSafe = (video: HTMLVideoElement) => {
-      video.muted = true;
       const play = () => {
-        video.play().catch(() => {
-          // Poster stays if autoplay is blocked.
-        });
+        playMuted(video);
       };
       play();
       if (video.readyState < 2) {

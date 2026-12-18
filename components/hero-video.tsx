@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { playMuted } from "@/lib/autoplay";
 import { cn } from "@/lib/utils";
 
 export interface HeroVideoSource {
@@ -48,6 +55,7 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
     return ungated.length > 0 ? ungated : sources;
   }, [reduceMotion, sources]);
   const [inView, setInView] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -85,9 +93,9 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
       return () => video.removeEventListener("loadeddata", startFromBeginning);
     }
 
-    video.play().catch(() => {
-      // Autoplay blocked (e.g. Low Power Mode): the poster stays visible.
-    });
+    // If the phone blocks autoplay, the poster stays and playback starts on
+    // the first touch or scroll.
+    playMuted(video);
 
     return () => video.removeEventListener("loadeddata", startFromBeginning);
   }, [activeSources, inView]);
@@ -108,13 +116,17 @@ export function HeroVideo({ poster, sources, className }: HeroVideoProps) {
         <video
           aria-hidden="true"
           autoPlay
-          className={cn("absolute inset-0 size-full object-cover", className)}
+          className={cn(
+            "absolute inset-0 size-full object-cover transition-opacity duration-500",
+            playing ? "opacity-100" : "opacity-0",
+            className
+          )}
           disablePictureInPicture
           key={activeSources.map((source) => source.src).join("|")}
           loop
           muted
+          onPlaying={() => setPlaying(true)}
           playsInline
-          poster={poster}
           preload="auto"
           ref={videoRef}
           tabIndex={-1}

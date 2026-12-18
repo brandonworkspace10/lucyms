@@ -381,3 +381,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Background videos are decorative: never show Safari's play button over them,
+   even when the phone blocks autoplay (the poster image stays visible instead). */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

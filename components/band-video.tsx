@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { playMuted } from "@/lib/autoplay";
 import { cn } from "@/lib/utils";
 
 export interface BandVideoSource {
@@ -48,11 +49,8 @@ export function BandVideo({
       video.pause();
       return;
     }
-    video.muted = true;
     const play = () => {
-      video.play().catch(() => {
-        // Poster stays visible if autoplay is blocked.
-      });
+      playMuted(video);
     };
     play();
     video.addEventListener("canplay", play);
