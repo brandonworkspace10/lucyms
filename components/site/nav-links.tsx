@@ -29,8 +29,8 @@ export function NavLinks({
             <Link
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex min-h-11 items-center rounded-full font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
-                vertical ? "px-4 text-2xl" : "px-3 text-sm",
+                "relative flex min-h-11 items-center whitespace-nowrap rounded-full font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
+                vertical ? "px-4 text-2xl" : "px-2 text-sm xl:px-3",
                 active
                   ? "bg-secondary text-secondary-foreground"
                   : "hover:bg-accent"

@@ -83,3 +83,8 @@ Colors are perceptual OKLCH ramps (sand, teal, coral, gold) defined in `app/glob
 ## Deploying
 
 Push to GitHub and import the repo in Vercel, then add the environment variables above. Per-page Open Graph images, `sitemap.xml` and `robots.txt` are generated automatically.
+
+## Music and Donate
+
+- **Albums** (`/music`) live in `content/albums.ts`. To add one, copy an entry and fill in the title, year, cover, link and track list. Covers can be a Bandcamp image URL or a file in `public/photos/albums/`.
+- **Patreon** (`/donate`): set `patreonUrl` in `content/site.ts`. Until then the page shows "Patreon link coming soon".

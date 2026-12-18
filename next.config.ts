@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     qualities: [75, 95, 100],
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com" },
+      // Bandcamp album covers (content/albums.ts)
+      { protocol: "https", hostname: "f4.bcbits.com" },
       // Printful product mockups (see isOptimizableImage in lib/merch.ts)
       { protocol: "https", hostname: "printful.com" },
       { protocol: "https", hostname: "**.printful.com" },

@@ -9,15 +9,20 @@ export const site = {
   bookingEmail: "lucymorningstarmusic@gmail.com",
   locale: "en_US",
   printifyStoreUrl: process.env.NEXT_PUBLIC_PRINTIFY_STORE_URL || null,
+  // TODO: paste Lucy's Patreon link here, e.g. "https://www.patreon.com/…".
+  // Until then the Donate page shows "Patreon link coming soon".
+  patreonUrl: null as string | null,
 } as const;
 
 export const navItems = [
   { href: "/about-me", label: "About Me" },
+  { href: "/music", label: "Music" },
   { href: "/wear-the-vibe", label: "Merch" },
   { href: "/on-the-road", label: "Calendar" },
   { href: "/gallery", label: "Gallery" },
   { href: "/interviews", label: "Interviews" },
   { href: "/the-film", label: "Films" },
+  { href: "/donate", label: "Donate" },
   { href: "/booking", label: "Get in touch" },
 ] as const;
 
