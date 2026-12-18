@@ -39,6 +39,11 @@ export const socials: SocialLink[] = [
     icon: "instagram",
   },
   {
+    name: "Snapchat",
+    href: "https://www.snapchat.com/add/lucid_lion",
+    icon: "snapchat",
+  },
+  {
     name: "YouTube",
     href: "https://www.youtube.com/@fireyguitar",
     icon: "youtube",
@@ -52,6 +57,11 @@ export const socials: SocialLink[] = [
     name: "Bandcamp",
     href: "https://lucymorningstar.bandcamp.com/music",
     icon: "bandcamp",
+  },
+  {
+    name: "GigSalad",
+    href: "https://www.gigsalad.com/lucy_morningstar",
+    icon: "gigsalad",
   },
   {
     name: "Linktree",
