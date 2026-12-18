@@ -3,19 +3,20 @@ import {
   HeartHandshakeIcon,
   PackageCheckIcon,
   ShieldCheckIcon,
+  ShoppingBagIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ProductCard } from "@/components/product-card";
 import { SunAccentSurface } from "@/components/sun-accent-surface";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { products } from "@/content/products";
 import { site } from "@/content/site";
+import { getMerch } from "@/lib/printful";
 
 export const metadata: Metadata = {
   title: "Merch",
   description:
-    "Official Lucy Morningstar merch — tie-dye hoodies, sweatpants and sleeveless tees. Every purchase supports independent music.",
+    "Official Lucy Morningstar merch. Every purchase supports independent music.",
   alternates: { canonical: "/wear-the-vibe" },
 };
 
@@ -31,12 +32,16 @@ const perks = [
   },
 ];
 
-export default function WearTheVibePage() {
+// Re-pull products from Printful at most once an hour.
+export const revalidate = 3600;
+
+export default async function WearTheVibePage() {
   const storeUrl = site.printifyStoreUrl;
+  const products = await getMerch();
   return (
     <>
       <PageIntro
-        description="Official Lucy Morningstar merch — hoodies, sweats, and sleeveless tees."
+        description="Official Lucy Morningstar merch, printed to order."
         eyebrow="Merch"
         title="Official merch"
         tone="sun"
@@ -72,13 +77,30 @@ export default function WearTheVibePage() {
           <h2 className="sr-only" id="store-title">
             Shop the collection
           </h2>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product, index) => (
-              <li key={product.id}>
-                <ProductCard priority={index < 3} product={product} />
-              </li>
-            ))}
-          </ul>
+          {products.length > 0 ? (
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product, index) => (
+                <li key={product.id}>
+                  <ProductCard priority={index < 3} product={product} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="rounded-4xl bg-deep p-7 text-deep-foreground sm:p-10">
+              <ShoppingBagIcon
+                aria-hidden="true"
+                className="size-10"
+                style={{ color: "#e07a30" }}
+              />
+              <h2 className="mt-5 font-display text-4xl">
+                New merch is on the way
+              </h2>
+              <p className="mt-3 max-w-2xl text-deep-muted-foreground text-lg leading-relaxed">
+                The shop is being restocked. Check back soon, or follow Lucy for
+                drops.
+              </p>
+            </div>
+          )}
         </div>
       </SunAccentSurface>
     </>

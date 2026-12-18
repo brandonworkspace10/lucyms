@@ -7,13 +7,18 @@ import {
   useMemo,
   useSyncExternalStore,
 } from "react";
-import { getProduct } from "@/content/products";
-
+/** A Printful variant in the bag, with what it looked like when added. */
 export interface CartItem {
-  productId: string;
+  variantId: number;
+  name: string;
+  color: string;
   size: string;
+  /** Cents, for display only — a checkout must re-price on the server. */
+  price: number;
   quantity: number;
 }
+
+export type NewCartItem = Omit<CartItem, "quantity">;
 
 interface CartContextValue {
   items: CartItem[];
@@ -21,13 +26,13 @@ interface CartContextValue {
   subtotal: number;
   /** False during server render and hydration, before the saved cart is read. */
   ready: boolean;
-  addItem: (productId: string, size: string) => "added" | "max";
-  setQuantity: (productId: string, size: string, quantity: number) => void;
-  removeItem: (productId: string, size: string) => void;
+  addItem: (item: NewCartItem) => "added" | "max";
+  setQuantity: (variantId: number, quantity: number) => void;
+  removeItem: (variantId: number) => void;
   clear: () => void;
 }
 
-const STORAGE_KEY = "lm-cart-v1";
+const STORAGE_KEY = "lm-cart-v2";
 const MAX_QUANTITY = 10;
 const EMPTY: CartItem[] = [];
 
@@ -42,7 +47,9 @@ function readCart(): CartItem[] {
     try {
       const parsed: unknown = JSON.parse(raw ?? "[]");
       cachedItems = Array.isArray(parsed)
-        ? (parsed as CartItem[]).filter((item) => getProduct(item.productId))
+        ? (parsed as CartItem[]).filter(
+            (item) => typeof item?.variantId === "number"
+          )
         : EMPTY;
     } catch {
       cachedItems = EMPTY;
@@ -69,41 +76,38 @@ function subscribe(listener: () => void) {
 
 const noopSubscribe = () => () => undefined;
 
-const sameLine = (item: CartItem, productId: string, size: string) =>
-  item.productId === productId && item.size === size;
-
 const actions = {
-  addItem(productId: string, size: string) {
-    const existing = readCart().find((item) => sameLine(item, productId, size));
+  addItem(item: NewCartItem) {
+    const existing = readCart().find(
+      (line) => line.variantId === item.variantId
+    );
     if (existing?.quantity === MAX_QUANTITY) {
       return "max" as const;
     }
     writeCart((items) =>
-      items.some((item) => sameLine(item, productId, size))
-        ? items.map((item) =>
-            sameLine(item, productId, size)
-              ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY) }
-              : item
+      existing
+        ? items.map((line) =>
+            line.variantId === item.variantId
+              ? { ...line, quantity: Math.min(line.quantity + 1, MAX_QUANTITY) }
+              : line
           )
-        : [...items, { productId, size, quantity: 1 }]
+        : [...items, { ...item, quantity: 1 }]
     );
     return "added" as const;
   },
-  setQuantity(productId: string, size: string, quantity: number) {
+  setQuantity(variantId: number, quantity: number) {
     writeCart((items) =>
       quantity <= 0
-        ? items.filter((item) => !sameLine(item, productId, size))
-        : items.map((item) =>
-            sameLine(item, productId, size)
-              ? { ...item, quantity: Math.min(quantity, MAX_QUANTITY) }
-              : item
+        ? items.filter((line) => line.variantId !== variantId)
+        : items.map((line) =>
+            line.variantId === variantId
+              ? { ...line, quantity: Math.min(quantity, MAX_QUANTITY) }
+              : line
           )
     );
   },
-  removeItem(productId: string, size: string) {
-    writeCart((items) =>
-      items.filter((item) => !sameLine(item, productId, size))
-    );
+  removeItem(variantId: number) {
+    writeCart((items) => items.filter((line) => line.variantId !== variantId));
   },
   clear() {
     writeCart(() => EMPTY);
@@ -123,8 +127,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => {
     const count = items.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = items.reduce(
-      (sum, item) =>
-        sum + (getProduct(item.productId)?.price ?? 0) * item.quantity,
+      (sum, item) => sum + item.price * item.quantity,
       0
     );
     return { items, count, subtotal, ready, ...actions };
